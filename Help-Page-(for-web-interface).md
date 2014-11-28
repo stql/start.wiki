@@ -23,7 +23,6 @@
   * [Accepted file formats](#accepted-file-formats)
   * [Compressed files](#compressed-files)
   * [Get track from a URL](#get-track-from-a-url)
-
 * [Use private tracks](#use-private-tracks)
 * [Manage private tracks](#manage-private-tracks)
 
