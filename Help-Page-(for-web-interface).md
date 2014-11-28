@@ -48,21 +48,21 @@
 
 # User account
 ## Registration
-If you only want to use our pre-loaded data to do the analysis, you don't need to register an account, but if you want to upload your own files for analysis, manage your query histories, you need to register an account first.  
-The registration is very easy, just click `Sign up` on the right corner, then follow the instructions. You will receive an email to activate your account.
+If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to upload your own files for analysis, manage your query histories, you need to register an account first.  
+The registration is very easy, just click `Sign up` on the right corner of the header, then follow the instructions.
 
 ## Login
-After login, in addition to use our normal data, you can use other functions. There are more buttons on the head of the page. Their functions are:
-* Tracks: You can upload your own tracks for future analysis.
-* Queries: The already submitted queries are displayed here.
+After login, there are more links on the header, you can click them. The most two important are:
+* Tracks: You can upload your own tracks for future analysis in this page.
+* Queries: The submitted queries are displayed here.
 
 ## Manage user account
-After login, your email address will appear on the right side of the page header, you can click it and change your password or delete your account.
+After login, your email address appears on the right side of the page header, you can click it and change your password or delete your account.
 
 # Query
 ## Input a Query
 The website has a very intuitive UI for use, what we need to do is just input the STQL query into the input box, then click submit, we will be redirected to another page, which can show the job status.  
-The most common status is ***RUNNING***, when it is finished, there are `stdout` and `stderr` link, we can use `stdout` to download or view the result file.
+The most common status is ***RUNNING***, when it is finished, there are `stdout` and `stderr` link, we can use `stdout` to download or view the result file.  
 As the talbe name often reflects much information of the track, it is often very long and hard for users to input. We provide convenient way to help users insert the table name automatically.  
 Suppose we want to get some interval information from a track `snp135Common` under `dbSNP`, we can first input this query
 ```sql
@@ -118,9 +118,9 @@ We will always use this method to insert tables in the following sections.
 ### Use output file of a query as an input file of another query in the same track
 
 ## Reload a query
-All your past queries are saved if you have already logged in, just first click `Queries` on the header, all the past queries are listed.  
+All your past queries are saved if you have already logged in, just click `Queries` on the header, all the past queries are there.
 If you only want to check the result of a past query, click `Detail` link for that query.  
-If you want to base your new query on a past query (just modify some parameters), copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.
+If you want to base your new query on a past query by modifying some parameters, copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.
 
 ## Share/Unshare a query
 Still in the query list, there is a column called `Shared`. The value for each query is `True` or `False` (to be continued)
@@ -156,22 +156,22 @@ Bed, wig and bedGraph formats are accepted currently.
 
 # STQL
 ## Language specification
-# Sample Queries
-If you only want to use our already loaded data, you don't need to sign up and login, just input the queries in the textbox, then click submit.  
-The categories on the left side show all of our pre-loaded data.
+STQL means Signal Track Query Language, it is SQL-like, please refer to this link for detailed specification.
+## Sample Queries
+If you only want to use our already loaded data, you don't need to sign up and login, just input the queries in the textbox, then click submit.
+The categories on the left side show all of our pre-loaded data.  
 We have prepared 8 simple queries and 6 complex queries, for convenience, we use SQ to represent the simple query, and CQ to represent the complex query.
 There are many categories on the left side of the website, each category has many tracks, each track has many intervals.  
 In our system, each category corresponds to a database, each track under that category corresponds to a table, each interval in that track corresponds to a tuple.  
-Doing signal track analytic processing means we need to issue a STQL(SQL-like query) statement against related tables to get a new table which represents the result.  
-So in the following sections, we don't differentiate `database` and `category`, `table` and `track`, `row` and `interval`.
+Doing Signal Track Analytic Processing means we need to issue a STQL(Signal Track Query Language) statement against related tables to get a new table which represents the result.  
 
-## SQ1
-### Technical Description
+### SQ1
+#### Technical Description
 Demonstrate the projection of one track onto a virtual track
 
-### Biological Description
+#### Biological Description
 Compute the average H3K4me1 signal for each 100bp bin across the whole genome, for identifying potential enhancer sites
-### Detail
+#### Detail
 We use `each` as the value model, and `vd_sum` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
 select *
@@ -181,15 +181,15 @@ from project T on generate bins with length 100 with vd_sum using each;
 ```
 T ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneGm12878H3k04me1StdSigV2.bigWig`
 ```
-## SQ2
-### Technical Description
+### SQ2
+#### Technical Description
 * Demonstrate the projection of one track onto another track
 * Demonstrate the use of sub-queries
 * Demonstrate performing selection by the where clause
 
-### Biological Description
+#### Biological Description
 Compute the expression level of each gene, defined as the average number of reads covering each position of the gene
-### Detail
+#### Detail
 For this query, we have to use `vd_avg` as the value derivation method, and also use `each` as the value model.
 ```sql
 select *
@@ -202,13 +202,13 @@ from project T1 on
 T1 ~`wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
 T2 ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
 ```
-## SQ3
-### Technical Description
+### SQ3
+#### Technical Description
 Demonstrate taking intersect-join of two tracks
 
-### Biological Description
+#### Biological Description
 Identify genomic regions within signal peaks of both H3K4me1 and H3K27ac, which are potential enhancer regions
-### Detail
+#### Detail
 For this query, we should use our built-in `intersectjoin` operator.
 ```sql
 select *
@@ -218,14 +218,14 @@ from T1 intersectjoin T2;
 T1 ~ `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k04me1UcdPk.narrowPeak`
 T2 ~ `wgEncodeUwHistone`.`wgEncodeUwHistoneAg04450H3k27acStdHotspotsRep1.broadPeak`
 ```
-## SQ4
-### Technical Description
+### SQ4
+#### Technical Description
 * Demonstrate taking exclusive-join of two tracks
 * Demonstrate the use of non-standard attributes of the intervals
 
-### Biological Description
+#### Biological Description
 Identify expression outside annotated level-1 (experimentally validated) and level-2 (manually curated) Gencode protein-coding genes, some of which could come from non-coding RNAs
-### Detail
+#### Detail
 For this query, we should mainly use our built-in `exclusivejoin` operator and other filtering conditions.
 ```sql
 select *
@@ -240,13 +240,13 @@ t.interval.attributes like '%gene_type "protein_coding"%' and
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
 T2 ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
 ```
-## SQ5
-### Technical Description
+### SQ5
+#### Technical Description
 Demonstrate coalescing intervals
 
-### Biological Description
+#### Biological Description
 Identify continuous regions with significant expression, which could correspond to exons
-### Detail
+#### Detail
 For finding continuous regions, we should use our built-in `coalesce` operator.
 ```sql
 select *
@@ -258,13 +258,13 @@ where t.interval.value > 2) n with vd_avg using each;
 ```
 T ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
 ```
-## SQ6
-### Technical Description
+### SQ6
+#### Technical Description
 Demonstrate the use of location comparison operators
 
-### Biological Description
+#### Biological Description
 Identify regions with binding peaks of different transcription factors, which can be used to identify functionally related factors
-### Detail
+#### Detail
 ```sql
 select *
 from T1 t1, T2 t2
@@ -274,13 +274,13 @@ where t1.interval overlaps with t2.interval;
 T1 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CfosStdPk.narrowPeak`
 T2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CjunIggrabPk.narrowPeak`
 ```
-## SQ7
-### Technical Description
+### SQ7
+#### Technical Description
 Demonstrate the use of interval lengths
 
-### Biological Description
+#### Biological Description
 Identify all annotated genes longer than a certain length
-### Detail
+#### Detail
 ```sql
 select *
 from T t
@@ -289,13 +289,13 @@ where t.interval.feature = 'gene' and length(t.interval) > 1000;
 ```
 T ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
 ```
-## SQ8
-### Technical Description
+### SQ8
+#### Technical Description
 Demonstrate aggregating values
 
-### Biological Description
+#### Biological Description
 Counting the number of annotated non-protein-coding genes
-### Detail
+#### Detail
 ```sql
 select count(*)
 from T t
@@ -305,14 +305,14 @@ t.interval.attributes not like '%gene_type "protein_coding"%';
 ```
 T ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
 ```
-## CQ1
-### Technical Description
+### CQ1
+#### Technical Description
 * Demonstrate taking the union of the intervals from multiple tracks
 * Demonstrate discretizing a set of overlapping intervals into disjoint intervals
 
-### Biological Description
+#### Biological Description
 Counting the number of transcription factors with a binding peak overlapping each genomic location. Neighboring locations with the same count are coalesced to reduce the length of the output list. This query can be used as one step in Identify high occupancy (HOT) regions.
-### Detail
+#### Detail
 ```sql
 select *
 from discretize ( select * from T1 union all
@@ -324,14 +324,14 @@ select * from Tn ) U with vd_sum using each;
 Ti ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878...... .narrowPeak`
 (all gm12878 narrow peak files in the category `wgEncodeSydhTfbs` )
 ```
-## CQ2
-### Technical Description
+### CQ2
+#### Technical Description
 Demonstrate how temporary results from a query can be used in another query in the same job
 
-### Biological Description
+#### Biological Description
 Identify binding-active regions that are not within promoter-proximal regulatory modules and are at least 10kb away from any high-confidence annotated genes. These regions are potentially gene-distal regulatory regions.
-### Detail
-#### Step1
+#### Detail
+##### Step1
 ```sql
 insert overwrite table T1
 select *
@@ -341,7 +341,7 @@ from B exclusivejoin P;
 B ~ BAR_Gm12878_merged.bed (not uploaded in our cluster)
 P ~ PRM_Gm12878_merged.bed (not uploaded in our cluster)
 ```
-#### Step2
+##### Step2
 ```sql
 insert overwrite table T2
 select T1.interval.chr, T1.interval.chrstart, T1.interval.chrend
@@ -351,18 +351,18 @@ where G.interval.level < 3 and distance(T1.interval, G.interval) < 10000;
 ```
 G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-codinggenes)
 ```
-#### Step3
+##### Step3
 ```sql
 insert overwrite table T3
 select *
 from T1 exclusivejoin T2;
 ```
-## CQ3
-### Technical Description
-### Biological Description
+### CQ3
+#### Technical Description
+#### Biological Description
 Identify transcription factor binding sites, in the form of 100bp bins, that are at least 10kb from any high-confidence annotated genes. This is another way to identify potential gene-distal regulatory regions when the binding-active regions and the promoter-proximal regulatory modules are not pre-defined and it is desirable to give 100bp bins as outputs for further analyses.
-### Detail
-#### Step1
+#### Detail
+##### Step1
 ```sql
 insert overwrite table T1
 select *
@@ -376,14 +376,14 @@ on generate bins with length 100 with vd_sum using each;
 Ti ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878...... .narrowPeak`
 (all gm12878 narrow peak files in the category `wgEncodeSydhTfbs` )
 ```
-#### Step2
+##### Step2
 ```sql
 insert overwrite table T2
 select *
 from T1
 where T1.interval.value > 0;
 ```
-#### Step3
+##### Step3
 ```sql
 insert overwrite table T3
 select T2.interval.chr, T2.interval.chrstart, T2.interval.chrend
@@ -393,18 +393,18 @@ where G.interval.level < 3 and distance(T2.interval, G.interval) < 10000;
 ```
 G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding genes)
 ```
-#### Step4
+##### Step4
 ```sql
 insert overwrite table T4
 select *
 from coalesce (select * from T2 exclusivejoin T3) E;
 ```
-## CQ4
-### Technical Description
-### Biological Description
+### CQ4
+#### Technical Description
+#### Biological Description
 Identify regions, in the form of 2000bp bins, that overlap the binding peaks of at least 2 transcription factors. The average H3K27ac signal at each of the identified regions is then computed. Thresholding the resulting signals will give a list of regions with exceptionally strong H3K27ac signals, which could be potential super enhancers.
-### Detail
-#### Step1
+#### Detail
+##### Step1
 (executed for many times, the second type of our for-loop. Each time, the input track  Pi changes.)
 ```sql
 insert overwrite table T1_i bin
@@ -415,7 +415,7 @@ from project Pi on generate bins with length 2000 with vd_sum using each;
 Pi ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562 .narrowPeak`
 (all K562 narrow peak files in the category `wgEncodeSydhTfbs` )
 ```
-#### Step2
+##### Step2
 ```sql
 insert overwrite table T2
 select *
@@ -424,21 +424,21 @@ select * from T1_2 where T1_2.interval.value > 0 union all
 ...
 select * from T1_n where T1_n.interval.value > 0) U;
 ```
-#### Step3
+##### Step3
 ```sql
 insert overwrite table T3
 select T2.interval.chr, T2.interval.chrstart, T2.interval.chrend, count(*) as value
 from T2
 group by T2.interval.chr, T2.interval.chrstart, T2.interval.chrend;
 ```
-#### Step4
+##### Step4
 ```sql
 insert overwrite table T4
 select *
 from T3
 where T3.interval.value > 2;
 ```
-#### Step5
+##### Step5
 ```sql
 insert overwrite table T5
 select *
@@ -447,21 +447,21 @@ from project R on T4 with vd_sum using each;
 ```
 R ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
 ```
-#### Step6
+##### Step6
 ```sql
 select avg(T5.interval.value)
 from T5;
 ```
-## CQ5
-### Technical Description
+### CQ5
+#### Technical Description
 * Demonstrate the use of the strand information
 * Demonstrate the use of mathematical operators
 * Demonstrate the use of the coincide operator
 
-### Biological Description
+#### Biological Description
 Identify genes with significant differential binding signals at their promoters in two different cell lines. In each cell line, the binding signals are computed by subtracting the ChIP-seq signals by the corresponding background signals obtained from experiments with only input DNA.
-### Detail
-#### Step1
+#### Detail
+##### Step1
 ```sql
 insert overwrite table T1
 select *
@@ -480,14 +480,14 @@ where G.interval.strand = ‘-’) U;
 ```
 G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding genes)
 ```
-#### Step2
+##### Step2
 ```sql
 insert overwrite table T2
 select distinct T1.interval.chr, T1.interval.chrstart, T1.interval.chrend,
 T1.interval.value,
 from T1;
 ```
-#### Step3
+##### Step3
 ```sql
 insert overwrite table T3
 select *
@@ -496,7 +496,7 @@ from project GJ on T2 with vd_sum using each;
 ```
 GJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
 ```
-#### Step4
+##### Step4
 ```sql
 insert overwrite table T4
 select *
@@ -505,7 +505,7 @@ from project GC on T2 with vd_sum using each;
 ```
 GC ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
 ```
-#### Step5
+##### Step5
 ```sql
 insert overwrite table T5
 select *
@@ -514,7 +514,7 @@ from project KJ on T2 with vd_sum using each;
 ```
 KJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
 ```
-#### Step6
+##### Step6
 ```sql
 insert overwrite table T6
 select *
@@ -523,7 +523,7 @@ from project KC on T2 with vd_sum using each;
 ```
 KC ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
 ```
-#### Step7
+##### Step7
 ```sql
 insert overwrite table T7
 select T3.interval.chr, T3.interval.chrstart, T3.interval.chrend,
@@ -533,21 +533,21 @@ where T3.interval coincides with T4.interval and
 T4.interval coincides with T5.interval and
 T5.interval coincides with T6.interval;
 ```
-#### Step8
+##### Step8
 ```sql
 insert overwrite table T8
 select *
 from T7
 where T7.interval.value > 2;
 ```
-#### Step9
+##### Step9
 ```sql
 insert overwrite table T9
 select T1.interval.chr, T1.interval.chrstart, T1.interval.chrend, T1.interval.strand
 from T1, T8
 where T1.interval coincides with T8.interval;
 ```
-#### Step10
+##### Step10
 ```sql
 insert overwrite table T10
 select *
@@ -558,7 +558,7 @@ select T9.interval.chr, T9.interval.chrend – 1500, T9.interval.chrend – 1500
 from T9
 where T9.interval.strand = ‘-’) U;
 ```
-#### Step11
+##### Step11
 ```sql
 insert overwrite table T11
 select G.interval.chr, G.interval.chrstart, G.interval.chrend, G.interval.strand
@@ -570,12 +570,12 @@ G.interval.strand = ‘-’ and T10.interval is suffix of G.interval);
 ```
 G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding genes)
 ```
-## CQ6
-### Technical Description
-### Biological Description
+### CQ6
+#### Technical Description
+#### Biological Description
 Identify genomic regions with bi-directional transcription at their flanking regions, which could be potential enhancers producing enhancer RNAs (eRNAs).
-### Detail
-#### Step1
+#### Detail
+##### Step1
 ```sql
 insert overwrite table T1
 select P.interval.chr, P.interval.chrstart – 200, P.interval.chrend - 200
@@ -585,7 +585,7 @@ where P.interval.value > 2;
 ```
 P ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bigWig`
 ```
-#### Step2
+##### Step2
 ```sql
 insert overwrite table T2
 select N.interval.chr, N.interval.chrstart + 200, N.interval.chrend + 200
@@ -595,7 +595,7 @@ where N.interval.value > 2;
 ```
 N ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.bigWig`
 ```
-#### Step3
+##### Step3
 ```sql
 insert overwrite table T3
 select *
