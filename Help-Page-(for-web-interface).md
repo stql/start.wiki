@@ -125,7 +125,37 @@ If you want to base your new query on a past query (just modify some parameters)
 ## Share/Unshare a query
 Still in the query list, there is a column called `Shared`. The value for each query is `True` or `False` (to be continued)
 
+## Load a query shared by other users
 
+## View query results
+When the query finished, there is a `stdout` link, you can click it to view the result.
+
+## Download query results
+
+## Connect to UCSC Genome Browser
+
+# Tracks
+## Insert the name of a track into a query
+Please see `Input a query` section
+
+## Looping
+
+## Search for a track
+Currently the search can only be done in a category, and it is often used with inserting the track name into a query, please see `Input a query` for detail.
+
+## Upload private tracks
+### Accepted file formats
+Bed, wig and bedGraph formats are accepted currently.
+
+### Compressed files
+
+### Get track from a URL
+
+## Use private tracks
+## Manage private tracks
+
+# STQL
+## Language specification
 # Sample Queries
 If you only want to use our already loaded data, you don't need to sign up and login, just input the queries in the textbox, then click submit.  
 The categories on the left side show all of our pre-loaded data.
