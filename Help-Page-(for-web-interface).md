@@ -63,19 +63,43 @@ After login, your email address appears on the right side of the page header, yo
 ## Input a Query
 The website has a very intuitive UI for use, what we need to do is just input the STQL query into the input box, then click submit, we will be redirected to another page, which can show the job status.  
 The most common status is ***RUNNING***, when it is finished, there are `stdout` and `stderr` link, we can use `stdout` to download or view the result file.  
-As the talbe name often reflects much information of the track, it is often very long and hard for users to input. We provide convenient way to help users insert the table name automatically.  
+And our UI provides syntax highlight, purple indicates the common keywords such as ***SELECT***, ***FROM***, ***LIMIT***, light blue indicates the file format such as ***broadPeak***, ***bigWig***.
+
+### Issue multiple queries in one single track
+### Use output file of a query as an input file of another query in the same track
+
+## Reload a query
+All your past queries are saved if you have already logged in, just click `Queries` on the header, all the past queries are there.
+If you only want to check the result of a past query, click `Detail` link for that query.  
+If you want to base your new query on a past query by modifying some parameters, copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.
+
+## Share/Unshare a query
+Still in the query list, there is a column called `Shared`. The value for each query is `True` or `False` (to be continued)
+
+## Load a query shared by other users
+
+## View query results
+When the query finished, there is a `stdout` link, you can click it to view the result.
+
+## Download query results
+
+## Connect to UCSC Genome Browser
+
+# Tracks
+## Insert the name of a track into a query
+As the table name often reflects much information of the track, it is often very long and hard for users to input. We provide convenient way to help users insert the table name automatically.  
 Suppose we want to get some interval information from a track `snp135Common` under `dbSNP`, we can first input this query
 ```sql
 select * from T limit 10;
 ```
-into the textbox.
-Now we put the cursor next to the character T, then delete it. We then click `dbSNP` from left side, many tracks are displayed below the textbox. We can use the search box above the tracks to help filter quickly. For example, we type `135com` in the search box, there will be only one table listed, click it, the table name will be inserted in the right position automatically. Now the query will be transformed to
+into the text-box.
+Now we put the cursor next to the character T, then delete it. We then click `dbSNP` from left side, many tracks are displayed below the text-box. We can use the search box above the tracks to help filter quickly. For example, we type `135com` in the search box, there will be only one table listed, click it, the table name will be inserted in the right position automatically. Now the query will be transformed to
 ```sql
 select * from  `snp`.`snp135Common`  limit 10;
 ```
 `snp` is the internal name of `dbSNP`, and in the following queries, we only give the internal database name and table name, for convenience, we provide a table to show the map between the displayed database name and its internal name.
 
-Diplayed Name | Internal Name
+Displayed Name | Internal Name
 :---: | :---:
 dbSNP | snp
 Conservation | conservation
@@ -113,30 +137,6 @@ UW Repli-seq | wgEncodeUwRepliSeq
 UW CTCF Binding | wgEncodeUwTfbs
 
 We will always use this method to insert tables in the following sections.
-
-### Issue multiple queries in one single track
-### Use output file of a query as an input file of another query in the same track
-
-## Reload a query
-All your past queries are saved if you have already logged in, just click `Queries` on the header, all the past queries are there.
-If you only want to check the result of a past query, click `Detail` link for that query.  
-If you want to base your new query on a past query by modifying some parameters, copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.
-
-## Share/Unshare a query
-Still in the query list, there is a column called `Shared`. The value for each query is `True` or `False` (to be continued)
-
-## Load a query shared by other users
-
-## View query results
-When the query finished, there is a `stdout` link, you can click it to view the result.
-
-## Download query results
-
-## Connect to UCSC Genome Browser
-
-# Tracks
-## Insert the name of a track into a query
-Please see `Input a query` section
 
 ## Looping
 
