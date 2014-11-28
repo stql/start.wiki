@@ -46,32 +46,21 @@
 
 [Contact](#contact)
 
-# Introduction
+# User account
+## Registration
+If you only want to use our pre-loaded data to do the analysis, you don't need to register an account, but if you want to upload your own files for analysis, manage your query histories, you need to register an account first.  
+The registration is very easy, just click `Sign up` on the right corner, then follow the instructions. You will receive an email to activate your account.
 
-## Interval and Track
-An **interval** is used to represent a segment of DNA sequence.  
-It must contain:  
-***chr***: shows the chromosome in which the interval is.  
-***chrstart***: shows the starting position of the interval, inclusively.  
-***chrend***: shows the ending position of the interval, inclusively. The
-ending position must be no less than the starting position, i.e., chrstart≤chrend.  
-***value***: shows the value associated to the interval. It is a floating number. In some cases, this attribute could be NULL if the interval does
-not have a value.
-Since we have two different interpretations of the value, there are two corresponding value models that are applied on the value:  
-1. each: it means that every position within the interval is associated with the value. If several consecutive positions have the same value, we can use a compressing format to store these values, which only records the first and last positions.  
-2. all : it means that all positions within the interval collectively have the value. Equivalently, each position within the interval is assigned the value divided by the number of all positions on average.
+## Login
+After login, in addition to use our normal data, you can use other functions. There are more buttons on the head of the page. Their functions are:
+* Tracks: You can upload your own tracks for future analysis.
+* Queries: The already submitted queries are displayed here.
 
-***strand***: shows the strand information of the interval. It could be “+”, “−”. In some cases, this attribute could be NULL if the interval does not have any strand information or we do not care the strand information. We can simply omit this attribute or let the value of this attribute be “.”.  
-Besides of above attributes, an interval can also contain some other metadata attributes. These metadata attributes can be retrieved or be used in filtering condition. These attributes are optional, and they can be accessed using the attribute name. For example, an interval that is a gene1 could have an attribute gene type. We can use “interval.gene type” to access the attribute.  
-A ***signal track*** is a set of intervals. The intervals in the same track could be overlapping, and are not necessarily ordered.
+## Manage user account
+After login, your email address will appear on the right side of the page header, you can click it and change your password or delete your account.
 
-## Used Terms
-There are many categories on the left side of the website, each category has many tracks, each track has many intervals.  
-In our system, each category corresponds to a database, each track under that category corresponds to a table, each interval in that track corresponds to a tuple.  
-Doing signal track analytic processing means we need to issue a STQL(SQL-like query) statement against related tables to get a new table which represents the result.  
-So in the following sections, we don't differentiate `database` and `category`, `table` and `track`, `row` and `interval`.
-
-## Issue a Query
+# Query
+## Input a Query
 The website has a very intuitive UI for use, what we need to do is just input the STQL query into the input box, then click submit, we will be redirected to another page, which can show the job status.  
 The most common status is ***RUNNING***, when it is finished, there are `stdout` and `stderr` link, we can use `stdout` to download or view the result file.
 As the talbe name often reflects much information of the track, it is often very long and hard for users to input. We provide convenient way to help users insert the table name automatically.  
@@ -125,10 +114,26 @@ UW CTCF Binding | wgEncodeUwTfbs
 
 We will always use this method to insert tables in the following sections.
 
+### Issue multiple queries in one single track
+### Use output file of a query as an input file of another query in the same track
+
+## Reload a query
+All your past queries are saved if you have already logged in, just first click `Queries` on the header, all the past queries are listed.  
+If you only want to check the result of a past query, click `Detail` link for that query.  
+If you want to base your new query on a past query (just modify some parameters), copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.
+
+## Share/Unshare a query
+Still in the query list, there is a column called `Shared`. The value for each query is `True` or `False` (to be continued)
+
+
 # Sample Queries
 If you only want to use our already loaded data, you don't need to sign up and login, just input the queries in the textbox, then click submit.  
 The categories on the left side show all of our pre-loaded data.
 We have prepared 8 simple queries and 6 complex queries, for convenience, we use SQ to represent the simple query, and CQ to represent the complex query.
+There are many categories on the left side of the website, each category has many tracks, each track has many intervals.  
+In our system, each category corresponds to a database, each track under that category corresponds to a table, each interval in that track corresponds to a tuple.  
+Doing signal track analytic processing means we need to issue a STQL(SQL-like query) statement against related tables to get a new table which represents the result.  
+So in the following sections, we don't differentiate `database` and `category`, `table` and `track`, `row` and `interval`.
 
 ## SQ1
 ### Technical Description
