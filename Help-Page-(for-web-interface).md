@@ -52,7 +52,7 @@ If you only want to use our pre-loaded data to do the analysis, you don't need t
 The registration is very easy, just click `Sign up` on the upper right of the header, then follow the instructions.
 
 ## Login
-After login, there are more links on the header, you can click them. There functions are:
+After login, there are more links on the header, you can click them. Their functions are:
 * **STAP**: This is the main page, you can input and submit queries
 * **Manage Tracks**: You can upload and manage your own track files here.
 * **My Queries**: You can manage your query histories here
