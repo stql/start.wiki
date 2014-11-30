@@ -171,7 +171,7 @@ You can **Delete** or **Rename** the uploaded tracks throught **Manage Tracks** 
 
 # STQL
 ## Language specification
-STQL means Signal Track Query Language, it is SQL-like, please refer to this link for detailed specification.
+STQL means Signal Track Query Language, it is SQL-like, please refer to this [Language Specification](https://github.com/stql/stap/blob/master/docs/stql.pdf) for detail.   
 ## Sample Queries
 If you only want to use our already pre-loaded data, you don't need to login, just input the queries in the text box, then submit.  
 The categories on the left side show all of our pre-loaded data.  
