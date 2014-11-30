@@ -66,30 +66,30 @@ After login, you can click **Account** on the header to change the password or d
 
 # Query
 ## Input a Query
-No matter which page we are staying on, we can always return to the home page quickly by clicking **STAP** on the upper left.
+No matter which page we are staying on, we can always return to the home page immediately by clicking **STAP** on the upper left.  
 We can input our query, give it a name, then click **Submit**, we will be redirected into a new page which can show the job running status.  
 The most common status is ***RUNNING***, when it is finished, the result page is displayed.  
-Our UI also provides syntax highlight, different parts of a query are rendered with different colors, for example, keyword has purple color, file extension has light blue color.
+Our UI also provides syntax highlight, different parts of a query are rendered with different colors, for example, keywords are purple, while file extensions are light blue.
 ### Issue multiple queries in one single track
 ### Use output file of a query as an input file of another query in the same track
 
 ## Reload a query
-All your past queries are saved if you have already logged in, just click `My Queries` on the header to view them, the most recent query is listed on top.  
+All your past queries are saved if you have already logged in, just click `My Queries` on the header to view them, the most recent query is on top.    
 If you only want to check the result of a past query again, click `Status` link for that query.  
 If you want to base your new query on a past query by modifying some parameters, copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.  
 
 ## Share/Unshare a query
-Still in **My Queries**, there is a column called **Shared**. The defalt value for each query is `False`, if you want to share your query with others, you can first click `False` to turn it to `True`, then click the token next to `True`, you will be redirected into a new page with the query already prepared. You can send the url of the new page to other people, they can acess it directly without login.
-If you don't want to share a query later, just click `True`, it will become `False`, you cancelled sharing this query.
+On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, if you want to share your query with others, you can first click `False`, the value will turn to `True`, then click the token next to `True`, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.   
+If you want to cancel the sharing later, just click `True`, it will become `False`, you cancelled sharing this query, if other people still use the previous URL to access it, the web page will display `Invalid token`.   
 
 ## Load a query shared by other users
-If you received an url sent by other user, just access it directly.
+If you received an URL sent by other user, just access it directly.
 
 ## View query results
-In the result page, there are **Preview**, **Plain text** and **BED format** links.
+On the result page, there are **Preview**, **Plain text** and **BED format** links.
 * **Preview**: If you click it, it just displays partial result of the whole result
 * **Plain text**: You can download the total result file with this link
-* **BED format**: Our system uses 1-based, both sides inclusive as the internal format to store and process the track files, plain text also follows this internal format, this link will let you download the real bed format file.
+* **BED format**: Our system uses 1-based, both sides inclusive as the internal format to store and process the track files, plain text also follows this internal format, this link will let you download the real bed format file converted from plain text file.
 
 ## Download query results
 see the above section.
@@ -147,7 +147,7 @@ UW Histone | wgEncodeUwHistone
 UW Repli-seq | wgEncodeUwRepliSeq
 UW CTCF Binding | wgEncodeUwTfbs
 
-We will always use this method to insert tables in the following sections.
+We will always use this method to insert tables through the whole page.
 
 ## Looping
 
@@ -167,7 +167,7 @@ Currently we don't support it.
 After uploading, you can return to **STAP** page, notice that there is a link called **Uploaded tracks**, click it, and all the uploaded tracks are listed on the right side below the query box, you can click any track to insert the track name into the query box as usual.
 
 ## Manage private tracks
-You can **Delete** or **Rename** the uploaded tracks throught **Manage Tracks** page.
+You can **Delete** or **Rename** the uploaded tracks through **Manage Tracks** page.
 
 # STQL
 ## Language specification
@@ -183,7 +183,7 @@ On the header of our website, you can click `Other's Queries`, it lists all of o
 Demonstrate the projection of one track onto a virtual track
 
 #### Biological Description
-Compute the average H3K4me1 signal for each 100bp bin across the whole genome, for identifying potential enhancer sites
+Compute the average H3K04me1 signal for each 100bp bin across the whole genome, for identifying potential enhancer sites
 #### Detail
 We use `each` as the value model, and `vd_sum` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
