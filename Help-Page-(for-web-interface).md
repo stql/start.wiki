@@ -52,47 +52,58 @@ If you only want to use our pre-loaded data to do the analysis, you don't need t
 The registration is very easy, just click `Sign up` on the right corner of the header, then follow the instructions.
 
 ## Login
-After login, there are more links on the header, you can click them. The most two important are:
-* Tracks: You can upload your own tracks for future analysis in this page.
-* Queries: The submitted queries are displayed here.
+After login, there are more links on the header, you can click them. There functions are:
+* **STAP**: This is the main page, you can input and submit queries
+* **Manage Tracks**: You can upload and manage your own track files here.
+* **My Queries**: You can manage your query histories here
+* **Other's Queries**: You can view queries shared by others, and use them directly.
+* **Account**: You can change the password or delete your account here
+* **Logout**: Logout the web
+* **Help**: A link pointing to this help page
 
 ## Manage user account
-After login, your email address appears on the right side of the page header, you can click it and change your password or delete your account.
+After login, you can click **Account** on the header to change the password or delete the account.
 
 # Query
 ## Input a Query
-The website has a very intuitive UI for use, what we need to do is just input the STQL query into the input box, then click submit, we will be redirected to another page, which can show the job status.  
-The most common status is ***RUNNING***, when it is finished, there are `stdout` and `stderr` link, we can use `stdout` to download or view the result file.  
-And our UI provides syntax highlight, purple indicates the common keywords such as ***SELECT***, ***FROM***, ***LIMIT***, light blue indicates the file format such as ***broadPeak***, ***bigWig***.
-
+No matter which page we are staying on, we can always return to the home page quickly by clicking **STAP** on the upper left.
+We can input our query, give it a name, then click **Submit**, we will be redirected into a new page which can show the job running status.  
+The most common status is ***RUNNING***, when it is finished, the result page is displayed.  
+Our UI also provides syntax highlight, different parts of a query are rendered with different colors, for example, keyword has purple color, file extension has light blue color.
 ### Issue multiple queries in one single track
 ### Use output file of a query as an input file of another query in the same track
 
 ## Reload a query
-All your past queries are saved if you have already logged in, just click `Queries` on the header, all the past queries are there.
-If you only want to check the result of a past query, click `Detail` link for that query.  
-If you want to base your new query on a past query by modifying some parameters, copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.
+All your past queries are saved if you have already logged in, just click `My Queries` on the header to view them, the most recent query is listed on top.  
+If you only want to check the result of a past query again, click `Status` link for that query.  
+If you want to base your new query on a past query by modifying some parameters, copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.  
 
 ## Share/Unshare a query
-Still in the query list, there is a column called `Shared`. The value for each query is `True` or `False` (to be continued)
+Still in **My Queries**, there is a column called **Shared**. The defalt value for each query is `False`, if you want to share your query with others, you can first click `False` to turn it to `True`, then click the token next to `True`, you will be redirected into a new page with the query already prepared. You can send the url of the new page to other people, they can acess it directly without login.
+If you don't want to share a query later, just click `True`, it will become `False`, you cancelled sharing this query.
 
 ## Load a query shared by other users
+If you received an url sent by other user, just access it directly.
 
 ## View query results
-When the query finished, there is a `stdout` link, you can click it to view the result.
+In the result page, there are **Preview**, **Plain text** and **BED format** links.
+* **Preview**: If you click it, it just displays partial result of the whole result
+* **Plain text**: You can download the total result file with this link
+* **BED format**: Our system uses 1-based, both sides inclusive as the internal format to store and process the track files, plain text also follows this internal format, this link will let you download the real bed format file.
 
 ## Download query results
+see the above section.
 
 ## Connect to UCSC Genome Browser
 
 # Tracks
 ## Insert the name of a track into a query
-As the table name often reflects much information of the track, it is often very long and hard for users to input. We provide convenient way to help users insert the table name automatically.  
+As the table name often reflects much information of the track, it is often very long and hard for users to input. We offer a convenient way to help users insert the table name automatically.  
 Suppose we want to get some interval information from a track `snp135Common` under `dbSNP`, we can first input this query
 ```sql
 select * from T limit 10;
 ```
-into the text-box.
+into the text-box.  
 Now we put the cursor next to the character T, then delete it. We then click `dbSNP` from left side, many tracks are displayed below the text-box. We can use the search box above the tracks to help filter quickly. For example, we type `135com` in the search box, there will be only one table listed, click it, the table name will be inserted in the right position automatically. Now the query will be transformed to
 ```sql
 select * from  `snp`.`snp135Common`  limit 10;
@@ -141,7 +152,7 @@ We will always use this method to insert tables in the following sections.
 ## Looping
 
 ## Search for a track
-Currently the search can only be done in a category, and it is often used with inserting the track name into a query, please see `Input a query` for detail.
+Currently the search can only be done in a category, and it is often used with inserting the track name into a query, please see [Input a query](#input-a-query) for detail.
 
 ## Upload private tracks
 ### Accepted file formats
@@ -158,12 +169,10 @@ Bed, wig and bedGraph formats are accepted currently.
 ## Language specification
 STQL means Signal Track Query Language, it is SQL-like, please refer to this link for detailed specification.
 ## Sample Queries
-If you only want to use our already loaded data, you don't need to sign up and login, just input the queries in the textbox, then click submit.
+If you only want to use our already pre-loaded data, you don't need to login, just input the queries in the text box, then submit.  
 The categories on the left side show all of our pre-loaded data.  
-We have prepared 8 simple queries and 6 complex queries, for convenience, we use SQ to represent the simple query, and CQ to represent the complex query.
-There are many categories on the left side of the website, each category has many tracks, each track has many intervals.  
-In our system, each category corresponds to a database, each track under that category corresponds to a table, each interval in that track corresponds to a tuple.  
-Doing Signal Track Analytic Processing means we need to issue a STQL(Signal Track Query Language) statement against related tables to get a new table which represents the result.  
+We have prepared 8 simple queries and 6 complex queries, for convenience, we use SQ to represent the simple query, and CQ to represent the complex query.  
+On the header of our website, you can click `Other's Queries`, it lists all of our prepared sample queries, click the token of a query, you will be redirected to the submission page with the query already been input, just give this query a name, say `test`, then click `Submit`, the sample query starts running.
 
 ### SQ1
 #### Technical Description
@@ -175,7 +184,7 @@ Compute the average H3K4me1 signal for each 100bp bin across the whole genome, f
 We use `each` as the value model, and `vd_sum` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
 select *
-from project T on generate bins with length 100 with vd_sum using each;
+from project T on create bins with length 100 with vd_sum using each model;
 ```
 ***T*** is the track we want to analyze, in this example, we use the following track.
 ```
@@ -196,11 +205,11 @@ select *
 from project T1 on
 (select t.interval.chr, t.interval.chrstart, t.interval.chrend
   from T2 t
-  where t.interval.feature = 'gene') gene with vd_avg using each;
+  where t.interval.feature = 'gene') gene with vd_avg using each model;
 ```
 ```
 T1 ~`wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
-T2 ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
+T2 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ### SQ3
 #### Technical Description
@@ -216,7 +225,7 @@ from T1 intersectjoin T2;
 ```
 ```
 T1 ~ `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k04me1UcdPk.narrowPeak`
-T2 ~ `wgEncodeUwHistone`.`wgEncodeUwHistoneAg04450H3k27acStdHotspotsRep1.broadPeak`
+T2 ~ `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k27acUcdPk.narrowPeak`
 ```
 ### SQ4
 #### Technical Description
@@ -238,7 +247,7 @@ t.interval.attributes like '%gene_type "protein_coding"%' and
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
-T2 ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
+T2 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ### SQ5
 #### Technical Description
@@ -287,7 +296,7 @@ from T t
 where t.interval.feature = 'gene' and length(t.interval) > 1000;
 ```
 ```
-T ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
+T ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ### SQ8
 #### Technical Description
@@ -303,7 +312,7 @@ where t.interval.feature = 'gene' and
 t.interval.attributes not like '%gene_type "protein_coding"%';
 ```
 ```
-T ~ `wgEncodeGencode`.`gencode.v7.annotation.gtf`
+T ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ### CQ1
 #### Technical Description
@@ -318,7 +327,7 @@ select *
 from discretize ( select * from T1 union all
 select * from T2 union all
 ...
-select * from Tn ) U with vd_sum using each;
+select * from Tn ) U with vd_sum using each model;
 ```
 ```
 Ti ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878...... .narrowPeak`
