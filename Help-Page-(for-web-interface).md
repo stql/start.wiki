@@ -156,14 +156,18 @@ Currently the search can only be done in a category, and it is often used with i
 
 ## Upload private tracks
 ### Accepted file formats
-Bed, wig and bedGraph formats are accepted currently.
+Bed, wig and bedGraph formats are accepted currently. So the file extenstion must be `.bed`, `.wig` or `.bedgraph`.
 
 ### Compressed files
+Currently we don't support it.
 
 ### Get track from a URL
 
 ## Use private tracks
+After uploading, you can return to **STAP** page, notice that there is a link called **Uploaded tracks**, click it, and all the uploaded tracks are listed on the right side below the query box, you can click any track to insert the track name into the query box as usual.
+
 ## Manage private tracks
+You can **Delete** or **Rename** the uploaded tracks throught **Manage Tracks** page.
 
 # STQL
 ## Language specification
