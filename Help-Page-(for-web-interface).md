@@ -49,7 +49,7 @@
 # User account
 ## Registration
 If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to upload your own files for analysis, manage your query histories, you need to register an account first.  
-The registration is very easy, just click `Sign up` on the right corner of the header, then follow the instructions.
+The registration is very easy, just click `Sign up` on the upper right of the header, then follow the instructions.
 
 ## Login
 After login, there are more links on the header, you can click them. There functions are:
