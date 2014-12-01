@@ -1,0 +1,1 @@
+We can install STAP(Signal Track Analytical Processing system) locally without the UI part.
