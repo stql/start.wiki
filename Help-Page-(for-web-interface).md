@@ -188,7 +188,7 @@ Compute the average H3K04me1 signal for each 100bp bin across the whole genome, 
 We use `each` as the value model, and `vd_sum` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
 select *
-from project T on create bins with length 100 with vd_sum using each model;
+from project T on generate bins with length 100 with vd_sum using each model;
 ```
 ***T*** is the track we want to analyze, in this example, we use the following track.
 ```
