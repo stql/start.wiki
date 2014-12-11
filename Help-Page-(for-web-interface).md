@@ -267,7 +267,7 @@ select *
 from coalesce
 (select t.interval.chr, t.interval.chrstart, t.interval.chrend, t.interval.value
 from T t
-where t.interval.value > 2) n with vd_avg using each;
+where t.interval.value > 2) n with vd_avg using each model;
 ```
 ```
 T ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
@@ -384,7 +384,7 @@ from project (select * from T1 union all
 select * from T2 union all
 ...
 select * from Tn) U
-on generate bins with length 100 with vd_sum using each;
+on generate bins with length 100 with vd_sum using each model;
 ```
 ```
 Ti ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878...... .narrowPeak`
@@ -423,7 +423,7 @@ Identify regions, in the form of 2000bp bins, that overlap the binding peaks of 
 ```sql
 insert overwrite table T1_i bin
 select *
-from project Pi on generate bins with length 2000 with vd_sum using each;
+from project Pi on generate bins with length 2000 with vd_sum using each model;
 ```
 ```
 Pi ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562 .narrowPeak`
@@ -456,7 +456,7 @@ where T3.interval.value > 2;
 ```sql
 insert overwrite table T5
 select *
-from project R on T4 with vd_sum using each;
+from project R on T4 with vd_sum using each model;
 ```
 ```
 R ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
@@ -505,7 +505,7 @@ from T1;
 ```sql
 insert overwrite table T3
 select *
-from project GJ on T2 with vd_sum using each;
+from project GJ on T2 with vd_sum using each model;
 ```
 ```
 GJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
@@ -514,7 +514,7 @@ GJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
 ```sql
 insert overwrite table T4
 select *
-from project GC on T2 with vd_sum using each;
+from project GC on T2 with vd_sum using each model;
 ```
 ```
 GC ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
@@ -523,7 +523,7 @@ GC ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
 ```sql
 insert overwrite table T5
 select *
-from project KJ on T2 with vd_sum using each;
+from project KJ on T2 with vd_sum using each model;
 ```
 ```
 KJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
@@ -532,7 +532,7 @@ KJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
 ```sql
 insert overwrite table T6
 select *
-from project KC on T2 with vd_sum using each;
+from project KC on T2 with vd_sum using each model;
 ```
 ```
 KC ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
