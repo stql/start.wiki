@@ -146,6 +146,7 @@ UW DNaseI HS | wgEncodeUwDnase
 UW Histone | wgEncodeUwHistone
 UW Repli-seq | wgEncodeUwRepliSeq
 UW CTCF Binding | wgEncodeUwTfbs
+Human Meta Tracks | HumanMetaTracks  
 
 We will always use this method to insert tables through the whole page.
 
