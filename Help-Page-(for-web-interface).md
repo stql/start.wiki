@@ -352,8 +352,8 @@ select *
 from B exclusivejoin P;
 ```
 ```
-B ~ BAR_Gm12878_merged.bed (not uploaded in our cluster)
-P ~ PRM_Gm12878_merged.bed (not uploaded in our cluster)
+B ~ `HumanMetaTracks`.`BAR_Gm12878_merged.bed` 
+P ~ `HumanMetaTracks`.`PRM_Gm12878_merged.bed` 
 ```
 ##### Step2
 ```sql
