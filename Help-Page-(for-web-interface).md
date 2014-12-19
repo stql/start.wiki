@@ -479,17 +479,13 @@ Identify genes with significant differential binding signals at their promoters 
 ```sql
 insert overwrite table T1
 select *
-from (select G.interval.chr, G.interval.chrstart – 1500, G.interval.start + 500,
-G.interval.value,
-G.interval.strand
+from (select G.interval.chr, G.interval.chrstart – 1500 as chrstart, G.interval.chrstart + 500 as chrend
 from G
-where G.interval.strand = ‘+’
+where G.interval.feature = 'gene' and G.interval.attributes like '%gene_type "protein_coding"%' and G.interval.strand = '+' 
 union all
-select G.interval.chr, G.interval.chrend – 500, G.interval.chrend + 1500,
-G.interval.value,
-G.interval.strand
+select G.interval.chr, G.interval.chrend – 500 as chrstart, G.interval.chrend + 1500 as chrend
 from G
-where G.interval.strand = ‘-’) U;
+where G.interval.feature = 'gene' and G.interval.attributes like '%gene_type "protein_coding"%' and G.interval.strand = '-') U;
 ```
 ```
 G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding genes)
