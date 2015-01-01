@@ -463,8 +463,9 @@ R ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
 ```
 ##### Step6
 ```sql
-select avg(T5.interval.value)
-from T5;
+select * 
+from T5
+where T5.interval.value > 3
 ```
 ### CQ5
 #### Technical Description
