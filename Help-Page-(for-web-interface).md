@@ -188,8 +188,10 @@ Compute the average H3K04me1 signal for each 100bp bin across the whole genome, 
 #### Detail
 We use `each` as the value model, and `vd_sum` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
-select *
-from project T on generate bins with length 100 with vd_sum using each model;
+SELECT *
+FROM PROJECT T
+ON
+  GENERATE BINS WITH LENGTH 100 WITH VD_SUM USING EACH MODEL;
 ```
 ***T*** is the track we want to analyze, in this example, we use the following track.
 ```
@@ -206,14 +208,16 @@ Compute the expression level of each gene, defined as the average number of read
 #### Detail
 For this query, we have to use `vd_avg` as the value derivation method, and also use `each` as the value model.
 ```sql
-select *
-from project T1 on
-(select t.interval.chr, t.interval.chrstart, t.interval.chrend
-  from T2 t
-  where t.interval.feature = 'gene') gene with vd_avg using each model;
+SELECT *
+FROM PROJECT T1
+ON (
+  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend
+  FROM T2 t
+  WHERE t.interval.feature = 'gene'
+) gene WITH VD_AVG USING EACH MODEL;
 ```
 ```
-T1 ~`wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
+T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
 T2 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ### SQ3
@@ -225,8 +229,8 @@ Identify genomic regions within signal peaks of both H3K4me1 and H3K27ac, which 
 #### Detail
 For this query, we should use our built-in `intersectjoin` operator.
 ```sql
-select *
-from T1 intersectjoin T2;
+SELECT *
+FROM T1 INTERSECTJOIN T2;
 ```
 ```
 T1 ~ `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k04me1UcdPk.narrowPeak`
@@ -242,13 +246,16 @@ Identify expression outside annotated level-1 (experimentally validated) and lev
 #### Detail
 For this query, we should mainly use our built-in `exclusivejoin` operator and other filtering conditions.
 ```sql
-select *
-from T1 exclusivejoin
-(select t.interval.chr, t.interval.chrstart, t.interval.chrend
-from T2 t
-where t.interval.feature = 'gene' and
-t.interval.attributes like '%gene_type "protein_coding"%' and
-(t.interval.attributes like '%level 1%' or t.interval.attributes like '%level 2%')) g;
+SELECT *
+FROM T1
+EXCLUSIVEJOIN (
+  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend
+  FROM T2 t
+  WHERE t.interval.feature = 'gene' AND 
+    t.interval.attributes LIKE '%gene_type "protein_coding"%' AND (
+      t.interval.attributes LIKE '%level 1%' OR t.interval.attributes LIKE '%level 2%'
+    )
+) g;
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
@@ -263,14 +270,15 @@ Identify continuous regions with significant expression, which could correspond 
 #### Detail
 For finding continuous regions, we should use our built-in `coalesce` operator.
 ```sql
-select *
-from coalesce
-(select t.interval.chr, t.interval.chrstart, t.interval.chrend, t.interval.value
-from T t
-where t.interval.value > 2) n with vd_avg using each model;
+SELECT *
+FROM COALESCE (
+  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend, t.interval.value
+  FROM T1 t
+  WHERE t.interval.value > 2
+) n WITH VD_AVG USING EACH MODEL;
 ```
 ```
-T ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
+T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
 ```
 ### SQ6
 #### Technical Description
@@ -280,9 +288,9 @@ Demonstrate the use of location comparison operators
 Identify regions with binding peaks of different transcription factors, which can be used to identify functionally related factors
 #### Detail
 ```sql
-select *
-from T1 t1, T2 t2
-where t1.interval overlaps with t2.interval;
+SELECT *
+FROM T1 t1, T2 t2
+WHERE t1.interval OVERLAPS WITH t2.interval;
 ```
 ```
 T1 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CfosStdPk.narrowPeak`
@@ -296,12 +304,12 @@ Demonstrate the use of interval lengths
 Identify all annotated genes longer than a certain length
 #### Detail
 ```sql
-select *
-from T t
-where t.interval.feature = 'gene' and length(t.interval) > 1000;
+SELECT *
+FROM T1 t
+WHERE t.interval.feature = 'gene' AND LENGTH(t.interval) > 1000;
 ```
 ```
-T ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ### SQ8
 #### Technical Description
@@ -311,13 +319,12 @@ Demonstrate aggregating values
 Counting the number of annotated non-protein-coding genes
 #### Detail
 ```sql
-select count(*)
-from T t
-where t.interval.feature = 'gene' and
-t.interval.attributes not like '%gene_type "protein_coding"%';
+SELECT COUNT(*)
+FROM T1 t
+WHERE t.interval.feature = 'gene' AND t.interval.attributes NOT LIKE '%gene_type "protein_coding"%';
 ```
 ```
-T ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ### CQ1
 #### Technical Description
