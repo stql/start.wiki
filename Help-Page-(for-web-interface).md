@@ -587,11 +587,11 @@ INSERT OVERWRITE TABLE T9
 INSERT OVERWRITE TABLE T10
   SELECT *
   FROM (
-    SELECT T9.interval.chr, T9.interval.chrstart + 1500, T9.interval.chrstart + 1500
+    SELECT T9.interval.chr, T9.interval.chrstart + 1500, T9.interval.chrstart + 1500, T9.interval.strand
     FROM T9
     WHERE T9.interval.strand = '+'
     UNION ALL
-    SELECT T9.interval.chr, T9.interval.chrend – 1500, T9.interval.chrend – 1500
+    SELECT T9.interval.chr, T9.interval.chrend – 1500, T9.interval.chrend – 1500, T9.interval.strand
     FROM T9
     WHERE T9.interval.strand = '-'
   ) U;
