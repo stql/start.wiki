@@ -53,7 +53,7 @@ The registration is very easy, just click `Sign up` on the upper right of the he
 
 ## Login
 After login, there are more links on the header, you can click them. Their functions are:
-* **STAP**: This is the main page, you can input and submit queries
+* **START**: This is the main page, you can input and submit queries
 * **Manage Tracks**: You can upload and manage your own track files here.
 * **My Queries**: You can manage your query histories here
 * **Other's Queries**: You can view queries shared by others, and use them directly.
