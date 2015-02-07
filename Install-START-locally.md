@@ -1,7 +1,7 @@
-We can install STAP(Signal Track Analytical Processing system) locally without the UI part.
+We can install START(Signal Track Analytical Research Tool) locally without the UI part.
 # Install Linux System
 You need to install linux system on a machine, Ubuntu is often recommended.  
-You can download the installation image here: http://www.ubuntu.com/download
+You can download the image here: http://www.ubuntu.com/download
 # Install JDK 6 or higher
 You need to install JDK 6 or higher, oracle jdk is recommended.  
 http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase6-419409.html#jdk-6u45-oth-JPR  
