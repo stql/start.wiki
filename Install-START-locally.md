@@ -22,7 +22,7 @@ Even for one machine, we recommend **Pseudo-Distributed Mode**.
 SingleNode install : http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html  
 If you have multiple machines, you can refer to the Cluster install.  
 Cluster install : http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html  
-Remember to set `JAVA_HOME` is `conf/hadoop.env.sh`.
+Remember to set `JAVA_HOME` in `conf/hadoop.env.sh`.
 
 # Install Remote Metastore for Hive
 # Install our compiled binary file
