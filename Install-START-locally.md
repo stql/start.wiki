@@ -1,9 +1,10 @@
-We can install START(Signal Track Analytical Research Tool) locally without the UI part.
+We can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally without the UI part.
 # Install Linux System
-You need to install linux system on a machine, Ubuntu is often recommended.  
-You can download the image here: http://www.ubuntu.com/download
+You need to install linux system on a machine, Ubuntu is often recommended.
+You can download the image here:
+http://www.ubuntu.com/download
 # Install JDK 6 or higher
-You need to install JDK 6 or higher, oracle jdk is recommended.  
+You need to install JDK 6 or higher, Oracle JDK is recommended.  
 http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase6-419409.html#jdk-6u45-oth-JPR  
 After that, make sure
 ```shell
@@ -15,14 +16,16 @@ java version "1.6.0_35"
 Java(TM) SE Runtime Environment (build 1.6.0_35-b10)
 Java HotSpot(TM) 64-Bit Server VM (build 20.10-b01, mixed mode)
 ```
-# Install Latest Hadoop 1.2.x on system
+# Install Latest Hadoop 1.2.x on system  
 As hadoop is a distributed computation framework, at least two machines are recommended.  
-If you only have one machine, you should refer to SingleNode install.
+If you only have one machine, you should refer to SingleNode install.  
 Even for one machine, we recommend **Pseudo-Distributed Mode**.  
-SingleNode install : http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html  
+SingleNode install :  
+http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html  
 If you have multiple machines, you can refer to the Cluster install.  
-Cluster install : http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html  
-Remember to set `JAVA_HOME` in `conf/hadoop.env.sh`.
+Cluster install :  
+http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html  
+Remember to set `JAVA_HOME` in `conf/hadoop.env.sh`.  
 
 # Install Remote Metastore for Hive
 # Install our compiled binary file
@@ -32,5 +35,5 @@ Remember to set `JAVA_HOME` in `conf/hadoop.env.sh`.
 1. Download the binary archive from the download page {missing download link}
 1. Decompress the binary archive
 1. Go the root directory of the decompressed files
-1. Run the STAP system by the command
+1. Run the **START** system by the command
 `./bin/hive`
