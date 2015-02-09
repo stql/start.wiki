@@ -519,7 +519,7 @@ G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding gene
 ###### Step 2
 ```sql
 INSERT OVERWRITE TABLE T2
-  SELECT DISTINCT T1.interval.chr, T1.interval.chrstart, T1.interval.chrend, T1.interval.value
+  SELECT DISTINCT T1.interval.chr, T1.interval.chrstart, T1.interval.chrend
   FROM T1;
 ```
 ###### Step 3
