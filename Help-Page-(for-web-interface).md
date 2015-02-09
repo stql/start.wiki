@@ -504,7 +504,7 @@ Identify genes with significant differential binding signals at their promoters 
 INSERT OVERWRITE TABLE T1
   SELECT *
   FROM (
-    SELECT G.interval.chr, G.interval.chrstart – 1500 AS chrstart, G.interval.chrstart + 500 AS chrend, G.interval.strand, G.interval.value
+    SELECT G.interval.chr, G.interval.chrstart – 1500 AS chrstart, G.interval.chrstart + 500 AS chrend, G.interval.strand
     FROM G
     WHERE G.interval.feature = 'gene' and G.interval.attributes like '%gene_type "protein_coding"%' and G.interval.strand = '+' 
     UNION ALL
