@@ -508,7 +508,7 @@ INSERT OVERWRITE TABLE T1
     FROM G
     WHERE G.interval.feature = 'gene' and G.interval.attributes like '%gene_type "protein_coding"%' and G.interval.strand = '+' 
     UNION ALL
-      SELECT G.interval.chr, G.interval.chrend – 500 AS chrstart, G.interval.chrend + 1500 AS chrend, G.interval.strand, G.interval.value
+      SELECT G.interval.chr, G.interval.chrend – 500 AS chrstart, G.interval.chrend + 1500 AS chrend, G.interval.strand
       FROM G
       WHERE G.interval.feature = 'gene' AND G.interval.attributes LIKE '%gene_type "protein_coding"%' AND G.interval.strand = '-'
   ) U;
