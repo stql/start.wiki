@@ -378,7 +378,7 @@ INSERT OVERWRITE TABLE T2
   WHERE G.interval.level < 3 and distance(T1.interval, G.interval) < 10000;
 ```
 ```
-G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-codinggenes)
+G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding genes)
 ```
 ###### Step 3
 ```sql
