@@ -67,7 +67,7 @@ After login, you can click **Account** on the header to change the password or d
 # Query
 ## Input a Query
 No matter which page we are staying on, we can always return to the home page immediately by clicking **START** on the upper left.  
-We can input our query, give it a name, then click **Submit**, we will be redirected into a new page which can show the job running status.  
+We can input our query, give it a name(***This is a must***), then click **Submit**, we will be redirected into a new page which can show the job running status.  
 The most common status is ***RUNNING***, when it is finished, the result page is displayed.  
 Our UI also provides syntax highlight, different parts of a query are rendered with different colors, for example, keywords are purple, while file extensions are light blue.
 ### Issue multiple queries in one single track
