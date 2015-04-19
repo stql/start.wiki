@@ -46,6 +46,8 @@
     * [5. Identify promoters with differential protein binding, after adjusting for background signals](#5-identify-promoters-with-differential-protein-binding-after-adjusting-for-background-signals)
     * [6. Use bi-directional transcription signals to detect potential enhancer RNAs](#6-use-bi-directional-transcription-signals-to-detect-potential-enhancer-rnas)
 
+[Source code](#source-code)
+
 # User account
 ## Registration
 If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to upload your own files for analysis, manage your query histories, you need to register an account first.  
@@ -641,4 +643,6 @@ INSERT OVERWRITE TABLE T3
   SELECT *
   FROM T1 INTERSECTJOIN T2;
 ```
-[Source Code](#source-code)
+
+# Source code
+We have implemented all the operations in python with two objectives. One objective is to valid the correctness of our ***START*** system, the other objective is to compare the execution time between python scripts and our ***START*** system.
