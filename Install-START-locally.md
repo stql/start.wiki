@@ -1,6 +1,6 @@
 We can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally without the UI part.
 # Install Linux System
-You need to install linux system on a machine, Ubuntu is often recommended.
+You need to install linux system on a machine, Ubuntu is often recommended.  
 You can download the image here:
 http://www.ubuntu.com/download
 # Install JDK 6 or higher
