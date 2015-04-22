@@ -29,7 +29,8 @@ http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html
 Remember to set `JAVA_HOME` in `conf/hadoop-env.sh`.  
 
 # Install Remote Metastore for Hive
-You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.
+You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
+We suggest using MySQL as the remote metastore database, 
 # Install our compiled binary file
 1. Ensure the Hadoop 1.2.x is installed correctly
 1. Ensure the Hadoop HDFS and Hadoop MapReduce framework are started and ready.
