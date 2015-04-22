@@ -25,7 +25,7 @@ http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html
 If you have multiple machines, you can refer to the Cluster install.  
 Cluster install :  
 http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html  
-Remember to set `JAVA_HOME` in `conf/hadoop.env.sh`.  
+Remember to set `JAVA_HOME` in `conf/hadoop-env.sh`.  
 
 # Install Remote Metastore for Hive
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.
