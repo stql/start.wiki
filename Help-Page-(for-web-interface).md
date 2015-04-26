@@ -343,17 +343,13 @@ T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 Counting the number of transcription factors with a binding peak overlapping each genomic location. Neighboring locations with the same count are coalesced to reduce the length of the output list. This query can be used as one step in Identify high occupancy (HOT) regions.
 ##### Detail
 ```sql
-SELECT *
-FROM DISCRETIZE (
-  SELECT * FROM T1 UNION ALL
-  SELECT * FROM T2 UNION ALL
-  ...
-  SELECT * FROM Tn 
-) U WITH VD_SUM USING EACH MODEL;
-```
-```
-Ti ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878...... .narrowPeak`
-(all gm12878 narrow peak files in the category `wgEncodeSydhTfbs` )
+CREATE TRACK CQ1 AS 
+SELECT * FROM DISCRETIZE
+(SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value 
+FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Bhlhe40cIggmusPk t1 UNION ALL  
+SELECT t2.interval.chr,t2.interval.chrstart, t2.interval.chrend, t2.interval.value 
+FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Brca1a300IggmusPk t2) 
+WITH VD_SUM USING EACH MODEL;
 ```
 
 #### 2. Identify gene-distal regulatory regions
@@ -364,29 +360,24 @@ Identify binding-active regions that are not within promoter-proximal regulatory
 ##### Detail
 ###### Step 1
 ```sql
-INSERT OVERWRITE TABLE T1
-  SELECT *
-  FROM B EXCLUSIVEJOIN P;
-```
-```
-B ~ `HumanMetaTracks`.`BAR_Gm12878_merged.bed` 
-P ~ `HumanMetaTracks`.`PRM_Gm12878_merged.bed` 
+CREATE TRACK CQ2step1 AS
+SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+FROM (humanmetatracks.bar_gm12878_merged EXCLUSIVEJOIN humanmetatracks.prm_gm12878_merged) t;
 ```
 ###### Step 2
 ```sql
-INSERT OVERWRITE TABLE T2
-  SELECT T1.interval.chr, T1.interval.chrstart, T1.interval.chrend
-  FROM T1, G
-  WHERE G.interval.level < 3 and distance(T1.interval, G.interval) < 10000;
-```
-```
-G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use high-confidence annotated genes: level 1 and 2)
+CREATE TRACK CQ2step2 AS
+SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
+FROM CQ2step1 t1, 
+   (SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
+    FROM wgencodegencode.gencode_v19_annotation g 
+    WHERE g.interval.feature = 'gene' AND
+      (g.interval.attributes LIKE '%level 1%' or g.interval.attributes LIKE '%level 2%'))   t2 WHERE distance(t1.interval, t2.interval) < 10000;
 ```
 ###### Step 3
 ```sql
-INSERT OVERWRITE TABLE T3
-  SELECT *
-  FROM T1 EXCLUSIVEJOIN T2;
+CREATE TRACK CQ2 AS
+SELECT * FROM CQ2step1 EXCLUSIVEJOIN CQ2step2;
 ```
 
 #### 3. Identify intergenic regions with active transcription factor binding
@@ -396,43 +387,38 @@ Identify transcription factor binding sites, in the form of 100bp bins, that are
 ##### Detail
 ###### Step 1
 ```sql
-INSERT OVERWRITE TABLE T1
-  SELECT *
-  FROM PROJECT (
-    SELECT * FROM T1 UNION ALL
-    SELECT * FROM T2 UNION ALL
-    ...
-    SELECT * FROM Tn
-) U ON GENERATE BINS WITH LENGTH 100 WITH VD_SUM USING EACH MODEL;
-```
-```
-Ti ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878...... .narrowPeak`
-(all gm12878 narrow peak files in the category `wgEncodeSydhTfbs` )
+CREATE TRACK CQ3step1 AS
+SELECT u.interval.chr, u.interval.chrstart, u.interval.chrend, u.interval.value 
+FROM
+   (SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value 
+    FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Bhlhe40cIggmusPk t1 UNION ALL 
+    SELECT t2.interval.chr,t2.interval.chrstart, t2.interval.chrend, t2.interval.value 
+    FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Brca1a300IggmusPk t2) u;
 ```
 ###### Step 2
 ```sql
-INSERT OVERWRITE TABLE T2
-  SELECT *
-  FROM T1
-  WHERE T1.interval.value > 0;
+CREATE TRACK CQ3step2 AS
+SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+FROM (PROJECT CQ3step1 ON GENERATE BINS WITH LENGTH 100 WITH VD_SUM USING EACH MODEL) t 
+WHERE t.interval.value > 0;
 ```
 ###### Step 3
 ```sql
-INSERT OVERWRITE TABLE T3
-  SELECT T2.interval.chr, T2.interval.chrstart, T2.interval.chrend
-  FROM T2, G
-  WHERE G.interval.level < 3 AND DISTANCE(T2.interval, G.interval) < 10000;
+CREATE TRACK CQ3step3 AS
+SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
+FROM CQ3step2 t1, 
+    (SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
+     FROM wgencodegencode.gencode_v19_annotation g 
+     WHERE g.interval.feature = 'gene' 
+      AND (g.interval.attributes LIKE '%level 1%' OR g.interval.attributes LIKE '%level 2%')) t2 WHERE distance(t1.interval, t2.interval) < 10000;
 ```
-```
-G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use high-confidence annotated genes: level 1 and 2)
-```
+
 ###### Step 4
 ```sql
-INSERT OVERWRITE TABLE T4
-  SELECT *
-  FROM COALESCE (
-    SELECT * FROM T2 EXCLUSIVEJOIN T3
-  ) E;
+CREATE TRACK CQ3 AS
+SELECT * FROM COALESCE 
+    (SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
+     FROM (CQ3step2 EXCLUSIVEJOIN CQ3step3) t1) t2;
 ```
 
 #### 4. Identify extensive regions with strong H3K27ac signals as potential super enhancers
@@ -503,113 +489,69 @@ Identify genes with significant differential binding signals at their promoters 
 ##### Detail  
 ###### Step 1
 ```sql
-INSERT OVERWRITE TABLE T1
-  SELECT *
-  FROM (
-    SELECT G.interval.chr, G.interval.chrstart – 1500 AS chrstart, G.interval.chrstart + 500 AS chrend, G.interval.strand
-    FROM G
-    WHERE G.interval.feature = 'gene' and G.interval.attributes like '%gene_type "protein_coding"%' and G.interval.strand = '+' 
-    UNION ALL
-      SELECT G.interval.chr, G.interval.chrend – 500 AS chrstart, G.interval.chrend + 1500 AS chrend, G.interval.strand
-      FROM G
-      WHERE G.interval.feature = 'gene' AND G.interval.attributes LIKE '%gene_type "protein_coding"%' AND G.interval.strand = '-'
-  ) U;
+CREATE TRACK CQ5step1 AS
+SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend, t.interval.strand 
+FROM wgencodegencode.gencode_v19_annotation t 
+WHERE t.interval.feature = 'gene' AND
+t.interval.attributes LIKE '%gene_type "protein_coding"%';
 ```
-```
-G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding genes)
-```
+
 ###### Step 2
 ```sql
-INSERT OVERWRITE TABLE T2
-  SELECT DISTINCT T1.interval.chr, T1.interval.chrstart, T1.interval.chrend
-  FROM T1;
+CREATE TRACK CQ5step2 AS
+SELECT DISTINCT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+FROM 
+    (SELECT t1.interval.chr, t1.interval.chrstart - 1500 as chrstart, t1.interval.chrstart     + 500 AS chrend 
+    FROM CQ5step1 t1
+    WHERE t1.interval.strand = '+' UNION ALL 
+        SELECT t2.interval.chr, t2.interval.chrend - 500 AS chrstart, t2.interval.chrend +  1500 AS chrend 
+        FROM CQ5step1 t2 
+        WHERE t2.interval.strand = '-') t;
 ```
 ###### Step 3
 ```sql
-INSERT OVERWRITE TABLE T3
-  SELECT *
-  FROM PROJECT GJ ON T2 WITH VD_SUM USING EACH MODEL;
+CREATE TRACK CQ5step3 AS 
+SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value - t2.interval.value AS value 
+FROM (PROJECT wgencodesydhtfbs.wgencodesydhtfbsgm12878jundiggrabsig ON
+CQ5step2 WITH VD_SUM USING EACH MODEL) t1, (PROJECT wgencodesydhtfbs.wgencodesydhtfbsgm12878inputstdsig ON CQ5step2 WITH VD_SUM USING EACH MODEL) t2 WHERE t1.interval COINCIDES WITH t2.interval;
 ```
-```
-GJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
-```
+
 ###### Step 4
 ```sql
-INSERT OVERWRITE TABLE T4
-  SELECT *
-  FROM PROJECT GC ON T2 WITH VD_SUM USING EACH MODEL;
+CREATE TRACK CQ5step4 AS
+SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value - t2.interval.value AS value 
+FROM (PROJECT wgencodesydhtfbs.wgencodesydhtfbsk562jundiggrabsig ON CQ5step2
+WITH VD_SUM USING EACH MODEL) t1, (PROJECT wgencodesydhtfbs.wgencodesydhtfbsk562inputstdsig
+ON CQ5step2 WITH VD_SUM USING EACH MODEL) t2 WHERE t1.interval COINCIDES WITH t2.interval;
 ```
-```
-GC ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
-```
+
 ###### Step 5
 ```sql
-INSERT OVERWRITE TABLE T5
-  SELECT *
-  FROM PROJECT KJ ON T2 WITH VD_SUM USING EACH MODEL;
+CREATE TRACK CQ5step5 AS
+SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value / t2.interval.value AS value 
+FROM CQ5step3 t1, 
+    (SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend,t.interval.value 
+     FROM CQ5step4 t WHERE t.interval.value != 0) t2 
+     WHERE t1.interval COINCIDES WITH t2.interval;
 ```
-```
-KJ ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
-```
+
 ###### Step 6
 ```sql
-INSERT OVERWRITE TABLE T6
-  SELECT *
-  FROM PROJECT KC ON T2 WITH VD_SUM USING EACH MODEL;
+CREATE TRACK CQ5step6 AS
+SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+FROM CQ5step5 t 
+WHERE t.interval.value > 2;
 ```
-```
-KC ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
-```
+
 ###### Step 7
 ```sql
-INSERT OVERWRITE TABLE T7
-  SELECT T3.interval.chr, T3.interval.chrstart, T3.interval.chrend, 
-    (T3.interval.value – T4.interval.value) / (T5.interval.value – T6.interval.value)
-  FROM T3, T4, T5, T6
-  WHERE T3.interval COINCIDES WITH T4.interval AND
-    T4.interval COINCIDES WITH T5.interval AND
-    T5.interval COINCIDES WITH T6.interval;
-```
-###### Step 8
-```sql
-INSERT OVERWRITE TABLE T8
-  SELECT *
-  FROM T7
-  WHERE T7.interval.value > 2;
-```
-###### Step 9
-```sql
-INSERT OVERWRITE TABLE T9
-  SELECT T1.interval.chr, T1.interval.chrstart, T1.interval.chrend, T1.interval.strand
-  FROM T1, T8
-  WHERE T1.interval COINCIDES WITH T8.interval;
-```
-###### Step 10
-```sql
-INSERT OVERWRITE TABLE T10
-  SELECT *
-  FROM (
-    SELECT T9.interval.chr, T9.interval.chrstart + 1500, T9.interval.chrstart + 1500, T9.interval.strand
-    FROM T9
-    WHERE T9.interval.strand = '+'
-    UNION ALL
-    SELECT T9.interval.chr, T9.interval.chrend – 1500, T9.interval.chrend – 1500, T9.interval.strand
-    FROM T9
-    WHERE T9.interval.strand = '-'
-  ) U;
-```
-###### Step 11
-```sql
-INSERT OVERWRITE TABLE T11
-  SELECT G.interval.chr, G.interval.chrstart, G.interval.chrend, G.interval.strand
-  FROM G, T10
-  WHERE G.interval.strand = T10.interval.strand AND (
-    G.interval.strand = '+' AND T10.interval IS PREFIX OF G.interval OR
-    G.interval.strand = '-' AND T10.interval IS SUFFIX OF G.interval
-  );
-```
-```
-G ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf` (only use protein-coding genes)
+CREATE TRACK CQ5 AS
+SELECT * 
+FROM (SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.strand       
+      FROM CQ5step1 t1, (SELECT t.interval.chr, t.interval.chrstart + 1500 AS chrstart,            t.interval.chrstart + 1500 AS chrend FROM CQ5step6 t) t2 
+      WHERE t1.interval.strand = '+' and t2.interval IS PREFIX OF
+t1.interval UNION ALL SELECT tr1.interval.chr, tr1.interval.chrstart, tr1.interval.chrend,
+tr1.interval.strand FROM CQ5step1 tr1, (SELECT tr.interval.chr, tr.interval.chrend - 1500 AS chrstart, tr.interval.chrend - 1500 AS chrend FROM CQ5step6 tr) tr2 WHERE tr1.interval.strand = '-' AND tr2.interval IS SUFFIX OF tr1.interval) u;
 ```
 
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
@@ -619,7 +561,7 @@ Identify genomic regions with bi-directional transcription at their flanking reg
 ##### Detail
 ###### Step 1
 ```sql
-INSERT OVERWRITE TABLE T1
+CREATE TRACK CQ6step1 AS 
   SELECT P.interval.chr, P.interval.chrstart – 200, P.interval.chrend - 200
   FROM P
   WHERE P.interval.value > 2;
@@ -629,7 +571,7 @@ P ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bi
 ```
 ###### Step 2
 ```sql
-INSERT OVERWRITE TABLE T2
+CREATE TRACK CQ6step2 AS
   SELECT N.interval.chr, N.interval.chrstart + 200, N.interval.chrend + 200
   FROM N
   WHERE N.interval.value > 2;
@@ -639,9 +581,9 @@ N ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.b
 ```
 ###### Step 3
 ```sql
-INSERT OVERWRITE TABLE T3
+CREATE TRACK CQ6 AS 
   SELECT *
-  FROM T1 INTERSECTJOIN T2;
+  FROM CQ6step1 INTERSECTJOIN CQ6step2;
 ```
 
 # Source code
