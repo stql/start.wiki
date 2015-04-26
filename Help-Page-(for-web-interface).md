@@ -372,12 +372,14 @@ FROM CQ2step1 t1,
    (SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
     FROM wgencodegencode.gencode_v19_annotation g 
     WHERE g.interval.feature = 'gene' AND
-      (g.interval.attributes LIKE '%level 1%' or g.interval.attributes LIKE '%level 2%'))   t2 WHERE distance(t1.interval, t2.interval) < 10000;
+         (g.interval.attributes LIKE '%level 1%' or g.interval.attributes LIKE '%level 2%')) t2 
+WHERE distance(t1.interval, t2.interval) < 10000;
 ```
 ###### Step 3
 ```sql
 CREATE TRACK CQ2 AS
-SELECT * FROM CQ2step1 EXCLUSIVEJOIN CQ2step2;
+SELECT * 
+FROM CQ2step1 EXCLUSIVEJOIN CQ2step2;
 ```
 
 #### 3. Identify intergenic regions with active transcription factor binding
@@ -409,8 +411,9 @@ SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend
 FROM CQ3step2 t1, 
     (SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
      FROM wgencodegencode.gencode_v19_annotation g 
-     WHERE g.interval.feature = 'gene' 
-      AND (g.interval.attributes LIKE '%level 1%' OR g.interval.attributes LIKE '%level 2%')) t2 WHERE distance(t1.interval, t2.interval) < 10000;
+     WHERE g.interval.feature = 'gene' AND 
+          (g.interval.attributes LIKE '%level 1%' OR g.interval.attributes LIKE '%level 2%')) t2 
+WHERE distance(t1.interval, t2.interval) < 10000;
 ```
 
 ###### Step 4
