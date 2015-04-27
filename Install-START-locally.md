@@ -28,8 +28,21 @@ http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html
 Remember to set `JAVA_HOME` in `conf/hadoop-env.sh`. 
 
 # Install START system
-Our START system is based on hive 0.12, and please read official installation guide for hive carefully from this [link](https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation).
-Download our tarball here, and refer [Installing from a Tarball](https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation#AdminManualInstallation-InstallingfromaTarball)
+Our START system is based on hive 0.12, and you can refer to this [link]  (https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation)
+to get the idea of installing hive, but our steps are a little easier than that.  
+First make sure your hadoop is configured correctly and is running.  
+Download our [tarball](http://test) here, extract it.  
+Suppose the hadoop directory is installed in your $HOME folder, and the directory name is hadoop-1.2.1, and the extracted hive directory is also in your $HOME folder, you should add these three lines into `$HOME/.bashrc` file.
+```shell
+HADOOP_HOME=$HOME/hadoop-1.2.1
+HIVE_HOME=$HOME/hive
+PATH=$HADOOP_HOME/bin:$HIVE_HOME/bin:$PATH
+```
+then execute the following command from terminal,
+```shell
+source ~/.bashrc
+```
+Then type hive in the terminal, it will succeed.
 
 # Install Remote Metastore for Hive
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
