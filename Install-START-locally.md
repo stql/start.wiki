@@ -1,5 +1,5 @@
-We can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally without the UI part.  
-As **START** system is a modified version of Hive, the installers should have a good knowledge of Hive installation and configuration.  
+You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally without the UI part.  
+As **START** system is a modified version of Hive, the user should have a good knowledge of Hive installation and configuration.  
 # Install Linux System
 You need to install linux system on a machine, Ubuntu is often recommended.  
 You can download the image here:
