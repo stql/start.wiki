@@ -25,7 +25,7 @@ http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html
 If you have multiple machines, you can refer to the Cluster install.  
 Cluster install :  
 http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html  
-Remember to set `JAVA_HOME` in `conf/hadoop-env.sh`. 
+Remember to set `JAVA_HOME` in `conf/hadoop-env.sh` as the instruction said.
 
 # Install START system
 * Our START system is based on hive 0.12, and you can refer to this [link]  (https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation)
