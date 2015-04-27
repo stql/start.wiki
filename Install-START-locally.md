@@ -39,3 +39,21 @@ We suggest using MySQL as the remote metastore database,
 1. Go the root directory of the decompressed files
 1. Run the **START** system by the command
 `./bin/hive`
+
+# Compiling 
+If you are interested, you can clone our source code from github and compile it to build the binary executable files, you can use this command to 
+```shell
+git clone https://github.com/stql/start.git
+```
+fetch the source code.  
+This project uses ant to build, so make sure you have already installed ant, in Ubuntu, it is often this:
+```shell
+sudo apt-get install ant ant-contrib
+sudo ln -s /usr/share/java/ant-contrib.jar /usr/share/ant/lib/
+```
+then
+```shell
+ant clean package
+```
+
+
