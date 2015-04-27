@@ -25,12 +25,11 @@ http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html
 If you have multiple machines, you can refer to the Cluster install.  
 Cluster install :  
 http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html  
-Remember to set `JAVA_HOME` in `conf/hadoop-env.sh`.  
+Remember to set `JAVA_HOME` in `conf/hadoop-env.sh`. 
 
-# Install Remote Metastore for Hive
-You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
-We suggest using MySQL as the remote metastore database, 
-# Install our compiled binary file
+# Install START system
+Our START system is based on hive 0.12, and please read official installation guide for hive carefully from this [link](https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation).
+
 1. Ensure the Hadoop 1.2.x is installed correctly
 1. Ensure the Hadoop HDFS and Hadoop MapReduce framework are started and ready.
 1. Ensure the environment variable "HADOOP_HOME" is configured correctly
@@ -38,7 +37,12 @@ We suggest using MySQL as the remote metastore database,
 1. Decompress the binary archive
 1. Go the root directory of the decompressed files
 1. Run the **START** system by the command
-`./bin/hive`
+`./bin/hive` 
+
+# Install Remote Metastore for Hive
+You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
+We suggest using MySQL as the remote metastore database, 
+
 
 # Compiling 
 If you are interested, you can clone our source code from github and compile it to build the binary executable files, you can use this command to 
@@ -55,6 +59,5 @@ then
 ```shell
 ant clean package
 ```
-The `build/dist` folder is the compiled package.
-
+The `build/dist` is the compiled package.
 
