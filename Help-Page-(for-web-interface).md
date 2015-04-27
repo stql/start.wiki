@@ -344,11 +344,12 @@ Counting the number of transcription factors with a binding peak overlapping eac
 ##### Detail
 ```sql
 CREATE TRACK CQ1 AS 
-SELECT * FROM DISCRETIZE
-(SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value 
-FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Bhlhe40cIggmusPk t1 UNION ALL  
-SELECT t2.interval.chr,t2.interval.chrstart, t2.interval.chrend, t2.interval.value 
-FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Brca1a300IggmusPk t2) 
+  SELECT * FROM DISCRETIZE (
+    SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value 
+    FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Bhlhe40cIggmusPk t1 UNION ALL  
+      SELECT t2.interval.chr,t2.interval.chrstart, t2.interval.chrend, t2.interval.value 
+      FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Brca1a300IggmusPk t2
+  ) 
 WITH VD_SUM USING EACH MODEL;
 ```
 
@@ -361,25 +362,29 @@ Identify binding-active regions that are not within promoter-proximal regulatory
 ###### Step 1
 ```sql
 CREATE TRACK CQ2step1 AS
-SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
-FROM (humanmetatracks.bar_gm12878_merged EXCLUSIVEJOIN humanmetatracks.prm_gm12878_merged) t;
+  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+  FROM (
+    humanmetatracks.bar_gm12878_merged EXCLUSIVEJOIN humanmetatracks.prm_gm12878_merged
+  ) t;
 ```
 ###### Step 2
 ```sql
 CREATE TRACK CQ2step2 AS
-SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
-FROM CQ2step1 t1, 
-   (SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
+  SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
+  FROM CQ2step1 t1, (
+    SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
     FROM wgencodegencode.gencode_v19_annotation g 
-    WHERE g.interval.feature = 'gene' AND
-         (g.interval.attributes LIKE '%level 1%' or g.interval.attributes LIKE '%level 2%')) t2 
-WHERE distance(t1.interval, t2.interval) < 10000;
+    WHERE g.interval.feature = 'gene' AND (
+      g.interval.attributes LIKE '%level 1%' or g.interval.attributes LIKE '%level 2%'
+    )
+  ) t2 
+  WHERE distance(t1.interval, t2.interval) < 10000;
 ```
 ###### Step 3
 ```sql
 CREATE TRACK CQ2 AS
-SELECT * 
-FROM CQ2step1 EXCLUSIVEJOIN CQ2step2;
+  SELECT * 
+  FROM CQ2step1 EXCLUSIVEJOIN CQ2step2;
 ```
 
 #### 3. Identify intergenic regions with active transcription factor binding
@@ -390,38 +395,42 @@ Identify transcription factor binding sites, in the form of 100bp bins, that are
 ###### Step 1
 ```sql
 CREATE TRACK CQ3step1 AS
-SELECT u.interval.chr, u.interval.chrstart, u.interval.chrend, u.interval.value 
-FROM
-   (SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value 
+  SELECT u.interval.chr, u.interval.chrstart, u.interval.chrend, u.interval.value 
+  FROM (
+    SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value 
     FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Bhlhe40cIggmusPk t1 UNION ALL 
-    SELECT t2.interval.chr,t2.interval.chrstart, t2.interval.chrend, t2.interval.value 
-    FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Brca1a300IggmusPk t2) u;
+      SELECT t2.interval.chr,t2.interval.chrstart, t2.interval.chrend, t2.interval.value 
+      FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Brca1a300IggmusPk t2
+  ) u;
 ```
 ###### Step 2
 ```sql
 CREATE TRACK CQ3step2 AS
-SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
-FROM (PROJECT CQ3step1 ON GENERATE BINS WITH LENGTH 100 WITH VD_SUM USING EACH MODEL) t 
-WHERE t.interval.value > 0;
+  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+  FROM (PROJECT CQ3step1 ON GENERATE BINS WITH LENGTH 100 WITH VD_SUM USING EACH MODEL) t 
+  WHERE t.interval.value > 0;
 ```
 ###### Step 3
 ```sql
 CREATE TRACK CQ3step3 AS
-SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
-FROM CQ3step2 t1, 
-    (SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
-     FROM wgencodegencode.gencode_v19_annotation g 
-     WHERE g.interval.feature = 'gene' AND 
-          (g.interval.attributes LIKE '%level 1%' OR g.interval.attributes LIKE '%level 2%')) t2 
-WHERE distance(t1.interval, t2.interval) < 10000;
+  SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
+  FROM CQ3step2 t1, (
+    SELECT g.interval.chr, g.interval.chrstart, g.interval.chrend 
+    FROM wgencodegencode.gencode_v19_annotation g 
+    WHERE g.interval.feature = 'gene' AND (
+      g.interval.attributes LIKE '%level 1%' OR g.interval.attributes LIKE '%level 2%'
+    )
+  ) t2 
+  WHERE distance(t1.interval, t2.interval) < 10000;
 ```
 
 ###### Step 4
 ```sql
 CREATE TRACK CQ3 AS
-SELECT * FROM COALESCE 
-    (SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
-     FROM (CQ3step2 EXCLUSIVEJOIN CQ3step3) t1) t2;
+  SELECT * FROM COALESCE(
+    SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend 
+    FROM (CQ3step2 EXCLUSIVEJOIN CQ3step3) t1
+  ) t2;
 ```
 
 #### 4. Identify extensive regions with strong H3K27ac signals as potential super enhancers
@@ -493,68 +502,90 @@ Identify genes with significant differential binding signals at their promoters 
 ###### Step 1
 ```sql
 CREATE TRACK CQ5step1 AS
-SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend, t.interval.strand 
-FROM wgencodegencode.gencode_v19_annotation t 
-WHERE t.interval.feature = 'gene' AND
-t.interval.attributes LIKE '%gene_type "protein_coding"%';
+  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend, t.interval.strand 
+  FROM wgencodegencode.gencode_v19_annotation t 
+  WHERE t.interval.feature = 'gene' AND
+    t.interval.attributes LIKE '%gene_type "protein_coding"%';
 ```
 
 ###### Step 2
 ```sql
 CREATE TRACK CQ5step2 AS
-SELECT DISTINCT t.interval.chr, t.interval.chrstart, t.interval.chrend 
-FROM 
-    (SELECT t1.interval.chr, t1.interval.chrstart - 1500 as chrstart, t1.interval.chrstart     + 500 AS chrend 
+  SELECT DISTINCT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+  FROM (
+    SELECT t1.interval.chr, t1.interval.chrstart - 1500 as chrstart, t1.interval.chrstart + 500 AS chrend 
     FROM CQ5step1 t1
     WHERE t1.interval.strand = '+' UNION ALL 
-        SELECT t2.interval.chr, t2.interval.chrend - 500 AS chrstart, t2.interval.chrend +  1500 AS chrend 
-        FROM CQ5step1 t2 
-        WHERE t2.interval.strand = '-') t;
+      SELECT t2.interval.chr, t2.interval.chrend - 500 AS chrstart, t2.interval.chrend + 1500 AS chrend 
+      FROM CQ5step1 t2 
+      WHERE t2.interval.strand = '-'
+  ) t;
 ```
 ###### Step 3
 ```sql
 CREATE TRACK CQ5step3 AS 
-SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value - t2.interval.value AS value 
-FROM (PROJECT wgencodesydhtfbs.wgencodesydhtfbsgm12878jundiggrabsig ON
-CQ5step2 WITH VD_SUM USING EACH MODEL) t1, (PROJECT wgencodesydhtfbs.wgencodesydhtfbsgm12878inputstdsig ON CQ5step2 WITH VD_SUM USING EACH MODEL) t2 WHERE t1.interval COINCIDES WITH t2.interval;
+  SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value - t2.interval.value AS value 
+  FROM (
+    PROJECT wgencodesydhtfbs.wgencodesydhtfbsgm12878jundiggrabsig ON
+    CQ5step2 WITH VD_SUM USING EACH MODEL
+  ) t1, (
+    PROJECT wgencodesydhtfbs.wgencodesydhtfbsgm12878inputstdsig ON 
+    CQ5step2 WITH VD_SUM USING EACH MODEL
+  ) t2 
+  WHERE t1.interval COINCIDES WITH t2.interval;
 ```
 
 ###### Step 4
 ```sql
 CREATE TRACK CQ5step4 AS
-SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value - t2.interval.value AS value 
-FROM (PROJECT wgencodesydhtfbs.wgencodesydhtfbsk562jundiggrabsig ON CQ5step2
-WITH VD_SUM USING EACH MODEL) t1, (PROJECT wgencodesydhtfbs.wgencodesydhtfbsk562inputstdsig
-ON CQ5step2 WITH VD_SUM USING EACH MODEL) t2 WHERE t1.interval COINCIDES WITH t2.interval;
+  SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value - t2.interval.value AS value 
+  FROM (
+    PROJECT wgencodesydhtfbs.wgencodesydhtfbsk562jundiggrabsig ON 
+    CQ5step2 WITH VD_SUM USING EACH MODEL
+  ) t1, (
+    PROJECT wgencodesydhtfbs.wgencodesydhtfbsk562inputstdsig ON 
+    CQ5step2 WITH VD_SUM USING EACH MODEL
+  ) t2 
+  WHERE t1.interval COINCIDES WITH t2.interval;
 ```
 
 ###### Step 5
 ```sql
 CREATE TRACK CQ5step5 AS
-SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value / t2.interval.value AS value 
-FROM CQ5step3 t1, 
-    (SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend,t.interval.value 
-     FROM CQ5step4 t WHERE t.interval.value != 0) t2 
-     WHERE t1.interval COINCIDES WITH t2.interval;
+  SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value / t2.interval.value AS value 
+  FROM CQ5step3 t1, (
+    SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend,t.interval.value 
+    FROM CQ5step4 t WHERE t.interval.value != 0
+  ) t2 
+  WHERE t1.interval COINCIDES WITH t2.interval;
 ```
 
 ###### Step 6
 ```sql
 CREATE TRACK CQ5step6 AS
-SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
-FROM CQ5step5 t 
-WHERE t.interval.value > 2;
+  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend 
+  FROM CQ5step5 t 
+  WHERE t.interval.value > 2;
 ```
 
 ###### Step 7
 ```sql
 CREATE TRACK CQ5 AS
-SELECT * 
-FROM (SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.strand       
-      FROM CQ5step1 t1, (SELECT t.interval.chr, t.interval.chrstart + 1500 AS chrstart,            t.interval.chrstart + 1500 AS chrend FROM CQ5step6 t) t2 
-      WHERE t1.interval.strand = '+' and t2.interval IS PREFIX OF
-t1.interval UNION ALL SELECT tr1.interval.chr, tr1.interval.chrstart, tr1.interval.chrend,
-tr1.interval.strand FROM CQ5step1 tr1, (SELECT tr.interval.chr, tr.interval.chrend - 1500 AS chrstart, tr.interval.chrend - 1500 AS chrend FROM CQ5step6 tr) tr2 WHERE tr1.interval.strand = '-' AND tr2.interval IS SUFFIX OF tr1.interval) u;
+  SELECT * 
+  FROM (
+    SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.strand       
+    FROM CQ5step1 t1, (
+      SELECT t.interval.chr, t.interval.chrstart + 1500 AS chrstart, t.interval.chrstart + 1500 AS chrend 
+      FROM CQ5step6 t
+    ) t2 
+    WHERE t1.interval.strand = '+' and t2.interval IS PREFIX OF t1.interval UNION ALL 
+      SELECT tr1.interval.chr, tr1.interval.chrstart, tr1.interval.chrend, tr1.interval.strand 
+      FROM CQ5step1 tr1, (
+        SELECT tr.interval.chr, tr.interval.chrend - 1500 AS chrstart, tr.interval.chrend - 1500 AS chrend 
+        FROM CQ5step6 tr
+      ) tr2 
+      WHERE tr1.interval.strand = '-' AND tr2.interval IS SUFFIX OF tr1.interval
+  ) u;
 ```
 
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
