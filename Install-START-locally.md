@@ -5,9 +5,8 @@ You need to install linux system on a machine, Ubuntu is often recommended.
 You can download the image here:
 http://www.ubuntu.com/download
 # Install JDK 6 or higher
-You need to install JDK 6 or higher, Oracle JDK is recommended.  
-http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase6-419409.html#jdk-6u45-oth-JPR  
-After that, make sure
+Most Linux system has already shipped java, if the fresh system doesn't have, you can install OpenJDK or OracleJDK, currently, we recommend java 6.
+After installation, make sure
 ```shell
 java -version
 ```
