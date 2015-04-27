@@ -55,5 +55,6 @@ then
 ```shell
 ant clean package
 ```
+The `build/dist` folder is the compiled package.
 
 
