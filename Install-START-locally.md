@@ -29,15 +29,7 @@ Remember to set `JAVA_HOME` in `conf/hadoop-env.sh`.
 
 # Install START system
 Our START system is based on hive 0.12, and please read official installation guide for hive carefully from this [link](https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation).
-
-1. Ensure the Hadoop 1.2.x is installed correctly
-1. Ensure the Hadoop HDFS and Hadoop MapReduce framework are started and ready.
-1. Ensure the environment variable "HADOOP_HOME" is configured correctly
-1. Download the binary archive from the download page {missing download link}
-1. Decompress the binary archive
-1. Go the root directory of the decompressed files
-1. Run the **START** system by the command
-`./bin/hive` 
+Download our tarball here, and refer [Installing from a Tarball](https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation#AdminManualInstallation-InstallingfromaTarball)
 
 # Install Remote Metastore for Hive
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
@@ -60,4 +52,3 @@ then
 ant clean package
 ```
 The `build/dist` is the compiled package.
-
