@@ -47,8 +47,7 @@ source ~/.bashrc
 
 # Install Remote Metastore for Hive
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
-We suggest using MySQL as the remote metastore database, 
-
+We suggest using PostgreSQL as the remote metastore database.
 
 # Compiling 
 If you are interested, you can clone our source code from github and compile it to build the binary executable files, you can use this command to 
@@ -66,3 +65,6 @@ then
 ant clean package
 ```
 The `build/dist` is the compiled package.
+
+# Load data in local system
+Suppose you have already finished
