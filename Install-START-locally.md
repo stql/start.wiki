@@ -67,5 +67,5 @@ ant clean package
 The `build/dist` is the compiled package.
 
 # Load data into local system
-Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based model, the files are always 0-based such as files downloaded from UCSC website, so you need to use a small script to convert it into 1-based.
+Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.
 For example, we have a `example1.bed` file, 
