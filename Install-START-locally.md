@@ -46,8 +46,76 @@ source ~/.bashrc
 * You can use `show tables;` or `show databases;` to execute some simple commands.
 
 # Install Remote Metastore for Hive
+We can also use the embedded database derby to store the metadata of all hive databases and tables, but it is not convenient in future. So we will install remote metastore database server.  
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
-We suggest using PostgreSQL as the remote metastore database.
+We suggest using MySQL as the remote metastore database. 
+We provide a simpler procedure here: 
+```shell
+sudo apt-get update
+sudo apt-get install mysql-server libmysql-java
+mysql -uroot -p
+```
+```shell
+mysql>create database metastore;
+mysql>use metastore;
+mysql>source ~/hive/scripts/metastore/upgrade/mysql/hive-schema-0.12.0.mysql.sql;
+mysql>show databases;
+mysql>show tables;
+```
+```shell
+mysql> create user 'hive'@'localhost' identified by 'hive';
+mysql> revoke all privileges, grant option from 'hive'@'localhost';
+mysql> grant select, insert, update, delete, lock tables, execute on metastore.* to 'hive'@'localhost';
+mysql> flush privileges;
+mysql> quit;
+```
+Next time, you can use `mysql -uhive -phive` to connect to MySQL database server.
+
+Then, check your `conf/hive-site.xml` file, to make sure the parameters values are correct.
+```xml
+<property>
+  <name>javax.jdo.option.ConnectionURL</name>
+  <value>jdbc:mysql://localhost/metastore</value>
+  <description>the URL of the MySQL database</description>
+</property>
+
+<property>
+  <name>javax.jdo.option.ConnectionDriverName</name>
+  <value>com.mysql.jdbc.Driver</value>
+</property>
+
+<property>
+  <name>javax.jdo.option.ConnectionUserName</name>
+  <value>hive</value>
+</property>
+
+<property>
+  <name>javax.jdo.option.ConnectionPassword</name>
+  <value>hive</value>
+</property>
+
+<property>
+  <name>datanucleus.autoCreateSchema</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>datanucleus.autoStartMechanism</name>  
+  <value>SchemaTable</value>
+</property> 
+
+<property>
+  <name>hive.metastore.uris</name>
+  <value>thrift://metastore_server_name:9083</value>
+  <description>IP address (or fully-qualified domain name) and port of the metastore host</description>
+</property>
+```
+
+
+
+
+
+
 
 # Compiling 
 If you are interested, you can clone our source code from github and compile it to build the binary executable files, you can use this command to 
