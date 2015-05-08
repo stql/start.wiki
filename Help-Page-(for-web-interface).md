@@ -629,6 +629,20 @@ The comparison table is this:
 Query | START | Bedtools | Python | Galaxy |
 :---: | :---: | :---: | :---: | :---: |
 SQ1 | 85.38 | 406.74 | 1171.01 | NA |
+SQ2 | 33.21 | 134.59 | 184.46  | 1447 |
+SQ3 | 14.17 | 0.04 | 0.34 | 23 |
+SQ4 | 27.45 | 21.29 | 42.47 | 408 |
+SQ5 | 25.61 | 6.66 | 125.36 | 270 |
+SQ6 | 15.15 | 0.04 | 20.94 | NA |
+SQ7 | 8.02 | 5.70 | 4.84 | 44 |
+SQ8 | 14.91 | 2.09 | 3.29 | 30 |
+SQ9 | xxx | xxx | xxx | xxx |
+CQ1 | 23.57 | NA | 36.40 | NA |
+CQ2 | 148.24 | NA | 7.18 | NA |
+CQ3 | 310.79 | NA | 84.15 | NA |
+CQ4 | 1536.16 | 262.35 | 420.45 | NA |
+CQ5 | 357.148 | NA | 5289.13 | NA |
+CQ6 | 76.98 | 206.52 | 482.84 | NA |
 
 The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/docs/comparison).   
 For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow) 
