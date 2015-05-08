@@ -621,8 +621,10 @@ CREATE TRACK CQ6 AS
 ```
 
 # Source code
-We have implemented all the operations in python with two objectives.     
+We have implemented all the track operations in python with two objectives.     
 One objective is to validate the correctness of our ***START*** system, the other objective is to compare the execution time between python scripts and our ***START*** system.   
-We have also used bedtools and online galaxy system to do the queries, however, they can't handle some queries, so we only implemented those queries they can finish.   
-The source code for python scripts can be downloaded [here](https://github.com/stql/start/tree/master/docs/comparison).   
+We have also used bedtools and online galaxy system to do the same queries, however, they can't handle some queries, so we only implemented those simple queries which they can finish.   
+The comparison table is this: 
+
+The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/docs/comparison).   
 For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow) 
