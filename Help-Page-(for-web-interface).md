@@ -625,6 +625,7 @@ We have implemented all the track operations in python with two objectives.
 One objective is to validate the correctness of our ***START*** system, the other objective is to compare the execution time between python scripts and our ***START*** system.   
 We have also used bedtools and online galaxy system to do the same queries, however, they can't handle some queries, so we only implemented those simple queries which they can finish.   
 The comparison table is this:   
+
 Query | START | Bedtools | Python | Galaxy |
 :---: | :---: | :---: | :---: | :---: |
 SQ1 | 85.38 | 406.74 | 1171.01 | NA |
