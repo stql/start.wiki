@@ -111,6 +111,28 @@ Then, check your `conf/hive-site.xml` file, to make sure the parameters values a
 </property>
 ```
 
+```shell
+hive --service metastore &
+```
+```shell
+netstat -lantpu | grep 9083
+```
+It will display some information like this:
+```shell
+tcp6       0      0 :::9083                 :::*                    LISTEN      11164/java  
+```
+then, you can start hive by typing
+```shell
+hive
+```
+then 
+```sql
+show databases;
+show tables;
+```
+If everything is OK, the remote metastore server is working well.
+
+
 
 
 
