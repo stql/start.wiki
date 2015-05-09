@@ -1,7 +1,7 @@
 You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally without the UI part.  
-As **START** system is a modified version of Hive, the user should have a good knowledge of Hive installation and configuration.  
+As **START** system is a modified version of Hive, the user should have a good knowledge of Hive installation and configuration. And **START** is a distributed computation system, it's better to deploy it in a cluster, we recommend at least two machines.
 # Install Linux System
-You need to install linux system on a machine, Ubuntu is often recommended.  
+Ubuntu is often recommended.  
 You can download the image here:
 http://www.ubuntu.com/download
 # Install JDK 6 or higher
@@ -32,7 +32,7 @@ Our **START** system is based on hive 0.12, and you can refer to this [link]  (h
 to get the idea of installing hive, but our steps are a little easier than that.  
 * First make sure your hadoop is configured correctly and is running.  
 * Download our [tarball](http://test) here, extract it, suppose the extracted folder name is hive   
-* Suppose the hadoop directory is installed in your $HOME folder, and the directory name is hadoop-1.2.1, and the extracted hive directory is also in your $HOME folder, you should add these three lines into `$HOME/.bashrc` file.
+* Suppose the hadoop directory is installed in your `$HOME` folder, and the directory name is `hadoop-1.2.1`, and the extracted `hive` directory is also in your `$HOME` folder, you should add these three lines into `$HOME/.bashrc` file.
 ```shell
 HADOOP_HOME=$HOME/hadoop-1.2.1
 HIVE_HOME=$HOME/hive
@@ -47,21 +47,24 @@ source ~/.bashrc
 
 # Install Remote Metastore for Hive
 We can also use the embedded database derby to store the metadata of all hive databases and tables, but it is not convenient in future. So we will install remote metastore database server.  
-You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to learn how to install metastore server for Hive.  
+You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to get a rough knowledge of remote database server.  
 We suggest using MySQL as the remote metastore database. 
 We provide a simpler procedure here: 
+First install MySQL into your Ubuntu system.  
 ```shell
 sudo apt-get update
 sudo apt-get install mysql-server libmysql-java
-mysql -uroot -p
 ```
+Then connect to MySQL, and create `metastore` database and related tables.
 ```shell
+mysql -uroot -p
 mysql>create database metastore;
 mysql>use metastore;
 mysql>source ~/hive/scripts/metastore/upgrade/mysql/hive-schema-0.12.0.mysql.sql;
 mysql>show databases;
 mysql>show tables;
 ```
+Then create a user `hive` to connect to that `metastore` database in future.
 ```shell
 mysql> create user 'hive'@'localhost' identified by 'hive';
 mysql> revoke all privileges, grant option from 'hive'@'localhost';
@@ -103,17 +106,21 @@ Then, check your `conf/hive-site.xml` file, to make sure the parameters values a
   <name>datanucleus.autoStartMechanism</name>  
   <value>SchemaTable</value>
 </property> 
+```
 
+```xml
 <property>
   <name>hive.metastore.uris</name>
   <value>thrift://metastore_server_name:9083</value>
   <description>IP address (or fully-qualified domain name) and port of the metastore host</description>
 </property>
 ```
-
+For this property, make sure to set the correct metastore server name.
+Then you can start hive metastore service, do it like this:
 ```shell
 hive --service metastore &
 ```
+You can check whether this service ran successfully after the command.
 ```shell
 netstat -lantpu | grep 9083
 ```
@@ -130,15 +137,6 @@ then
 show databases;
 show tables;
 ```
-If everything is OK, the remote metastore server is working well.
-
-
-
-
-
-
-
-
 # Compiling 
 If you are interested, you can clone our source code from github and compile it to build the binary executable files, you can use this command to 
 ```shell
