@@ -2,8 +2,7 @@ You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**
 As **START** system is a modified version of Hive, the user should have a good knowledge of Hive installation and configuration. And **START** is a distributed computation system, it's better to deploy it in a cluster, we recommend at least two machines.
 # Install Linux System
 Ubuntu is often recommended.  
-You can download the image here:
-http://www.ubuntu.com/download
+You can download the image [here](http://www.ubuntu.com/download)
 # Install JDK 6 or higher
 Most Linux system has already shipped java, if the fresh system doesn't have, you can install OpenJDK or OracleJDK, currently, we recommend java 6.
 After installation, make sure
