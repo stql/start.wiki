@@ -42,10 +42,10 @@ then execute the following command from terminal,
 source ~/.bashrc
 ```
 * Then type hive in the terminal, it will succeed.
-* You can use `show tables;` or `show databases;` to execute some simple commands.
+* You can use `show tables;` or `show databases;` to test whether it functions correctly.
 
 # Install Remote Metastore for Hive
-We can also use the embedded database derby to store the metadata of all hive databases and tables, but it is not convenient in future. So we will install remote metastore database server.  
+We can also use the embedded database derby to store the metadata of all hive databases and tables, but it is not convenient in future. So we will install remote metastore database server for the first time we use it.
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to get a rough knowledge of remote database server.  
 We suggest using MySQL as the remote metastore database. 
 We provide a simpler procedure here: 
@@ -154,5 +154,9 @@ ant clean package
 The `build/dist` is the compiled package.
 
 # Load data into local system
-Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.
-For example, we have a `example1.bed` file, 
+Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
+Most files are BED-like, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its columns. Bed-like `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be TAB.  
+As this original file is 0-based, we need to convert it to 1-based. 
+
+
+
