@@ -154,9 +154,9 @@ ant clean package
 The `build/dist` is the compiled package.
 
 # Load data into local system
-Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
-Most files are BED-like, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its columns. Bed-like `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be TAB.  
-As original file often 0-based, we need to convert it to 1-based. 
+Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
+Most files are BED-like, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema. For BED-like files,  `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be TAB.  
+As original files are often 0-based, we need to convert it to 1-based. Suppose you have a file named `test1`, it has many columns, but the first 3 column must represent the chromosome, start position and end position, the delimiter is TAB, you can use 
 
 
 
