@@ -445,7 +445,7 @@ from coalesce (select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chre
 #### 4. Identify extensive regions with strong H3K27ac signals as potential super enhancers
 ##### Technical Description
 * Demonstrate selecting a list of tracks according to specified category and condition, performing some operation on each selected track, integrating the results as a temporary track
-* Demonstrate taking aggregation as interval field value
+* Demonstrate taking aggregation as interval field value
 
 ##### Biological Description
 Identify regions, in the form of 2000bp bins, that overlap the binding peaks of at least 2 transcription factors. The average H3K27ac signal at each of the identified regions is then computed. Thresholding the resulting signals will give a list of regions with exceptionally strong H3K27ac signals, which could be potential super enhancers.
