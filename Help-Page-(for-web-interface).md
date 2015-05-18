@@ -336,21 +336,28 @@ T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ### Complex Queries
 #### 1. Count the number of signal tracks that cover each genomic location
 ##### Technical Description
-* Demonstrate taking the union of the intervals from multiple tracks
+* Demonstrate selecting a list of tracks according to specified category and condition, taking union of multiple tracks as a temporary track.
 * Demonstrate discretizing a set of overlapping intervals into disjoint intervals
 
 ##### Biological Description
 Counting the number of transcription factors with a binding peak overlapping each genomic location. Neighboring locations with the same count are coalesced to reduce the length of the output list. This query can be used as one step in Identify high occupancy (HOT) regions.
 ##### Detail
+###### Step 1
 ```sql
-CREATE TRACK CQ1 AS 
-  SELECT * FROM DISCRETIZE (
-    SELECT t1.interval.chr, t1.interval.chrstart, t1.interval.chrend, t1.interval.value 
-    FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Bhlhe40cIggmusPk t1 UNION ALL  
-      SELECT t2.interval.chr,t2.interval.chrstart, t2.interval.chrend, t2.interval.value 
-      FROM wgencodesydhtfbs.wgEncodeSydhTfbsGm12878Brca1a300IggmusPk t2
-  ) 
-WITH VD_SUM USING EACH MODEL;
+for track T in (category = CATEGORY, TRACK-SELECTING-CONDITION)
+select T.interval.chr, T.interval.chrstart, T.interval.chrend, T.interval.value
+from T
+combined with union all as step1Res;
+```
+```
+CATEGORY ~ `wgEncodeSydhTfbs'
+TRACK-SELECTING-CONDITION ~ cell = `GM12878' and fname like `%Pk%'
+```
+###### Step 2
+```sql
+create track CQ2 as
+select *
+from discretize step1Res with vd sum using each model;
 ```
 
 #### 2. Identify gene-distal regulatory regions
