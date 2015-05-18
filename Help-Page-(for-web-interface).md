@@ -419,12 +419,11 @@ select T.interval.chr, T.interval.chrstart, T.interval.chrend, T.interval.value
 from T
 combined with union all as cq3step1Res;
 ```
-###
 ```
 CATEGORY ~ `wgEncodeSydhTfbs`
 TRACK-SELECTING-CONDITION ~ cell = 'GM12878' and fname like '%Pk%'
 ```
-### Step 2
+###### Step 2
 ```sql
 create track cq3step2Res as
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
