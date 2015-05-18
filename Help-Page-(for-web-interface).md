@@ -350,14 +350,14 @@ from T
 combined with union all as cq1step1Res;
 ```
 ```
-CATEGORY ~ `wgEncodeSydhTfbs'
-TRACK-SELECTING-CONDITION ~ cell = `GM12878' and fname like `%Pk%'
+CATEGORY ~ `wgEncodeSydhTfbs`
+TRACK-SELECTING-CONDITION ~ cell = 'GM12878' and fname like '%Pk%'
 ```
 ###### Step 2
 ```sql
 create track cq1 as
 select *
-from discretize cq1step1Res with vd sum using each model;
+from discretize cq1step1Res with vd_sum using each model;
 ```
 
 #### 2. Identify gene-distal regulatory regions
@@ -375,18 +375,20 @@ create track cq2step1Res as
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
 from (t1 exclusivejoin t2) nt;
 ```
+###### Step 2
 ```sql
 create track cq2step2Res as
 select cq2step1Res.interval.chr, cq2step1Res.interval.chrstart, cq2step1Res.interval.chrend
 from cq2step1Res, t3
-where t3.interval.feature = `gene'
+where t3.interval.feature = 'gene'
       and
-      (t3.interval.attributes like `%level 1%'
+      (t3.interval.attributes like '%level 1%'
       or
-      t3.interval.attributes like `%level 2%')
+      t3.interval.attributes like '%level 2%')
       and
       distance(cq2step1Res.interval, t3.interval) < 10000;
 ```
+###### Step 3
 ```sql
 create track cq3 as
 select *
@@ -402,31 +404,35 @@ from cq2step1Res exclusivejoin cq2step2Res;
 ##### Biological Description
 Identify transcription factor binding sites, in the form of 100bp bins, that are at least 10kb from any high-confidence annotated genes. This is another way to identify potential gene-distal regulatory regions when the binding-active regions and the promoter-proximal regulatory modules are not pre-defined and it is desirable to give 100bp bins as outputs for further analyses.
 ##### Detail
+###### Step 1
 ```sql
 for track T in (category = CATEGORY, TRACK-SELECTING-CONDITION)
 select T.interval.chr, T.interval.chrstart, T.interval.chrend, T.interval.value
 from T
 combined with union all as cq3step1Res;
 ```
+###### Step 2
 ```sql
 create track cq3step2Res as
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
 from (project cq3step1Res on generate bins with length 100
-      with vd sum using each model) nt
+      with vd_sum using each model) nt
 where nt.interval.value > 0;
 ```
+###### Step 3
 ```sql
 create track cq3step3Res as
 select cq3step2Res.interval.chr, cq3step2Res.interval.chrstart, cq3step2Res.interval.chrend
 from cq3step2Res, t
-where t.interval.feature = `gene'
+where t.interval.feature = 'gene'
       and
-      (t.interval.attributes like `%level 1%'
+      (t.interval.attributes like '%level 1%'
       or
-      t.interval.attributes like `%level 2%')
+      t.interval.attributes like '%level 2%')
       and
       distance(step2Res.interval, t.interval) < 10000;
 ```
+###### Step 4
 ```sql
 create track cq3 as
 select * 
@@ -442,31 +448,36 @@ from coalesce (select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chre
 ##### Biological Description
 Identify regions, in the form of 2000bp bins, that overlap the binding peaks of at least 2 transcription factors. The average H3K27ac signal at each of the identified regions is then computed. Thresholding the resulting signals will give a list of regions with exceptionally strong H3K27ac signals, which could be potential super enhancers.
 ##### Detail
+###### Step 1
 ```sql
 for track T in (category = CATEGORY, TRACK-SELECTING-CONDITION)
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend, nt.interval.value
 from (project T on generate bins with length 2000
-      with vd sum using each model) nt
+      with vd_sum using each model) nt
 where nt.interval.value > 0;
 combined with union all as cq4step1Res;
 ```
+###### Step 2
 ```sql
 create track cq4step2Res as
 select cq4step1Res.interval.chr, cq4step1Res.interval.chrstart, cq4step1Res.interval.chrend, count(*) as value
 from cq4step1Res
 group by cq4step1Res.interval.chr, cq4step1Res.interval.chrstart, cq4step1Res.interval.chrend;
 ```
+###### Step 3
 ```sql
 create track cq4step3Res as
 select cq4step2Res.interval.chr, cq4step2Res.interval.chrstart, cq4step2Res.interval.chrend
 from cq4step2Res
 where cq4step2Res.interval.value > 2;
 ```
+###### Step 4
 ```sql
 create track cq4step4Res as
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend, nt.interval.value
 from (project t on cq4step3Res with vd_sum using each model) nt;
 ```
+###### Step 5
 ```sql
 create track cq4 as
 select * 
@@ -483,26 +494,29 @@ where cq4step4Res.interval.value > 3;
   
 ##### Biological Description
 Identify genes with significant differential binding signals at their promoters in two different cell lines. In each cell line, the binding signals are computed by subtracting the ChIP-seq signals by the corresponding background signals obtained from experiments with only input DNA.  
-##### Detail  
+##### Detail 
+###### Step 1 
 ```sql
 create track cq5step1Res as
 select t1.interval.chr, t1.interval.chrstart, t1.interval.chrend,
 t1.interval.strand
 from t1
-where t1.interval.feature = `gene' and
-      t1.interval.attributes like `%gene type \protein coding"%';
+where t1.interval.feature = 'gene' and
+      t1.interval.attributes like '%gene type \protein coding"%';
 ```
+###### Step 2
 ```sql
 create track cq5step2Res as
 select distinct nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
 from (select cq5step1Res.interval.chr, cq5step1Res.interval.chrstart - 1500 as chrstart, cq5step1Res.interval.chrstart + 500 as chrend
       from cq5step1Res
-      where cq5step1Res.interval.strand = `+'
+      where cq5step1Res.interval.strand = '+'
       union all
       select cq5step1Res.interval.chr, cq5step1Res.interval.chrend - 500 as chrstart, cq5step1Res.interval.chrend + 1500 as chrend
       from step1Res
-      where cq5step1Res.interval.strand = `-') nt;
+      where cq5step1Res.interval.strand = '-') nt;
 ```
+###### Step 3
 ```sql
 create track cq5step3Res as
 select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chrend, nt1.interval.value - nt2.interval.value as value
@@ -510,6 +524,7 @@ from (project t2 on cq5step2Res with vd_sum using each model) nt1,
      (project t3 on cq5step2Res with vd_sum using each model) nt2
 where nt1.interval coincides with nt2.interval;
 ```
+###### Step 4
 ```sql
 create track cq5step4Res as
 select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chrend, nt1.interval.value - nt2.interval.value as value
@@ -517,6 +532,7 @@ from (project t4 on cq5step2Res with vd_sum using each model) nt1,
      (project t5 on cq5step2Res with vd_sum using each model) nt2
 where nt1.interval coincides with nt2.interval;
 ```
+###### Step 5
 ```sql
 create track cq5step5Res as
 select cq5step3Res.interval.chr, cq5step3Res.interval.chrstart, cq5step3Res.interval.chrend, cq5step3Res.interval.value / nt.interval.value as value
@@ -526,12 +542,14 @@ from cq5step3Res,
       where cq5step4Res.interval.value != 0) nt
 where cq5step3Res.interval coincides with nt.interval;
 ```
+###### Step 6
 ```sql
 create track cq5step6Res as
 select cq5step5Res.interval.chr, cq5step5Res.interval.chrstart, cq5step5Res.interval.chrend
 from cq5step5Res
 where cq5step5Res.interval.value > 2;
 ```
+###### Step 7
 ```sql
 create track cq5 as
 select *
@@ -539,13 +557,13 @@ from (select cq5step1Res.interval.chr, cq5step1Res.interval.chrstart, cq5step1Re
       from cq5step1Res, 
            (select cq5step6Res.interval.chr, cq5step6Res.interval.chrstart + 1500 as chrstart, cq5step6Res.interval.chrstart + 1500 as chrend
             from cq5step6Res) nt1
-      where cq5step1Res.interval.strand = `+' and nt1.interval is prefix of cq5step1Res.interval
+      where cq5step1Res.interval.strand = '+' and nt1.interval is prefix of cq5step1Res.interval
       union all
       select cq5step1Res.interval.chr, cq5step1Res.interval.chrstart, cq5step1Res.interval.chrend, cq5step1Res.interval.strand
       from cq5step1Res,
            (select cq5step6Res.interval.chr, cq5step6Res.interval.chrend - 1500 as chrstart, cq5step6Res.interval.chrend - 1500 as chrend
             from cq5step6Res) nt2
-      where cq5step1Res.interval.strand = `-' and nt2.interval is suffix of cq5step1Res.interval) nt;
+      where cq5step1Res.interval.strand = '-' and nt2.interval is suffix of cq5step1Res.interval) nt;
 ```
 
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
