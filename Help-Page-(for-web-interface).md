@@ -375,6 +375,10 @@ create track cq2step1Res as
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
 from (t1 exclusivejoin t2) nt;
 ```
+```
+t1 ~ `HumanMetaTracks`.`BAR_Gm12878_merged.bed`
+t2 ~ `HumanMetaTracks`.`PRM_Gm12878_merged.bed`
+```
 ###### Step 2
 ```sql
 create track cq2step2Res as
@@ -387,6 +391,9 @@ where t3.interval.feature = 'gene'
       t3.interval.attributes like '%level 2%')
       and
       distance(cq2step1Res.interval, t3.interval) < 10000;
+```
+```
+t3 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ###### Step 3
 ```sql
@@ -412,7 +419,12 @@ select T.interval.chr, T.interval.chrstart, T.interval.chrend, T.interval.value
 from T
 combined with union all as cq3step1Res;
 ```
-###### Step 2
+###
+```
+CATEGORY ~ `wgEncodeSydhTfbs`
+TRACK-SELECTING-CONDITION ~ cell = 'GM12878' and fname like '%Pk%'
+```
+### Step 2
 ```sql
 create track cq3step2Res as
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
@@ -432,6 +444,9 @@ where t.interval.feature = 'gene'
       t.interval.attributes like '%level 2%')
       and
       distance(step2Res.interval, t.interval) < 10000;
+```
+```
+t ~ 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
 ```
 ###### Step 4
 ```sql
@@ -459,6 +474,10 @@ from (project T on generate bins with length 2000
 where nt.interval.value > 0;
 combined with union all as cq4step1Res;
 ```
+```
+CATEGORY ~ `wgEncodeSydhTfbs`
+TRACK-SELECTING-CONDITION ~ cell = 'K562' and fname like '%Pk%'
+```
 ###### Step 2
 ```sql
 create track cq4step2Res as
@@ -478,6 +497,9 @@ where cq4step2Res.interval.value > 2;
 create track cq4step4Res as
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend, nt.interval.value
 from (project t on cq4step3Res with vd_sum using each model) nt;
+```
+```
+t ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
 ```
 ###### Step 5
 ```sql
@@ -506,6 +528,9 @@ from t1
 where t1.interval.feature = 'gene' and
       t1.interval.attributes like '%gene type \protein coding"%';
 ```
+```
+t1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+```
 ###### Step 2
 ```sql
 create track cq5step2Res as
@@ -526,6 +551,10 @@ from (project t2 on cq5step2Res with vd_sum using each model) nt1,
      (project t3 on cq5step2Res with vd_sum using each model) nt2
 where nt1.interval coincides with nt2.interval;
 ```
+```
+t2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
+t3 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
+```
 ###### Step 4
 ```sql
 create track cq5step4Res as
@@ -533,6 +562,10 @@ select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chrend, nt1.interva
 from (project t4 on cq5step2Res with vd_sum using each model) nt1,
      (project t5 on cq5step2Res with vd_sum using each model) nt2
 where nt1.interval coincides with nt2.interval;
+```
+```
+t4 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
+t5 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
 ```
 ###### Step 5
 ```sql
