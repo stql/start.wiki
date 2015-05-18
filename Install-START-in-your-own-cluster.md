@@ -162,12 +162,16 @@ awk 'BEGIN {FS="\t";OFS="\t"} {$2=$2+1} 1' test1 > tmpout && mv tmpout test1
 ```
 Then you changed the new file, its start position was added 1 now.
 As long as the file is the `BED-like`, which means its first three columns represent chromosome, start position and end position, we can use the command to convert the 0-based to 1-based.  
-Suppose the schema of this track file is `chr, chrstart, chrend, value`, we need to first create a track in hive to indicate this file, it can be done by this command:
+Suppose the schema of this track file is `chr, chrstart, chrend, value`, we need to first create a track in hive to indicate this file, it can be done by this command:   
+First create the track
 ```sql
 create track test1(chr string, chrstart int, chrend int, value float)
 ```
+Then load data into the track
 ```sql
 load data local inpath file_path into track test1
 ```
+`file_path` is the real path of the track file.
+You can refer to 
 
 
