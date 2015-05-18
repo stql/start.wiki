@@ -157,7 +157,10 @@ The `build/dist` is the compiled package.
 Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
 Most files are BED-like, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema. For BED-like files,  `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be TAB.  
 As original files are often 0-based, we need to convert it to 1-based. Suppose you have a file named `test1`, it has many columns, but the first 3 column must represent the chromosome, start position and end position, the delimiter is TAB, you can use the following command to pre-process the file:
-
-
+```shell
+awk 'BEGIN {FS="\t";OFS="\t"} {out="";for(i=3;i<=NF;i++){out=out"\t"$i} print $1,$2+1,out}' test1 > tmpout && mv tmpout test1
+```
+Then you changed the new file, its start position was added 1 now.
+As long as the file is the `BED-like`, which means its first three columns represent chromosome, start position and end position, we can use the command to convert the 0-based to 1-based.
 
 
