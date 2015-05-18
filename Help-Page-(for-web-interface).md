@@ -590,6 +590,8 @@ CREATE TRACK CQ5 AS
 
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
 ##### Technical Description
+* Demonstrate the use of mathematical operators
+* Demonstrate performing IntersectJoin on two tracks produced by sub-queries
 ##### Biological Description
 Identify genomic regions with bi-directional transcription at their flanking regions, which could be potential enhancers producing enhancer RNAs (eRNAs).
 ##### Detail
