@@ -398,9 +398,9 @@ from cq2step1Res exclusivejoin cq2step2Res;
 #### 3. Identify intergenic regions with active transcription factor binding
 ##### Technical Description
 * Demonstrate selecting a list of tracks according to specied category and condition, taking union of multiple tracks as a temporary track
-* Demonstrate taking result from a step as a temporary track used in subsequent steps
-* Demonstrate the use of interval distance
-* Demonstrate finding intervals in a track T1 that are far away from any interval in another track T2: first collect intervals in T1 that are not far away from one or more intervals in T2, then remove those collected intervals from T2
+* Demonstrate taking result from a step as a temporary track used in subsequent steps
+* Demonstrate the use of interval distance
+* Demonstrate finding intervals in a track T1 that are far away from any interval in another track T2: first collect intervals in T1 that are not far away from one or more intervals in T2, then remove those collected intervals from T2
 
 ##### Biological Description
 Identify transcription factor binding sites, in the form of 100bp bins, that are at least 10kb from any high-confidence annotated genes. This is another way to identify potential gene-distal regulatory regions when the binding-active regions and the promoter-proximal regulatory modules are not pre-defined and it is desirable to give 100bp bins as outputs for further analyses.
