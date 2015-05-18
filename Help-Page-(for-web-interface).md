@@ -599,7 +599,7 @@ Identify genomic regions with bi-directional transcription at their flanking reg
 ###### Step 1
 ```sql
 CREATE TRACK CQ6step1 AS 
-  SELECT P.interval.chr, P.interval.chrstart – 200, P.interval.chrend - 200
+  SELECT P.interval.chr, P.interval.chrstart – 200 as chrstart, P.interval.chrend - 200 as chrend
   FROM P
   WHERE P.interval.value > 2;
 ```
@@ -609,7 +609,7 @@ P ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bi
 ###### Step 2
 ```sql
 CREATE TRACK CQ6step2 AS
-  SELECT N.interval.chr, N.interval.chrstart + 200, N.interval.chrend + 200
+  SELECT N.interval.chr, N.interval.chrstart + 200 as chrstart, N.interval.chrend + 200 as chrend
   FROM N
   WHERE N.interval.value > 2;
 ```
