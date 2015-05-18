@@ -363,9 +363,7 @@ from discretize cq1step1Res with vd_sum using each model;
 #### 2. Identify gene-distal regulatory regions
 ##### Technical Description
 * Demonstrate taking result from a step as a temporary track used in subsequent steps
-
 * Demonstrate the use of interval distance
-
 * Demonstrate finding intervals in a track T1 that are far away from any interval in another track T2: first collect intervals in T1 that are not far away from one or more intervals in T2, then remove those collected intervals from T2
 
 ##### Biological Description
