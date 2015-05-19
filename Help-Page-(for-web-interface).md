@@ -641,7 +641,7 @@ We have implemented all the track operations in python with two objectives.
 One objective is to validate the correctness of our ***START*** system, the other objective is to compare the execution time between python scripts and our ***START*** system.   
 We have also used bedtools and online galaxy system to do the same queries, however, they can't handle some special operations, so we only implemented those simple queries which they can finish.   
 We implemented the simple and the complex queries mentioned above.  
-***NA*** means these system can't do the operation, or needs 
+***NA*** means these system can't do the operation. 
 ## Machine configuration
 For **START**, we use a Hadoop cluster to execute these queries, we issue these queries from the website.
 The cluster includes 17 machines, the hardware configuration of each machine is:     
