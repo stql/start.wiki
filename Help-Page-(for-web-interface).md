@@ -635,12 +635,27 @@ CREATE TRACK CQ6 AS
   FROM CQ6step1 INTERSECTJOIN CQ6step2;
 ```
 
-# Source code
+# Comparison and source code
+## Introduction
 We have implemented all the track operations in python with two objectives.     
 One objective is to validate the correctness of our ***START*** system, the other objective is to compare the execution time between python scripts and our ***START*** system.   
-We have also used bedtools and online galaxy system to do the same queries, however, they can't handle some queries, so we only implemented those simple queries which they can finish.   
-The comparison table is this:   
+We have also used bedtools and online galaxy system to do the same queries, however, they can't handle some special operations, so we only implemented those simple queries which they can finish.   
+We implemented the simple and the complex queries mentioned above.  
+## Machine configuration
+For **START**, we use a Hadoop cluster to execute these queries, we issue these queries from the website.
+The cluster includes 17 machines, the hardware configuration of each machine is:   
+CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
+Memory: 16GB   
+Disk I/O Speed: 139.11 MB/sec  
 
+For bedtools and python scripts, we use a single machine to execute the queries.   
+The hardware configuration is:
+CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
+Memory: 16GB   
+Disk I/O Speed: 156.89 MB/sec   
+
+For Galaxy system, We use the online website.
+## The comparison table
 Query | START | Bedtools | Python | Galaxy |
 :---: | :---: | :---: | :---: | :---: |
 SQ1 | 207 | 406.74 | 1171.01 | NA |
@@ -659,5 +674,6 @@ CQ4 | 1536.16 | 262.35 | 420.45 | NA |
 CQ5 | 357.148 | NA | 5289.13 | NA |
 CQ6 | 76.98 | 206.52 | 482.84 | NA |
 
+## Source code
 The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/docs/comparison).   
 For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow) 
