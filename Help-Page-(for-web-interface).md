@@ -643,13 +643,13 @@ We have also used bedtools and online galaxy system to do the same queries, howe
 We implemented the simple and the complex queries mentioned above.  
 ## Machine configuration
 For **START**, we use a Hadoop cluster to execute these queries, we issue these queries from the website.
-The cluster includes 17 machines, the hardware configuration of each machine is:   
+The cluster includes 17 machines, the hardware configuration of each machine is:     
 CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
 Memory: 16GB   
 Disk I/O Speed: 139.11 MB/sec  
 
-For bedtools and python scripts, we use a single machine to execute the queries.   
-The hardware configuration is:
+For bedtools and python scripts, we use a single machine to execute the queries.     
+The hardware configuration is:    
 CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
 Memory: 16GB   
 Disk I/O Speed: 156.89 MB/sec   
@@ -666,7 +666,6 @@ SQ5 | 52 | 6.66 | 125.36 | 270 |
 SQ6 | 46 | 0.04 | 20.94 | NA |
 SQ7 | 31 | 5.70 | 4.84 | 44 |
 SQ8 | 33 | 2.09 | 3.29 | 30 |
-SQ9 | xxx | xxx | xxx | xxx |
 CQ1 | 23.57 | NA | 36.40 | NA |
 CQ2 | 148.24 | NA | 7.18 | NA |
 CQ3 | 310.79 | NA | 84.15 | NA |
