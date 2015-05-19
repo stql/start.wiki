@@ -154,24 +154,30 @@ ant clean package
 The `build/dist` is the compiled package.
 
 # Load data into local system
-Suppose you have already finished the installation, now you need to load some data into the    local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
-Most files are BED-like, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema. For BED-like files,  `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be TAB.  
-As original files are often 0-based, we need to convert it to 1-based. Suppose you have a file named `test1`, it has many columns, but the first 3 column must represent the chromosome, start position and end position, the delimiter is TAB, you can use the following command to pre-process the file:
+Suppose you have already finished the installation, now you need to load some data into the installed local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
+Most files are `BED-like`, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema. For `BED-like` files,  `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be `TAB`.  
+Suppose we have an original file named `test1`, it has many columns, but the first 3 columns must represent the chromosome, start position and end position, the delimiter is TAB, you can use the following command to pre-process the file:
 ```shell
 awk 'BEGIN {FS="\t";OFS="\t"} {$2=$2+1} 1' test1 > tmpout && mv tmpout test1
 ```
-Then you changed the new file, its start position was added 1 now.
+Then we have the modified `test1` file, its start position was added 1 now.
 As long as the file is the `BED-like`, which means its first three columns represent chromosome, start position and end position, we can use the command to convert the 0-based to 1-based.  
-Suppose the schema of this track file is `chr, chrstart, chrend, value`, we need to first create a track in hive to indicate this file, it can be done by this command:   
+Suppose the schema of this track file is `chr, chrstart, chrend, value`, we need to first create a track in hive to represent this file, it can be done by this command:   
 First create the track
 ```sql
 create track test1(chr string, chrstart int, chrend int, value float)
 ```
 Then load data into the track
 ```sql
-load data local inpath file_path into track test1
+load data local inpath 'file_path' into track test1
 ```
-`file_path` is the real path of the track file.
-You can refer to 
+`file_path` is the real path of the track file, say it can be `/home/xxx/test1`
+You can refer to [Hive's load data page](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML#LanguageManualDML-Loadingfilesintotables) to get more feelings.  
+After that, we can do some operation to this track file.
+Say, we want to display 10 intervals from this track.
+```sql
+select * from test1 limit 10;
+```
+You can do any operation to this track as long as it is allowed by STQL grammar.
 
 
