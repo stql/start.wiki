@@ -470,7 +470,7 @@ for track T in (category = CATEGORY, TRACK-SELECTING-CONDITION)
 select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend, nt.interval.value
 from (project T on generate bins with length 2000
       with vd_sum using each model) nt
-where nt.interval.value > 0;
+where nt.interval.value > 0 
 combined with union all as cq4step1Res;
 ```
 ```
