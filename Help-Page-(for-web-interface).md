@@ -525,7 +525,7 @@ select t1.interval.chr, t1.interval.chrstart, t1.interval.chrend,
 t1.interval.strand
 from t1
 where t1.interval.feature = 'gene' and
-      t1.interval.attributes like '%gene type "protein coding"%';
+      t1.interval.attributes like '%gene_type "protein_coding"%';
 ```
 ```
 t1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
