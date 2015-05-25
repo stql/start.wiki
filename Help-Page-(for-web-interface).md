@@ -350,7 +350,7 @@ from T
 combined with union all as cq1step1Res;
 ```
 ```
-CATEGORY ~ `wgEncodeSydhTfbs`
+CATEGORY ~ `SYDH TFBS`
 TRACK-SELECTING-CONDITION ~ cell = 'GM12878' and fname like '%Pk%'
 ```
 ###### Step 2
@@ -420,7 +420,7 @@ from T
 combined with union all as cq3step1Res;
 ```
 ```
-CATEGORY ~ `wgEncodeSydhTfbs`
+CATEGORY ~ `SYDH TFBS`
 TRACK-SELECTING-CONDITION ~ cell = 'GM12878' and fname like '%Pk%'
 ```
 ###### Step 2
@@ -474,7 +474,7 @@ where nt.interval.value > 0
 combined with union all as cq4step1Res;
 ```
 ```
-CATEGORY ~ `wgEncodeSydhTfbs`
+CATEGORY ~ `SYDH TFBS`
 TRACK-SELECTING-CONDITION ~ cell = 'K562' and fname like '%Pk%'
 ```
 ###### Step 2
