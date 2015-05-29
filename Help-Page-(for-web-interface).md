@@ -46,7 +46,11 @@
     * [5. Identify promoters with differential protein binding, after adjusting for background signals](#5-identify-promoters-with-differential-protein-binding-after-adjusting-for-background-signals)
     * [6. Use bi-directional transcription signals to detect potential enhancer RNAs](#6-use-bi-directional-transcription-signals-to-detect-potential-enhancer-rnas)
 
-[Source code](#source-code)
+[Comparison and source code](#source-code)
+* [Introduction](#introduction)
+* [Machine configuration](#machine-configuration)
+* [The comparison table](#the-comparison-table)
+* [Source code](#source-code)
 
 # User account
 ## Registration
