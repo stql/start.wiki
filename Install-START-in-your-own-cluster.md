@@ -175,7 +175,7 @@ Then load data into the track
 load data local inpath 'file_path' into track test1
 ```
 `file_path` is the real path of the track file, say it can be `/home/xxx/test1`
-You can refer to [Hive's load data page](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML#LanguageManualDML-Loadingfilesintotables) to get more feelings.  
+You can refer to Hive's [load data page](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML#LanguageManualDML-Loadingfilesintotables) to get more feelings.  
 ## Operations
 After that, we can do some operations on this track file.
 Say, we want to display 10 intervals from this track.
