@@ -679,5 +679,5 @@ CQ5 | 357.148 | NA | 5289.13 | NA |
 CQ6 | 76.98 | 206.52 | 482.84 | NA |
 
 ## Source code
-The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/docs/comparison).   
+The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/for-download/comparison).   
 For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow) 
