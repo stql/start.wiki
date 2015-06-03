@@ -664,7 +664,7 @@ For Galaxy system, We use the online website.
 Query | START | Bedtools | Python | Galaxy |
 :---: | :---: | :---: | :---: | :---: |
 SQ1 | 207 | 406.74 | 1171.01 | NA |
-SQ2 | 50 | 134.59 | 184.46  | 1447 |
+SQ2 | 50 | 134.59 | 184.46  | NA |
 SQ3 | 39 | 0.04 | 0.34 | 23 |
 SQ4 | 47 | 21.29 | 42.47 | 408 |
 SQ5 | 52 | 6.66 | 125.36 | 270 |
