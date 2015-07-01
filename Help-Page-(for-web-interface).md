@@ -543,7 +543,7 @@ from (select cq5step1Res.interval.chr, cq5step1Res.interval.chrstart - 1500 as c
       where cq5step1Res.interval.strand = '+'
       union all
       select cq5step1Res.interval.chr, cq5step1Res.interval.chrend - 500 as chrstart, cq5step1Res.interval.chrend + 1500 as chrend
-      from step1Res
+      from cq5step1Res
       where cq5step1Res.interval.strand = '-') nt;
 ```
 ###### Step 3
