@@ -401,7 +401,7 @@ t3 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ###### Step 3
 ```sql
-create track cq3 as
+create track cq2 as
 select *
 from cq2step1Res exclusivejoin cq2step2Res;
 ```
