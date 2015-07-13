@@ -446,7 +446,7 @@ where t.interval.feature = 'gene'
       or
       t.interval.attributes like '%level 2%')
       and
-      distance(step2Res.interval, t.interval) < 10000;
+      distance(cq3step2Res.interval, t.interval) < 10000;
 ```
 ```
 t ~ 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
