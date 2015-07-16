@@ -670,12 +670,12 @@ SQ5 | 52 | 6.66 | 125.36 | 270 |
 SQ6 | 46 | 0.04 | 20.94 | NA |
 SQ7 | 31 | 5.70 | 4.84 | 44 |
 SQ8 | 33 | 2.09 | 3.29 | 30 |
-CQ1 | 23.57 | NA | 36.40 | NA |
-CQ2 | 148.24 | NA | 7.18 | NA |
-CQ3 | 310.79 | NA | 84.15 | NA |
-CQ4 | 1536.16 | 262.35 | 420.45 | NA |
-CQ5 | 357.148 | NA | 5289.13 | NA |
-CQ6 | 76.98 | 206.52 | 482.84 | NA |
+CQ1 | 86 | NA | 36.40 | NA |
+CQ2 | 300 | NA | 7.18 | NA |
+CQ3 | 1340 | NA | 84.15 | NA |
+CQ4 | 1680 | 262.35 | 420.45 | NA |
+CQ5 | 360 | NA | 5289.13 | NA |
+CQ6 | 119 | 206.52 | 482.84 | NA |
 
 ## Source code
 The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/for-download/comparison).   
