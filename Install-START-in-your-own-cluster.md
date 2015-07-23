@@ -156,6 +156,8 @@ The `build/dist` is the compiled package.
 You can set `$HIVE_HOME` to this direcotry to install it.
 
 # Load data into local system
+# Introduction
+If your track files are not `BED-like`, you must use appropriate tools to convert the track files into `BED-like` files.
 ## pre-process
 Suppose you have already finished the installation, now you need to load some data into the installed local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
 Most files are `BED-like`, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema.    
