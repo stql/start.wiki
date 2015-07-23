@@ -1,10 +1,10 @@
 You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally without the UI part.  
-As **START** system is a modified version of Hive, the user should have a good knowledge of Hive installation and configuration. And **START** is a distributed computation system, it's better to deploy it in a cluster, we recommend at least two machines.
+As **START** system is a modified version of Hive, the user should have a good knowledge of Hive installation and configuration. It is better to deploy it in a cluster, we recommend at least two machines.
 # Install Linux System
 Ubuntu is often recommended.  
 You can download the image [here](http://www.ubuntu.com/download)
 # Install JDK 6 or higher
-Most Linux system has already shipped java, if the fresh system doesn't have, you can install OpenJDK or OracleJDK, currently, we recommend java 6.
+Most Linux systems have already shipped java, if the fresh system doesn't have, you can install OpenJDK or OracleJDK, currently, we recommend java 6.
 After installation, make sure
 ```shell
 java -version
@@ -17,7 +17,7 @@ Java HotSpot(TM) 64-Bit Server VM (build 20.10-b01, mixed mode)
 ```
 # Install Latest Hadoop 1.2.x on system  
 As hadoop is a distributed computation framework, at least two machines are recommended.  
-If you only have one machine, you should refer to SingleNode install.  
+If you have only one machine, you should refer to **SingleNode** install.  
 Even for one machine, we recommend **Pseudo-Distributed Mode**.  
 SingleNode install :  
 http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html  
@@ -45,7 +45,7 @@ source ~/.bashrc
 * You can use `show tables;` or `show databases;` to test whether it functions correctly.
 
 # Install Remote Metastore for Hive
-We can also use the embedded database derby to store the metadata of all hive databases and tables, but it is not convenient in future. So we will install remote metastore database server for the first time we use it.
+We can use the embedded database derby to store the metadata of all hive databases and tables, but it is not convenient in future. So we will install remote metastore database server for the first time we use it.
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to get a rough knowledge of remote database server.  
 We suggest using MySQL as the remote metastore database. 
 We provide a simpler procedure here: 
@@ -73,7 +73,7 @@ mysql> quit;
 ```
 Next time, you can use `mysql -uhive -phive` to connect to MySQL database server.
 
-Then, check your `conf/hive-site.xml` file, to make sure the parameters values are correct.
+Then, check your `conf/hive-site.xml` file, to make sure these parameters values are correct.
 ```xml
 <property>
   <name>javax.jdo.option.ConnectionURL</name>
@@ -136,8 +136,9 @@ then
 show databases;
 show tables;
 ```
+This time you wil find it is much faster then before(when remote metastore is not installed and configured)
 # Compiling 
-If you are interested, you can clone our source code from github and compile it to build the binary executable files, you can use this command to 
+If you are interested in building the total package from source code, you can clone our source code from github and compile it, you can use this command to 
 ```shell
 git clone https://github.com/stql/start.git
 ```
@@ -151,20 +152,20 @@ then
 ```shell
 ant clean package
 ```
-The `build/dist` is the compiled package.
+The `build/dist` is the compiled package.  
+You can set `$HIVE_HOME` to this direcotry to install it.
 
 # Load data into local system
 ## pre-process
 Suppose you have already finished the installation, now you need to load some data into the installed local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
 Most files are `BED-like`, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema.    
 For `BED-like` files,  `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be `TAB`.   
-Suppose we have an original file named `test1`, it has many columns, but the first 3 columns must represent the chromosome, start position and end position, the delimiter is TAB, you can use the following command to pre-process the file:
+Suppose we have an original file named `test1`, it has many columns, but the first 3 columns must represent the chromosome, start position and end position, the delimiter is `TAB`, you can use the following command to pre-process the file:
 ```shell
 awk 'BEGIN {FS="\t";OFS="\t"} {$2=$2+1} 1' test1 > tmpout && mv tmpout test1
 ```
 ## Create track
-Then we have the modified `test1` file, its start position was added 1 now.  
-As long as the file is the `BED-like`, which means its first three columns represent chromosome, start position and end position, we can use the command to convert the 0-based to 1-based.  
+Then we have the modified `test1` file, its start position was added 1 now.   
 Suppose the schema of this track file is `chr, chrstart, chrend, value`, we need to first create a track in hive to represent this file, it can be done by this command:   
 ```sql
 create track test1(chr string, chrstart int, chrend int, value float)
@@ -177,7 +178,7 @@ load data local inpath 'file_path' into track test1
 `file_path` is the real path of the track file, say it can be `/home/xxx/test1`
 You can refer to Hive's [load data page](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML#LanguageManualDML-Loadingfilesintotables) to get more feelings.  
 ## Operations
-After that, we can do some operations on this track file.
+After that, we can do any operation defined on this file.  
 Say, we want to display 10 intervals from this track.
 ```sql
 select * from test1 limit 10;
