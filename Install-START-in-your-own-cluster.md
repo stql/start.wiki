@@ -1,9 +1,28 @@
 You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally without the UI part.  
 As **START** system is a modified version of Hive, the user should have a good knowledge of Hive installation and configuration. It is better to deploy it in a cluster, we recommend at least two machines.
-# Install Linux System
+# Table of Contents
+[Install](#install)
+* [Install Linux System](#install-linux-system)  
+* [Install JDK 6 or higher](#install-jdk-6-or-higher)  
+* [Install Latest Hadoop 1.2.x on System](#install-latest-hadoop-1.2.x-on-system)
+* [Install START System](#install-START-system)
+* [Install Remote Metastore](#install-remote-metastore)
+
+[Compiling](#compiling)
+
+[Load data](#load-data)
+* [Pre-process](#pre-process)
+* [Create track](#create-track)
+* [Load data](#load-data)
+* [Query](#query)
+
+# Install
+
+## Install Linux System
 Ubuntu is often recommended.  
 You can download the image [here](http://www.ubuntu.com/download)
-# Install JDK 6 or higher
+
+## Install JDK 6 or higher
 Most Linux systems have already shipped java, if the fresh system doesn't have, you can install OpenJDK or OracleJDK, currently, we recommend java 6.
 After installation, make sure
 ```shell
@@ -15,7 +34,8 @@ java version "1.6.0_35"
 Java(TM) SE Runtime Environment (build 1.6.0_35-b10)
 Java HotSpot(TM) 64-Bit Server VM (build 20.10-b01, mixed mode)
 ```
-# Install Latest Hadoop 1.2.x on system  
+
+## Install Latest Hadoop 1.2.x on System  
 As hadoop is a distributed computation framework, at least two machines are recommended.  
 If you have only one machine, you should refer to **SingleNode** install.  
 Even for one machine, we recommend **Pseudo-Distributed Mode**.  
@@ -26,7 +46,7 @@ Cluster install :
 http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html  
 Remember to set `JAVA_HOME` in `conf/hadoop-env.sh` as the instruction said.
 
-# Install START system
+## Install START System
 Our **START** system is based on hive 0.12, and you can refer to this [link]  (https://cwiki.apache.org/confluence/display/Hive/AdminManual+Installation)
 to get the idea of installing hive, but our steps are a little easier than that.  
 * First make sure your hadoop is configured correctly and is running.  
@@ -44,7 +64,7 @@ source ~/.bashrc
 * Then type hive in the terminal, it will succeed.
 * You can use `show tables;` or `show databases;` to test whether it functions correctly.
 
-# Install Remote Metastore for Hive
+# Install Remote Metastore
 We can use the embedded database derby to store the metadata of all hive databases and tables, but it is not convenient in future. So we will install remote metastore database server for the first time we use it.
 You can refer to [this](https://cwiki.apache.org/confluence/display/Hive/AdminManual+MetastoreAdmin) to get a rough knowledge of remote database server.  
 We suggest using MySQL as the remote metastore database. 
@@ -137,6 +157,7 @@ show databases;
 show tables;
 ```
 This time you wil find it is much faster then before(when remote metastore is not installed and configured)
+
 # Compiling 
 If you are interested in building the total package from source code, you can clone our source code from github and compile it, you can use this command to 
 ```shell
@@ -155,10 +176,8 @@ ant clean package
 The `build/dist` is the compiled package.  
 You can set `$HIVE_HOME` to this direcotry to install it.
 
-# Load data into local system
-# Introduction
-If your track files are not `BED-like`, you must use appropriate tools to convert the track files into `BED-like` files.
-## pre-process
+# Load data
+## Pre-process
 Suppose you have already finished the installation, now you need to load some data into the installed local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
 Most files are `BED-like`, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema.    
 For `BED-like` files,  `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be `TAB`.   
@@ -179,7 +198,7 @@ load data local inpath 'file_path' into track test1
 ```
 `file_path` is the real path of the track file, say it can be `/home/xxx/test1`
 You can refer to Hive's [load data page](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML#LanguageManualDML-Loadingfilesintotables) to get more feelings.  
-## Operations
+## Query
 After that, we can do any operation defined on this file.  
 Say, we want to display 10 intervals from this track.
 ```sql
