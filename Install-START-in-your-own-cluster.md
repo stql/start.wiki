@@ -4,7 +4,7 @@ As **START** system is a modified version of Hive, the user should have a good k
 [Install](#install)
 * [Install Linux System](#install-linux-system)  
 * [Install JDK 6 or higher](#install-jdk-6-or-higher)  
-* [Install Latest Hadoop 1.2.x on System](#install-latest-hadoop-1.2.x-on-system)
+* [Install Hadoop](#install-hadoop)
 * [Install START System](#install-start-system)
 * [Install Remote Metastore](#install-remote-metastore)
 
@@ -35,7 +35,7 @@ Java(TM) SE Runtime Environment (build 1.6.0_35-b10)
 Java HotSpot(TM) 64-Bit Server VM (build 20.10-b01, mixed mode)
 ```
 
-## Install Latest Hadoop 1.2.x on System  
+## Install Hadoop 
 As hadoop is a distributed computation framework, at least two machines are recommended.  
 If you have only one machine, you should refer to **SingleNode** install.  
 Even for one machine, we recommend **Pseudo-Distributed Mode**.  
