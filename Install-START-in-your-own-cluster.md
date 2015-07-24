@@ -10,7 +10,7 @@ As **START** system is a modified version of Hive, the user should have a good k
 
 [Compiling](#compiling)
 
-[Load data](#load-data)
+[Load and query data](#load-and-query-data)
 * [Pre-process](#pre-process)
 * [Create track](#create-track)
 * [Load data](#load-data)
@@ -176,7 +176,7 @@ ant clean package
 The `build/dist` is the compiled package.  
 You can set `$HIVE_HOME` to this direcotry to install it.
 
-# Load data
+# Load and query data
 
 ## Pre-process
 Suppose you have already finished the installation, now you need to load some data into the installed local system. As our system uses 1-based data model, the files are often 0-based such as downloaded from UCSC website, so you need to use a small script to convert it into 1-based.   
