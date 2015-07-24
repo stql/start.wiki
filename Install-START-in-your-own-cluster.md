@@ -5,7 +5,7 @@ As **START** system is a modified version of Hive, the user should have a good k
 * [Install Linux System](#install-linux-system)  
 * [Install JDK 6 or higher](#install-jdk-6-or-higher)  
 * [Install Latest Hadoop 1.2.x on System](#install-latest-hadoop-1.2.x-on-system)
-* [Install START System](#install-START-system)
+* [Install START System](#install-start-system)
 * [Install Remote Metastore](#install-remote-metastore)
 
 [Compiling](#compiling)
