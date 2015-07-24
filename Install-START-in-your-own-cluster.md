@@ -8,7 +8,7 @@ As **START** system is a modified version of Hive, the user should have a good k
 * [Install START System](#install-start-system)
 * [Install Remote Metastore](#install-remote-metastore)
 
-[Compiling](#compiling)
+[Compile](#compile)
 
 [Load and query data](#load-and-query-data)
 * [Pre-process](#pre-process)
@@ -158,7 +158,7 @@ show tables;
 ```
 This time you wil find it is much faster then before(when remote metastore is not installed and configured)
 
-# Compiling 
+# Compile 
 If you are interested in building the total package from source code, you can clone our source code from github and compile it, you can use this command to 
 ```shell
 git clone https://github.com/stql/start.git
