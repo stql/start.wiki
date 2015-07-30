@@ -38,7 +38,7 @@
     * [6. Identify pairs of overlapping regions from two signal tracks](#6-identify-pairs-of-overlapping-regions-from-two-signal-tracks)
     * [7. Select annotated genes longer than a given length](#7-select-annotated-genes-longer-than-a-given-length)
     * [8. Count the number of non-protein-coding genes](#8-count-the-number-of-non-protein-coding-genes)
-  * [Complex queries](#complex-queries)
+  * [Composite queries](#composite-queries)
     * [1. Count the number of signal tracks that cover each genomic location](#1-count-the-number-of-signal-tracks-that-cover-each-genomic-location)
     * [2. Identify gene-distal regulatory regions](#2-identify-gene-distal-regulatory-regions)
     * [3. Identify intergenic regions with active transcription factor binding](#3-identify-intergenic-regions-with-active-transcription-factor-binding)
@@ -182,7 +182,7 @@ STQL means Signal Track Query Language, it is SQL-like, please refer to this [La
 ## Sample Queries
 If you only want to use our pre-loaded data, you don't need to login, just input the queries in the text box, then submit.  
 The categories on the left side show all of our pre-loaded data.  
-This section shows the sample queries which use the specific operators provided in STQL, categorized in simple queries and complex queries.  
+This section shows the sample queries which use the specific operators provided in STQL, categorized in simple queries and composite queries.  
 Apart from copy the queries from this page, the sample queries are also provided in the `Other's Queries` from our site, by clicking the token of the query, you will be redirected to the submission page with the query already been input, just give this query a name, say `test`, then click `Submit`, the sample query starts running.
 
 ### Simple Queries
@@ -337,7 +337,7 @@ T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 
 
-### Complex Queries
+### Composite Queries
 #### 1. Count the number of signal tracks that cover each genomic location
 ##### Technical Description
 * Demonstrate selecting a list of tracks according to specified category and condition, taking union of multiple tracks as a temporary track
