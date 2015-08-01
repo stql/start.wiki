@@ -253,13 +253,13 @@ Identify expression outside annotated level-1 (experimentally validated) and lev
 For this query, we should mainly use our built-in `exclusivejoin` operator and other filtering conditions.
 ```sql
 SELECT  *
-FROM  T1 exclusivejoin (
-      SELECT  chr, chrstart, chrend
-      FROM    T2
-      WHERE   feature = ’gene’ AND
-              attributes LIKE ’%gene type “protein coding”%’ AND
-              (attributes LIKE ’%level 1%’ OR attributes LIKE ’%level 2%’)
-      ) nt;
+FROM    T1 exclusivejoin (
+        SELECT  chr, chrstart, chrend
+        FROM    T2
+        WHERE   feature = ’gene’ AND
+                attributes LIKE ’%gene type “protein coding”%’ AND
+                (attributes LIKE ’%level 1%’ OR attributes LIKE ’%level 2%’)
+        ) nt;
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
