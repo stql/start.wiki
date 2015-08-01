@@ -457,7 +457,7 @@ Identify regions, in the form of 2000bp bins, that overlap the binding peaks of 
 ##### Detail
 ###### Step 1
 ```sql
-FOR TRACK T IN (category=<track-category>, <track-selection-conditions>)
+FOR TRACK T IN (category = <track-category>, <track-selection-conditions>)
 SELECT  nt.chr, nt.chrstart, nt.chrend, nt.value
 FROM    (project T on
         generate bins with length 2000 with vd sum using EACH MODEL) nt
