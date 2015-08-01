@@ -193,12 +193,10 @@ Demonstrate the projection of one track onto a virtual track
 ##### Biological Description
 Compute the average H3K04me1 signal for each 100bp bin across the whole genome, for identifying potential enhancer sites
 ##### Detail
-We use `each` as the value model, and `vd_sum` as the value derivation method, according to our STQL language specification, we should write a query like this:
+We use `each` as the value model, and `vd_avg` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
-SELECT *
-FROM PROJECT T
-ON
-  GENERATE BINS WITH LENGTH 100 WITH VD_SUM USING EACH MODEL;
+SELECT * 
+FROM   project T on generate bins with length 100 with vd_avg using EACH MODEL;
 ```
 ***T*** is the track we want to analyze, in this example, we use the following track.
 ```
@@ -216,13 +214,12 @@ Compute the expression level of each gene, defined as the average number of read
 ##### Detail
 For this query, we have to use `vd_avg` as the value derivation method, and also use `each` as the value model.
 ```sql
-SELECT *
-FROM PROJECT T1
-ON (
-  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend
-  FROM T2 t
-  WHERE t.interval.feature = 'gene'
-) gene WITH VD_AVG USING EACH MODEL;
+SELECT  *
+FROM    project T1 on (
+        SELECT  chr, chrstart, chrend
+        FROM    T2
+        WHERE   feature = ’gene’) nt
+        with vd_avg using EACH MODEL;
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
@@ -237,8 +234,8 @@ Identify genomic regions within signal peaks of both H3K4me1 and H3K27ac, which 
 ##### Detail
 For this query, we should use our built-in `intersectjoin` operator.
 ```sql
-SELECT *
-FROM T1 INTERSECTJOIN T2;
+SELECT  *
+FROM    T1 intersectjoin T2  ;
 ```
 ```
 T1 ~ `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k04me1UcdPk.narrowPeak`
@@ -255,16 +252,14 @@ Identify expression outside annotated level-1 (experimentally validated) and lev
 ##### Detail
 For this query, we should mainly use our built-in `exclusivejoin` operator and other filtering conditions.
 ```sql
-SELECT *
-FROM T1
-EXCLUSIVEJOIN (
-  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend
-  FROM T2 t
-  WHERE t.interval.feature = 'gene' AND 
-    t.interval.attributes LIKE '%gene_type "protein_coding"%' AND (
-      t.interval.attributes LIKE '%level 1%' OR t.interval.attributes LIKE '%level 2%'
-    )
-) g;
+SELECT  *
+FROM  T1 exclusivejoin (
+      SELECT  chr, chrstart, chrend
+      FROM    T2
+      WHERE   feature = ’gene’ AND
+              attributes LIKE ’%gene type “protein coding”%’ AND
+              (attributes LIKE ’%level 1%’ OR attributes LIKE ’%level 2%’)
+      ) nt;
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
@@ -279,15 +274,15 @@ Identify continuous regions with significant expression, which could correspond 
 ##### Detail
 For finding continuous regions, we should use our built-in `coalesce` operator.
 ```sql
-SELECT *
-FROM COALESCE (
-  SELECT t.interval.chr, t.interval.chrstart, t.interval.chrend, t.interval.value
-  FROM T1 t
-  WHERE t.interval.value > 2
-) n WITH VD_AVG USING EACH MODEL;
+SELECT  *
+FROM    coalesce (
+        SELECT  chr, chrstart, chrend, value
+        FROM    T
+        WHERE   value > 2) nt
+        with vd_avg using EACH MODEL;
 ```
 ```
-T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
+T ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
 ```
 
 #### 6. Identify pairs of overlapping regions from two signal tracks
@@ -297,9 +292,9 @@ Demonstrate the use of location comparison operators
 Identify regions with binding peaks of different transcription factors, which can be used to identify functionally related factors
 ##### Detail
 ```sql
-SELECT *
-FROM T1 t1, T2 t2
-WHERE t1.interval OVERLAPS WITH t2.interval;
+SELECT  *
+FROM    T1 , T2
+WHERE   T1 overlaps with T2 ;
 ```
 ```
 T1 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CfosStdPk.narrowPeak`
@@ -313,9 +308,9 @@ Demonstrate the use of interval lengths
 Identify all annotated genes longer than a certain length
 ##### Detail
 ```sql
-SELECT *
-FROM T1 t
-WHERE t.interval.feature = 'gene' AND LENGTH(t.interval) > 1000;
+SELECT  *
+FROM    T
+WHERE   feature = ’gene’ AND length(T) > 1000;
 ```
 ```
 T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
@@ -328,9 +323,9 @@ Demonstrate aggregating values
 Counting the number of annotated non-protein-coding genes
 ##### Detail
 ```sql
-SELECT COUNT(*)
-FROM T1 t
-WHERE t.interval.feature = 'gene' AND t.interval.attributes NOT LIKE '%gene_type "protein_coding"%';
+SELECT  COUNT(*)
+FROM    T
+WHERE   feature = ’gene’ AND attributes NOT LIKE ’%gene_type “protein_coding”%’;
 ```
 ```
 T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
@@ -348,20 +343,20 @@ Counting the number of transcription factors with a binding peak overlapping eac
 ##### Detail
 ###### Step 1
 ```sql
-for track T in (category = CATEGORY, TRACK-SELECTING-CONDITION)
-select T.interval.chr, T.interval.chrstart, T.interval.chrend, T.interval.value
-from T
-combined with union all as cq1step1Res;
+FOR TRACK T IN (category = <track-category>, <track-selection-conditions>)
+SELECT chr, chrstart, chrend, value
+FROM   T
+COMBINED WITH UNION ALL AS Step1Results;
 ```
 ```
-CATEGORY ~ `SYDH TFBS`
-TRACK-SELECTING-CONDITION ~ cell = 'GM12878' and fname like '%Pk%'
+track-category ~ 'SYDH TFBS'
+<track-selection-conditions> ~ cell = 'GM12878' and fname like '%Pk%'
 ```
 ###### Step 2
 ```sql
-create track cq1 as
-select *
-from discretize cq1step1Res with vd_sum using each model;
+CREATE TRACK Step2Results AS
+SELECT *
+FROM   discretize Step1Results with vd_sum using EACH MODEL;
 ```
 
 #### 2. Identify gene-distal regulatory regions
@@ -375,35 +370,31 @@ Identify binding-active regions that are not within promoter-proximal regulatory
 ##### Detail
 ###### Step 1
 ```sql
-create track cq2step1Res as
-select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
-from (t1 exclusivejoin t2) nt;
+CREATE TRACK Step1Results AS
+SELECT nt.chr, nt.chrstart, nt.chrend
+FROM (T1 exclusivejoin T2) nt;
 ```
 ```
-t1 ~ `HumanMetaTracks`.`BAR_Gm12878_merged.bed`
-t2 ~ `HumanMetaTracks`.`PRM_Gm12878_merged.bed`
+T1 ~ `HumanMetaTracks`.`BAR_Gm12878_merged.bed`
+T2 ~ `HumanMetaTracks`.`PRM_Gm12878_merged.bed`
 ```
 ###### Step 2
 ```sql
-create track cq2step2Res as
-select cq2step1Res.interval.chr, cq2step1Res.interval.chrstart, cq2step1Res.interval.chrend
-from cq2step1Res, t3
-where t3.interval.feature = 'gene'
-      and
-      (t3.interval.attributes like '%level 1%'
-      or
-      t3.interval.attributes like '%level 2%')
-      and
-      distance(cq2step1Res.interval, t3.interval) < 10000;
+CREATE TRACK Step2Results AS
+SELECT Step1Results.chr, Step1Results.chrstart, Step1Results.chrend
+FROM   Step1Results, T3
+WHERE  T3.feature = 'gene' AND
+       (T3.attributes like '%level 1%' OR T3.attributes like '%level 2%') AND 
+       distance(Step1Results, T3) < 10000;
 ```
 ```
-t3 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T3 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ###### Step 3
 ```sql
-create track cq2 as
-select *
-from cq2step1Res exclusivejoin cq2step2Res;
+CREATE TRACK Step3Results AS
+SELECT *
+FROM Step1Results exclusivejoin Step2Results;
 ```
 
 #### 3. Identify intergenic regions with active transcription factor binding
@@ -418,45 +409,41 @@ Identify transcription factor binding sites, in the form of 100bp bins, that are
 ##### Detail
 ###### Step 1
 ```sql
-for track T in (category = CATEGORY, TRACK-SELECTING-CONDITION)
-select T.interval.chr, T.interval.chrstart, T.interval.chrend, T.interval.value
-from T
-combined with union all as cq3step1Res;
+FOR TRACK T IN (category = <track-category>, <track-selection-conditions>)
+SELECT chr, chrstart, chrend, value
+FROM   T
+COMBINED WITH UNION ALL AS Step1Results;
 ```
 ```
-CATEGORY ~ `SYDH TFBS`
-TRACK-SELECTING-CONDITION ~ cell = 'GM12878' and fname like '%Pk%'
+track-category ~ 'SYDH TFBS'
+<track-selection-conditions> ~ cell = 'GM12878' and fname like '%Pk%'
 ```
 ###### Step 2
 ```sql
-create track cq3step2Res as
-select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
-from (project cq3step1Res on generate bins with length 100
-      with vd_sum using each model) nt
-where nt.interval.value > 0;
+CREATE TRACK Step2Results AS
+SELECT nt.chr, nt.chrstart, nt.chrend
+FROM  (project Step1Results on 
+      generate bins with length 100 with vd_sum using EACH MODEL) nt
+WHERE nt.value > 0;
 ```
 ###### Step 3
 ```sql
-create track cq3step3Res as
-select cq3step2Res.interval.chr, cq3step2Res.interval.chrstart, cq3step2Res.interval.chrend
-from cq3step2Res, t
-where t.interval.feature = 'gene'
-      and
-      (t.interval.attributes like '%level 1%'
-      or
-      t.interval.attributes like '%level 2%')
-      and
-      distance(cq3step2Res.interval, t.interval) < 10000;
+CREATE TRACK Step3Results AS
+SELECT Step2Results.chr, Step2Results.chrstart, Step2Results.chrend
+FROM   Step2Results, T
+WHERE  T.feature = 'gene' AND (T.attributes LIKE '%level 1%' OR T.attributes like '%level 2%') AND
+      distance(Step2Results, T) < 10000;
 ```
 ```
-t ~ 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
+T ~ 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
 ```
 ###### Step 4
 ```sql
-create track cq3 as
-select * 
-from coalesce (select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chrend
-               from (cq3step2Res exclusivejoin cq3step3Res) nt1 ) nt2;
+CREATE TRACK Step4Results AS
+SELECT *
+FROM   coalesce (
+       SELECT     nt1.chr, nt1.chrstart, nt1.chrend
+       FROM       (Step2Results exclusivejoin Step3Results) nt1 ) nt2;
 ```
 
 
@@ -470,46 +457,46 @@ Identify regions, in the form of 2000bp bins, that overlap the binding peaks of 
 ##### Detail
 ###### Step 1
 ```sql
-for track T in (category = CATEGORY, TRACK-SELECTING-CONDITION)
-select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend, nt.interval.value
-from (project T on generate bins with length 2000
-      with vd_sum using each model) nt
-where nt.interval.value > 0 
-combined with union all as cq4step1Res;
+FOR TRACK T IN (category=<track-category>, <track-selection-conditions>)
+SELECT  nt.chr, nt.chrstart, nt.chrend, nt.value
+FROM    (project T on
+        generate bins with length 2000 with vd sum using EACH MODEL) nt
+WHERE   nt.value > 0
+COMBINED WITH UNION ALL AS Step1Results;
 ```
 ```
-CATEGORY ~ `SYDH TFBS`
-TRACK-SELECTING-CONDITION ~ cell = 'K562' and fname like '%Pk%'
+<track-category> ~ 'SYDH TFBS'
+<track-selection-conditions> ~ cell = 'K562' and fname like '%Pk%'
 ```
 ###### Step 2
 ```sql
-create track cq4step2Res as
-select cq4step1Res.interval.chr, cq4step1Res.interval.chrstart, cq4step1Res.interval.chrend, count(*) as value
-from cq4step1Res
-group by cq4step1Res.interval.chr, cq4step1Res.interval.chrstart, cq4step1Res.interval.chrend;
+CREATE TRACK Step2Results AS
+SELECT   chr, chrstart, chrend, COUNT(*) AS value
+FROM     Step1Results
+GROUP BY chr, chrstart, chrend;
 ```
 ###### Step 3
 ```sql
-create track cq4step3Res as
-select cq4step2Res.interval.chr, cq4step2Res.interval.chrstart, cq4step2Res.interval.chrend
-from cq4step2Res
-where cq4step2Res.interval.value > 2;
+CREATE TRACK Step3Results AS
+SELECT  chr, chrstart, chrend
+FROM    Step2Results
+WHERE   value > 2;
 ```
 ###### Step 4
 ```sql
-create track cq4step4Res as
-select nt.interval.chr, nt.interval.chrstart, nt.interval.chrend, nt.interval.value
-from (project t on cq4step3Res with vd_sum using each model) nt;
+CREATE TRACK Step4Results AS
+SELECT  nt.chr, nt.chrstart, nt.chrend, nt.value
+FROM    (project T on Step3Results with vd sum using EACH MODEL) nt;
 ```
 ```
-t ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
+T ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
 ```
 ###### Step 5
 ```sql
-create track cq4 as
-select * 
-from cq4step4Res
-where cq4step4Res.interval.value > 3;
+CREATE TRACK Step5Results AS
+SELECT  *
+FROM    Step4Results
+WHERE   value > 3;
 ```
 
 #### 5. Identify promoters with differential protein binding, after adjusting for background signals
@@ -524,84 +511,87 @@ Identify genes with significant differential binding signals at their promoters 
 ##### Detail 
 ###### Step 1 
 ```sql
-create track cq5step1Res as
-select t1.interval.chr, t1.interval.chrstart, t1.interval.chrend,
-t1.interval.strand
-from t1
-where t1.interval.feature = 'gene' and
-      t1.interval.attributes like '%gene_type "protein_coding"%';
+CREATE TRACK Step1Results AS
+SELECT  chr, chrstart, chrend, strand
+FROM    T1
+WHERE   feature = ’gene’ AND
+        attributes LIKE ’%gene type “protein coding”%’;
 ```
 ```
 t1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ###### Step 2
 ```sql
-create track cq5step2Res as
-select distinct nt.interval.chr, nt.interval.chrstart, nt.interval.chrend
-from (select cq5step1Res.interval.chr, cq5step1Res.interval.chrstart - 1500 as chrstart, cq5step1Res.interval.chrstart + 500 as chrend
-      from cq5step1Res
-      where cq5step1Res.interval.strand = '+'
-      union all
-      select cq5step1Res.interval.chr, cq5step1Res.interval.chrend - 500 as chrstart, cq5step1Res.interval.chrend + 1500 as chrend
-      from cq5step1Res
-      where cq5step1Res.interval.strand = '-') nt;
+CREATE TRACK Step2Results AS
+SELECT  DISTINCT nt.chr, nt.chrstart, nt.chrend
+FROM    (SELECT chr, chrstart-1500 AS chrstart, chrstart +500 AS chrend
+        FROM    Step1Results
+        WHERE   strand = ’+’
+        UNION ALL
+        SELECT  chr, chrend-500 AS chrstart, chrend +1500 AS chrend
+        FROM    Step1Results
+        WHERE   strand = ’-’) nt;
 ```
 ###### Step 3
 ```sql
-create track cq5step3Res as
-select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chrend, nt1.interval.value - nt2.interval.value as value
-from (project t2 on cq5step2Res with vd_sum using each model) nt1,
-     (project t3 on cq5step2Res with vd_sum using each model) nt2
-where nt1.interval coincides with nt2.interval;
+CREATE TRACK Step3Results AS
+SELECT  nt1.chr, nt1.chrstart, nt1.chrend, nt1.value - nt2.value as value
+FROM    (project T2 on Step2Results with vd sum using EACH MODEL) nt1,
+        (project T3 on Step2Results with vd sum using EACH MODEL) nt2
+WHERE   nt1 coincides with nt2;
 ```
 ```
-t2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
-t3 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
+T2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
+T3 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
 ```
 ###### Step 4
 ```sql
-create track cq5step4Res as
-select nt1.interval.chr, nt1.interval.chrstart, nt1.interval.chrend, nt1.interval.value - nt2.interval.value as value
-from (project t4 on cq5step2Res with vd_sum using each model) nt1,
-     (project t5 on cq5step2Res with vd_sum using each model) nt2
-where nt1.interval coincides with nt2.interval;
+CREATE TRACK Step4Results AS
+SELECT  nt1.chr, nt1.chrstart, nt1.chrend, nt1.value - nt2.value as value
+FROM    (project T 4 on Step2Results with vd sum using EACH MODEL) nt1,
+        (project T 5 on Step2Results with vd sum using EACH MODEL) nt2
+WHERE   nt1 coincides with nt2;
 ```
 ```
-t4 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
-t5 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
+T4 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
+T5 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
 ```
 ###### Step 5
 ```sql
-create track cq5step5Res as
-select cq5step3Res.interval.chr, cq5step3Res.interval.chrstart, cq5step3Res.interval.chrend, cq5step3Res.interval.value / nt.interval.value as value
-from cq5step3Res,
-     (select cq5step4Res.interval.chr, cq5step4Res.interval.chrstart, cq5step4Res.interval.chrend, cq5step4Res.interval.value
-      from cq5step4Res
-      where cq5step4Res.interval.value != 0) nt
-where cq5step3Res.interval coincides with nt.interval;
+CREATE TRACK Step5Results AS
+SELECT  Step3Results.chr, Step3Results.chrstart, Step3Results.chrend,
+        Step3Results.value/ nt.value as value
+FROM    Step3Results,
+        (SELECT chr, chrstart, chrend, value
+         FROM   Step4Results
+         WHERE  value != 0) nt
+WHERE   Step3Results coincides with nt;
 ```
 ###### Step 6
 ```sql
-create track cq5step6Res as
-select cq5step5Res.interval.chr, cq5step5Res.interval.chrstart, cq5step5Res.interval.chrend
-from cq5step5Res
-where cq5step5Res.interval.value > 2;
+CREATE TRACK Step6Results AS
+SELECT  chr, chrstart, chrend
+FROM    Step5Results
+WHERE   value > 2;
 ```
 ###### Step 7
 ```sql
-create track cq5 as
-select *
-from (select cq5step1Res.interval.chr, cq5step1Res.interval.chrstart, cq5step1Res.interval.chrend, cq5step1Res.interval.strand
-      from cq5step1Res, 
-           (select cq5step6Res.interval.chr, cq5step6Res.interval.chrstart + 1500 as chrstart, cq5step6Res.interval.chrstart + 1500 as chrend
-            from cq5step6Res) nt1
-      where cq5step1Res.interval.strand = '+' and nt1.interval is prefix of cq5step1Res.interval
-      union all
-      select cq5step1Res.interval.chr, cq5step1Res.interval.chrstart, cq5step1Res.interval.chrend, cq5step1Res.interval.strand
-      from cq5step1Res,
-           (select cq5step6Res.interval.chr, cq5step6Res.interval.chrend - 1500 as chrstart, cq5step6Res.interval.chrend - 1500 as chrend
-            from cq5step6Res) nt2
-      where cq5step1Res.interval.strand = '-' and nt2.interval is suffix of cq5step1Res.interval) nt;
+CREATE TRACK Step7Results AS
+SELECT  *
+FROM     (SELECT Step1Results.chr, Step1Results.chrstart, 
+                 Step1Results.chrend, Step1Results.strand
+          FROM   Step1Results,
+                (SELECT chr, chrstart+1500 AS chrstart, 
+                        chrstart+1500 AS chrend
+                 FROM   Step6Results) nt1
+          WHERE  Step1Results.strand = ’+’ AND nt1 is prefix of Step1Results
+         UNION ALL
+         (SELECT Step1Results.chr, Step1Results.chrstart, 
+                 Step1Results.chrend, Step1Results.strand
+          FROM   Step1Results,
+                (SELECT chr, chrend-1500 AS chrstart, chrend-1500 AS chrend
+                 FROM   Step6Results) nt2
+          WHERE  Step1Results.strand = ’-’ AND nt2 is suffix of Step1Results) nt3;
 ```
 
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
@@ -614,29 +604,29 @@ Identify genomic regions with bi-directional transcription at their flanking reg
 ##### Detail
 ###### Step 1
 ```sql
-CREATE TRACK CQ6step1 AS
-  SELECT P.interval.chr, P.interval.chrstart - 200 as chrstart, P.interval.chrend - 200 as chrend
-  FROM P
-  WHERE P.interval.value > 2;
+CREATE TRACK Step1Results AS
+SELECT  chr, chrstart - 200 AS chrstart, chrend - 200 AS chrend
+FROM    T1
+WHERE   value > 2;
 ```
 ```
-P ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bigWig`
+T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bigWig`
 ```
 ###### Step 2
 ```sql
-CREATE TRACK CQ6step2 AS
-  SELECT N.interval.chr, N.interval.chrstart + 200 as chrstart, N.interval.chrend + 200 as chrend
-  FROM N
-  WHERE N.interval.value > 2;
+CREATE TRACK Step2Results AS
+SELECT  chr, chrstart + 200 AS chrstart, chrend + 200 AS chrend
+FROM    T2
+WHERE   value > 2;
 ```
 ```
-N ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.bigWig`
+T2 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.bigWig`
 ```
 ###### Step 3
 ```sql
-CREATE TRACK CQ6 AS 
-  SELECT *
-  FROM CQ6step1 INTERSECTJOIN CQ6step2;
+CREATE TRACK Step3Results AS
+SELECT  *
+FROM    Step1Results intersectjoin Step2Results;
 ```
 
 # Comparison and source code
