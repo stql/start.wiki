@@ -356,7 +356,6 @@ track-category ~ 'SYDH TFBS'
 ```
 ###### Step 2
 ```sql
-CREATE TRACK Step2Results AS
 SELECT *
 FROM   discretize Step1Results with vd_sum using EACH MODEL;
 ```
@@ -394,7 +393,6 @@ T3 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 ###### Step 3
 ```sql
-CREATE TRACK Step3Results AS
 SELECT *
 FROM Step1Results exclusivejoin Step2Results;
 ```
@@ -441,7 +439,6 @@ T ~ 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
 ```
 ###### Step 4
 ```sql
-CREATE TRACK Step4Results AS
 SELECT *
 FROM   coalesce (
        SELECT     nt1.chr, nt1.chrstart, nt1.chrend
@@ -495,7 +492,6 @@ T ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
 ```
 ###### Step 5
 ```sql
-CREATE TRACK Step5Results AS
 SELECT  *
 FROM    Step4Results
 WHERE   value > 3;
@@ -578,7 +574,6 @@ WHERE   value > 2;
 ```
 ###### Step 7
 ```sql
-CREATE TRACK Step7Results AS
 SELECT  *
 FROM     (SELECT Step1Results.chr, Step1Results.chrstart, 
                  Step1Results.chrend, Step1Results.strand
@@ -626,7 +621,6 @@ T2 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.
 ```
 ###### Step 3
 ```sql
-CREATE TRACK Step3Results AS
 SELECT  *
 FROM    Step1Results intersectjoin Step2Results;
 ```
