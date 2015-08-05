@@ -196,7 +196,8 @@ Compute the average H3K04me1 signal for each 100bp bin across the whole genome, 
 We use `each` as the value model, and `vd_avg` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
 SELECT * 
-FROM   project T on generate bins with length 100 with vd_avg using EACH MODEL;
+FROM   (project T on generate bins with length 100 with vd_avg using EACH MODEL) t
+WHERE  t.value > 0;
 ```
 ***T*** is the track we want to analyze, in this example, we use the following track.
 ```
@@ -215,11 +216,12 @@ Compute the expression level of each gene, defined as the average number of read
 For this query, we have to use `vd_avg` as the value derivation method, and also use `each` as the value model.
 ```sql
 SELECT  *
-FROM    project T1 on (
-        SELECT  chr, chrstart, chrend
+FROM    (project T1 on (
+        SELECT  DISTINCT chr, chrstart, chrend
         FROM    T2
         WHERE   feature = ’gene’) nt
-        with vd_avg using EACH MODEL;
+        with vd_avg using EACH MODEL) t 
+WHERE   t.value > 0;
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
