@@ -6,7 +6,7 @@ You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**
 
 [Compiling](#compiling)
 
-[Using START (console based)](#using-start-console-based)
+[Using START locally](#using-start-locally)
 * [Pre-process](#pre-process)
 * [Create track](#create-track)
 * [Load data](#load-data)
@@ -14,7 +14,7 @@ You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**
 
 # Installing
 
-## Requirement
+## Requirements
 * Linux (Ubuntu is recommended)
   * You can get the Linux image [here](http://www.ubuntu.com/download)
   * JDK 6 or higher
@@ -56,42 +56,41 @@ then
 ```shell
 ant clean package
 ```
-The `build/dist` is the compiled package.  
+The `build/dist` folder is the compiled package.  
 You can set `$START_HOME` to this direcotry to install it.
 
-# Using START (in terminal)
+# Using START locally
 
 ## Pre-process
-Before loading the data into start system, you need to pre-process it.  
-Most files are `BED-like`, you can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema.    
-For `BED-like` files,  `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be `TAB`.   
+Before loading the data into START system, you need to pre-process it.  
+Most files are `BED-like`, `chr`, `chrstart` and `chrend` are the required columns. The delimiter must be `TAB`. You can refer to [bed file format](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) to understand its schema.  
 Suppose we have an original file named `test1`, it has many columns, but the first 3 columns represent the chromosome, start position and end position, the delimiter is `TAB`, you can use the following command to convert it to 1-based:
 ```shell
 awk 'BEGIN {FS="\t";OFS="\t"} {$2=$2+1} 1' test1 > tmpout && mv tmpout test1
 ```
 
 ## Create track
-Then we have the modified `test1` file, suppose the schema of this track file is `chr, chrstart, chrend, value`, we need to first create a track in start to represent this file, it can be done by this command:   
+Then we have the modified `test1` file, suppose the schema of this track file is `chr, chrstart, chrend, value`, we need to first create a track in START to represent this file, it can be done by this command:   
 ```sql
 create track test1(chr string, chrstart int, chrend int, value float)
 ```
-Remember that this query is executed in start console, or you can use 
+Remember that this query is executed in START console, or you can use 
 ```shell
 start -e "your_query_statement;"
 ```
 to execute the query from bash console.
 
 ## Load data
-Then load data into the track
+Then load data into the track from START console, 
 ```sql
 load data local inpath 'file_path' into track test1
 ```
 `file_path` is the real path of the track file, say it can be `/home/xxx/test1`
 
 ## Query
-After that, we can do any operation defined on this file as long as it is allowed by STQL grammar.
+After that, we can do any operation defined on this track file as long as it is allowed by STQL grammar.
 Say, we want to display 10 intervals from this track.
 ```sql
 select * from test1 limit 10;
 ```
-We provide some example queries and files in `examples` directory of the installation package, please have a look.
+We have already provided some example queries and files in `examples` directory of the installation package, please have a look.
