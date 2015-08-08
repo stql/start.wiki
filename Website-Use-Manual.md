@@ -43,11 +43,11 @@
     * [5. Identify promoters with differential protein binding, after adjusting for background signals](#5-identify-promoters-with-differential-protein-binding-after-adjusting-for-background-signals)
     * [6. Use bi-directional transcription signals to detect potential enhancer RNAs](#6-use-bi-directional-transcription-signals-to-detect-potential-enhancer-rnas)
 
-[Comparison and source code](#comparison-and-source-code)
+[Comparison with other tools](#comparison-with-other-tools)
 * [Introduction](#introduction)
 * [Machine configuration](#machine-configuration)
 * [The comparison table](#the-comparison-table)
-* [Source code](#source-code)
+* [Source code for other tools](#source-code-for-other-tools)
 
 # User account
 ## Registration
@@ -596,26 +596,26 @@ SELECT  *
 FROM    Step1Results intersectjoin Step2Results;
 ```
 
-# Comparison and source code
+# Comparison with other tools
 ## Introduction
-In addition to our **START** system, We have also implemented all the mentioned queries in python with two objectives.     
-One objective is to validate the correctness of our ***START*** system, the other objective is to compare the execution time between python scripts and our ***START*** system.   
-We have also used bedtools and online galaxy system to do the same queries, however, they can't handle some special operations, so we only implemented those simple queries which they can finish.   
-***NA*** means these system can't do the operation. 
+In order to verify our system's correctness and compare the running time, we have also done these tasks by using other tools. Other tools include [bedtools](http://bedtools.readthedocs.org/en/latest/), python scripts written by us and [online Galaxy system](https://usegalaxy.org/).    
+However, there are some special tasks that can't be finished by other tools easily, for this case, we use ***NA*** to indicate it in the following table.  
+
 ## Machine configuration
-For **START**, we use a Hadoop cluster to execute these queries, we issue these queries from the website.
-The cluster includes 17 machines, the hardware configuration of each machine is:     
+For **START**, we deploy it in our Hadoop cluster and issue the queries from out website.  
+The cluster includes 17 machines, the hardware configuration for each machine is:     
 CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
 Memory: 16GB   
 Disk I/O Speed: 139.11 MB/sec  
 
-For bedtools and python scripts, we use a single machine to execute the queries.     
+For bedtools and python scripts, we use a single machine to to these tasks.    
 The hardware configuration is:    
 CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
 Memory: 16GB   
 Disk I/O Speed: 156.89 MB/sec   
 
-For Galaxy system, We use the online website.
+For Galaxy system, We use the [online website](https://usegalaxy.org/).
+
 ## The comparison table
 Query | START | Bedtools | Python | Galaxy |
 :---: | :---: | :---: | :---: | :---: |
@@ -634,6 +634,6 @@ CQ4 | 1680 | 262.35 | 420.45 | NA |
 CQ5 | 360 | NA | 2887 | NA |
 CQ6 | 119 | 206.52 | 482.84 | NA |
 
-## Source code
+## Source code for other tools
 The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/for-download/comparison).   
 For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow) 
