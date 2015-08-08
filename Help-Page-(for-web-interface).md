@@ -1,30 +1,27 @@
 # Table of Contents
 [User account](#user-account)
 * [Registration](#registration)
-* [Login](#login)
-* [Manage user account](#manage-user-account)
 
 [Query](#query)
-* [Input a query](#input-a-query)
- * [Issue multiple queries in one single track](#issue-multiple-queries-in-one-single-track)
- * [Use output file of a query as an input file of another query in the same track](#use-output-file-of-a-query-as-an-input-file-of-another-query-in-the-same-track)
-* [Reload a query](#reload-a-query)
-* [Share/Unshare a query](#share/unshare a query)
-* [Load a query shared by other users](#load-a-query-shared-by-other-users)
-* [View query results](#view-query-results)
-* [Download query results](#download-query-results)
-* [Connect to UCSC Genome Browser](#connect-to-ucsc-genome-browser)
+* [For all users](#for-all-users)
+ * [Input a query](#input-a-query)
+ * [View/Download query results](#view/download-query-results)
+ * [Load a query shared by other users](#load-a-query-shared-by-other-users)
+* [Only for logged in users](#only-for-logged-in-users)
+ * [Rerun a query](#rerun-a-query)
+ * [Share/Unshare a query](#share/unshare-a-query)
+   * [Share](#share)
+   * [Unshare](#unshare) 
 
-[Tracks](#tracks)
-* [Insert the name of a track into a query](#insert-the-name-of-a-track-into-a-query)
-* [Looping](#looping)
-* [Search for a track](#search-for-a-track)
-* [Upload private tracks](#upload-private-tracks)
-  * [Accepted file formats](#accepted-file-formats)
-  * [Compressed files](#compressed-files)
-  * [Get track from a URL](#get-track-from-a-url)
-* [Use private tracks](#use-private-tracks)
-* [Manage private tracks](#manage-private-tracks)
+[Tracks](#query)
+* [For all users](#for-all-users)
+ * [Insert the name of a track](#insert-the-name-of-a-track)
+ * [Search for a track](#search-for-a-track)
+* [Only for logged in users](#only-for-logged-in-users)
+ * [Upload private tracks](#upload-private-tracks)
+ * [Use private tracks](#use-private-tracks)
+ * [Manage private tracks](#manage-private-tracks)
+
 
 [STQL](#stql)  
 * [Language specification](#language-specification)
@@ -54,67 +51,49 @@
 
 # User account
 ## Registration
-If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to upload your own files for analysis, manage your query histories, you need to register an account first.  
-The registration is very easy, just click `Sign up` on the upper right of the header, then follow the instructions.
+If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to 
+* upload your own track files for analysis
+* manage your query histories
 
-## Login
-After login, there are more links on the header, you can click them. Their functions are:
-* **START**: This is the main page, you can input and submit queries
-* **Manage Tracks**: You can upload and manage your own track files here.
-* **My Queries**: You can manage your query histories here
-* **Other's Queries**: You can view queries shared by others, and use them directly.
-* **Account**: You can change the password or delete your account here
-* **Logout**: Logout the web
-* **Help**: A link pointing to this help page
-
-## Manage user account
-After login, you can click **Account** on the header to change the password or delete the account.
+you need to [register](http://stql.cs.hku.hk:9999/stql/users/sign_up) an account first.  
 
 # Query
-## Input a Query
-No matter which page we are staying on, we can always return to the home page immediately by clicking **START** on the upper left.  
-We can input our query, give it a name(***This is a must***), then click **Submit**, we will be redirected into a new page which can show the job running status.  
-The most common status is ***RUNNING***, when it is finished, the result page is displayed.  
-Our UI also provides syntax highlight, different parts of a query are rendered with different colors, for example, keywords are purple, while file extensions are light blue.
-### Issue multiple queries in one single track
-### Use output file of a query as an input file of another query in the same track
+## For all users
+### Input a Query  
+In the input box, type your STQL query, give it a name(***must***), then click **Submit**. 
 
-## Reload a query
-All your past queries are saved if you have already logged in, just click `My Queries` on the header to view them, the most recent query is on top.    
-If you only want to check the result of a past query again, click `Status` link for that query.  
-If you want to base your new query on a past query by modifying some parameters, copy the query, then click `New Submission`, paste the old query, and do some modification, then submit it.  
+### View/Download query results
+On the result page, there are **Preview**, **Plain text** links.  
+* **Preview**: Only displays partial result
+* **Plain text**: You can download the total result by clicking it
 
-## Share/Unshare a query
-On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, if you want to share your query with others, you can first click `False`, the value will turn to `True`, then click the token next to `True`, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.   
-If you want to cancel the sharing later, just click `True`, it will become `False`, you cancelled sharing this query, if other people still use the previous URL to access it, the web page will display `Invalid token`.   
+### Load a query shared by other users
+If you received an URL sent by other user through your email, just access it directly.
 
-## Load a query shared by other users
-If you received an URL sent by other user, just access it directly.
+## Only for logged in users
+### Rerun a query
+On `My Queries` page, find the past query you want to rerun, copy it, then click `New Submission`, paste it and submit.
 
-## View query results
-On the result page, there are **Preview**, **Plain text** and **BED format** links.
-* **Preview**: If you click it, it just displays partial result of the whole result
-* **Plain text**: You can download the total result file with this link
-* **BED format**: Our system uses 1-based, both sides inclusive as the internal format to store and process the track files, plain text also follows this internal format, this link will let you download the real bed format file converted from plain text file.
-
-## Download query results
-see the above section.
-
-## Connect to UCSC Genome Browser
+### Share/Unshare a query
+#### Share
+On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, click it, the value will turn to `True`, then click the token next to it, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.   
+#### Unshare
+If you want to cancel the sharing later, just click `True`, it will become `False`, you cancelled sharing this query, if other people still use the previous URL to access it, the web page will display `Invalid token`.  
 
 # Tracks
-## Insert the name of a track into a query
-As the table name often reflects much information of the track, it is often very long and hard for users to input. We offer a convenient way to help users insert the table name automatically.  
-Suppose we want to get some interval information from a track `snp135Common` under `dbSNP`, we can first input this query
+## For all users
+### Insert the name of a track 
+We provide a convenient way to input the long track name.  
+Suppose we want to get some interval information from the track `snp135Common` under `dbSNP`, we can first input this query
 ```sql
 select * from T limit 10;
 ```
-into the text-box.  
-Now we put the cursor next to the character T, then delete it. We then click `dbSNP` from left side, many tracks are displayed below the text-box. We can use the search box above the tracks to help filter quickly. For example, we type `135com` in the search box, there will be only one table listed, click it, the table name will be inserted in the right position automatically. Now the query will be transformed to
+into the text-box.    
+Now we put the cursor next to the character **T**, delete it. We then click `dbSNP` from left side, many tracks are displayed below the text-box. We then type `135com` in the search box, there will be only one track listed, click it, it will be inserted in the query automatically. Now the query is:
 ```sql
 select * from  `snp`.`snp135Common`  limit 10;
 ```
-`snp` is the internal name of `dbSNP`, and in the following queries, we only give the internal database name and table name, for convenience, we provide a table to show the map between the displayed database name and its internal name.
+`snp` is the internal name of `dbSNP`, and in the following sample queries, we only give the internal category and track name. For convenience, we provide a mapping table to show the relation between displayed and internal name. 
 
 Displayed Name | Internal Name
 :---: | :---:
@@ -156,33 +135,24 @@ Human Meta Tracks | HumanMetaTracks
 
 We will always use this method to insert tables through the whole page.
 
-## Looping
+### Search for a track
+There is a search box on the page, type some characters there to filter the listed tracks.
 
-## Search for a track
-Currently the search can only be done in a category, and it is often used with inserting the track name into a query, please see [Input a query](#input-a-query) for detail.
+## Only for logged in users
+### Upload private tracks
+Bed, wig and bedGraph formats are accepted currently. So the file extenstion must be `.bed`, `.wig` or `.bedgraph`.  
+After logged in, click **Manage Tracks**, then click `Upload Track` button.
 
-## Upload private tracks
-### Accepted file formats
-Bed, wig and bedGraph formats are accepted currently. So the file extenstion must be `.bed`, `.wig` or `.bedgraph`.
+### Use private tracks
+Still on **Manage Tracks** page, click **Uploaded tracks**, and all the uploaded tracks are listed on the right side below the query box, you can click any track to insert the track name into the query box as usual.
 
-### Compressed files
-Currently we don't support it.
-
-### Get track from a URL
-
-## Use private tracks
-After uploading, you can return to **STAP** page, notice that there is a link called **Uploaded tracks**, click it, and all the uploaded tracks are listed on the right side below the query box, you can click any track to insert the track name into the query box as usual.
-
-## Manage private tracks
-You can **Delete** or **Rename** the uploaded tracks through **Manage Tracks** page.
+### Manage private tracks
+Still on **Manage Tracks** page, you can **Delete** or **Rename** the uploaded tracks.
 
 # STQL
 ## Language specification
 STQL means Signal Track Query Language, it is SQL-like, please refer to this [Language Specification](https://github.com/stql/start/blob/master/for-download/stql.pdf) for detail.   
-## Sample Queries
-If you only want to use our pre-loaded data, you don't need to login, just input the queries in the text box, then submit.  
-The categories on the left side show all of our pre-loaded data.  
-This section shows the sample queries which use the specific operators provided in STQL, categorized in simple queries and composite queries.  
+## Sample Queries 
 Apart from copy the queries from this page, the sample queries are also provided in the `Other's Queries` from our site, by clicking the token of the query, you will be redirected to the submission page with the query already been input, just give this query a name, say `test`, then click `Submit`, the sample query starts running.
 
 ### Simple Queries
