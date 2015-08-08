@@ -1,3 +1,3 @@
-Welcome to the **START** help page.   
-[Help Page (for web interface)](Help Page (for web interface))   
+Welcome to **START** wiki page.   
+[Website Use Manual](Website Use Manual)   
 [Install START in your own cluster](Install START in your own cluster)
