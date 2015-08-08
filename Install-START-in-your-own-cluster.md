@@ -31,8 +31,8 @@ You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**
 * Suppose the Hadoop directory is installed in your `$HOME` folder, and the name is `hadoop-1.2.1`, and the extracted `start` directory is also in your `$HOME` folder, you should add these three lines into `$HOME/.bashrc` file.
 ```shell
 HADOOP_HOME=$HOME/hadoop-1.2.1
-START_HOME=$HOME/start
-PATH=$HADOOP_HOME/bin:$START_HOME/bin:$PATH
+HIVE_HOME=$HOME/start
+PATH=$HADOOP_HOME/bin:$HIVE_HOME/bin:$PATH
 ```
 then execute the following command from terminal,
 ```shell
