@@ -5,11 +5,11 @@
 [Query](#query)
 * [For all users](#for-all-users)
  * [Input a query](#input-a-query)
- * [View/Download query results](#view/download-query-results)
+ * [View and Download query results](#view-and-download-query-results)
  * [Load a query shared by other users](#load-a-query-shared-by-other-users)
 * [Only for logged in users](#only-for-logged-in-users)
  * [Rerun a query](#rerun-a-query)
- * [Share/Unshare a query](#share/unshare-a-query)
+ * [Share and Unshare a query](#share-and-unshare-a-query)
    * [Share](#share)
    * [Unshare](#unshare) 
 
