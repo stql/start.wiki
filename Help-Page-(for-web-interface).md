@@ -62,7 +62,7 @@ you need to [register](http://stql.cs.hku.hk:9999/stql/users/sign_up) an account
 ### Input a Query  
 In the input box, type your STQL query, give it a name(***must***), then click **Submit**. 
 
-### View/Download query results
+### View and Download query results
 On the result page, there are **Preview**, **Plain text** links.  
 * **Preview**: Only displays partial result
 * **Plain text**: You can download the total result by clicking it
@@ -74,7 +74,7 @@ If you received an URL sent by other user through your email, just access it dir
 ### Rerun a query
 On `My Queries` page, find the past query you want to rerun, copy it, then click `New Submission`, paste it and submit.
 
-### Share/Unshare a query
+### Share and Unshare a query
 #### Share
 On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, click it, the value will turn to `True`, then click the token next to it, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.   
 #### Unshare
