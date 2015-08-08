@@ -11,7 +11,7 @@
  * [Rerun a query](#rerun-a-query)
  * [Share and Unshare a query](#share-and-unshare-a-query)
    * [Share](#share)
-   * [Unshare](#unshare) 
+    * [Unshare](#unshare) 
 
 [Tracks](#query)
 * [For all users](#for-all-users)
@@ -76,7 +76,7 @@ On `My Queries` page, find the past query you want to rerun, copy it, then click
 
 ### Share and Unshare a query
 #### Share
-On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, click it, the value will turn to `True`, then click the token next to it, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.   
+On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, click it, the value will turn to `True`, then click the token next to it, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.     
 #### Unshare
 If you want to cancel the sharing later, just click `True`, it will become `False`, you cancelled sharing this query, if other people still use the previous URL to access it, the web page will display `Invalid token`.  
 
