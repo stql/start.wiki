@@ -52,8 +52,8 @@
 # User account
 ## Registration
 If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to 
-* upload your own track files for analysis
 * manage your query histories
+* upload your own track files for analysis
 
 you need to [register](http://stql.cs.hku.hk:9999/stql/users/sign_up) an account first.  
 
@@ -63,12 +63,12 @@ you need to [register](http://stql.cs.hku.hk:9999/stql/users/sign_up) an account
 In the input box, type your STQL query, give it a name(***must***), then click **Submit**. 
 
 ### View and Download query results
-On the result page, there are **Preview**, **Plain text** links.  
+After inputting the query, wait until it finished, on the result page, there are **Preview**, **Plain text** links.  
 * **Preview**: Only displays partial result
-* **Plain text**: You can download the total result by clicking it
+* **Plain text**: Download the total result by clicking it
 
 ### Load a query shared by other users
-If you received an URL sent by other user through your email, just access it directly.
+If you received an URL sent by other user in your email, just access it directly.
 
 ## Only for logged in users
 ### Rerun a query
@@ -84,11 +84,11 @@ If you want to cancel the sharing later, just click `True`, it will become `Fals
 ## For all users
 ### Insert the name of a track 
 We provide a convenient way to input the long track name.  
-Suppose we want to get some interval information from the track `snp135Common` under `dbSNP`, we can first input this query
+Suppose we want to issue a query on the track `snp135Common` under `dbSNP`, we can first input the query
 ```sql
 select * from T limit 10;
 ```
-into the text-box.    
+into the text box.    
 Now we put the cursor next to the character **T**, delete it. We then click `dbSNP` from left side, many tracks are displayed below the text-box. We then type `135com` in the search box, there will be only one track listed, click it, it will be inserted in the query automatically. Now the query is:
 ```sql
 select * from  `snp`.`snp135Common`  limit 10;
@@ -133,15 +133,16 @@ UW Repli-seq | wgEncodeUwRepliSeq
 UW CTCF Binding | wgEncodeUwTfbs
 Human Meta Tracks | HumanMetaTracks  
 
-We will always use this method to insert tables through the whole page.
+We will always use this method to insert tracks through the whole page.
 
 ### Search for a track
-There is a search box on the page, type some characters there to filter the listed tracks.
+There is a search box under the query box on the page, type some characters there to filter the listed tracks.
 
 ## Only for logged in users
 ### Upload private tracks
 Bed, wig and bedGraph formats are accepted currently. So the file extenstion must be `.bed`, `.wig` or `.bedgraph`.  
-After logged in, click **Manage Tracks**, then click `Upload Track` button.
+After logged in, click **Manage Tracks**, then click `Upload Track` button. 
+Please read the instruction carefully on that page.
 
 ### Use private tracks
 Still on **Manage Tracks** page, click **Uploaded tracks**, and all the uploaded tracks are listed on the right side below the query box, you can click any track to insert the track name into the query box as usual.
