@@ -145,7 +145,7 @@ After logged in, click **Manage Tracks**, then click `Upload Track` button.
 Please read the instruction carefully on that page.
 
 ### Use private tracks
-Still on **Manage Tracks** page, click **Uploaded tracks**, and all the uploaded tracks are listed on the right side below the query box, you can click any track to insert the track name into the query box as usual.
+All the successfully uploaded tracks will be displayed on the left side of the homepage like other pre-loaded data, you can click them to insert the track name as you did on other tracks.
 
 ### Manage private tracks
 Still on **Manage Tracks** page, you can **Delete** or **Rename** the uploaded tracks.
