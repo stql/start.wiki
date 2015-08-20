@@ -72,7 +72,7 @@ If you received an URL sent by other user in your email, just access it directly
 
 ## Only for logged in users
 ### Rerun a query
-On `My Queries` page, find the past query you want to rerun, copy it, then click `New Submission`, paste it and submit.
+On `My Queries` page, find the past query you want to rerun, first click the green icon to expand query item, then click the link near the **Token:**.
 
 ### Share and Unshare a query
 #### Share
