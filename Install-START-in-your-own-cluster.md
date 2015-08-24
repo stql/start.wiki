@@ -57,7 +57,7 @@ then
 ant clean package
 ```
 The `build/dist` folder is the compiled package.  
-You can set `$START_HOME` to this direcotry to install it.
+You can set `$HIVE_HOME` to this direcotry to install it.
 
 # Using START locally
 
