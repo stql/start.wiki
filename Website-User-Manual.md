@@ -353,11 +353,11 @@ T2 ~ `HumanMetaTracks`.`PRM_Gm12878_merged.bed`
 ###### Step 2
 ```sql
 CREATE TRACK Step2Results AS
-SELECT Step1Results.chr, Step1Results.chrstart, Step1Results.chrend
-FROM   Step1Results, T3
+SELECT s.chr, s.chrstart, s.chrend
+FROM   Step1Results s, T3
 WHERE  T3.feature = 'gene' AND
        (T3.attributes like '%level 1%' OR T3.attributes like '%level 2%') AND 
-       distance(Step1Results, T3) < 10000;
+       distance(s, T3) < 10000;
 ```
 ```
 T3 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
@@ -400,10 +400,10 @@ WHERE nt.value > 0;
 ###### Step 3
 ```sql
 CREATE TRACK Step3Results AS
-SELECT Step2Results.chr, Step2Results.chrstart, Step2Results.chrend
-FROM   Step2Results, T
+SELECT s.chr, s.chrstart, s.chrend
+FROM   Step2Results s, T
 WHERE  T.feature = 'gene' AND (T.attributes LIKE '%level 1%' OR T.attributes like '%level 2%') AND
-      distance(Step2Results, T) < 10000;
+      distance(s, T) < 10000;
 ```
 ```
 T ~ 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
@@ -517,8 +517,8 @@ T3 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
 ```sql
 CREATE TRACK Step4Results AS
 SELECT  nt1.chr, nt1.chrstart, nt1.chrend, nt1.value - nt2.value as value
-FROM    (project T 4 on Step2Results with vd sum using EACH MODEL) nt1,
-        (project T 5 on Step2Results with vd sum using EACH MODEL) nt2
+FROM    (project T4 on Step2Results with vd sum using EACH MODEL) nt1,
+        (project T5 on Step2Results with vd sum using EACH MODEL) nt2
 WHERE   nt1 coincides with nt2;
 ```
 ```
@@ -528,13 +528,13 @@ T5 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
 ###### Step 5
 ```sql
 CREATE TRACK Step5Results AS
-SELECT  Step3Results.chr, Step3Results.chrstart, Step3Results.chrend,
-        Step3Results.value/ nt.value as value
-FROM    Step3Results,
+SELECT  s.chr, s.chrstart, s.chrend,
+        s.value/nt.value as value
+FROM    Step3Results s,
         (SELECT chr, chrstart, chrend, value
          FROM   Step4Results
          WHERE  value != 0) nt
-WHERE   Step3Results coincides with nt;
+WHERE   s coincides with nt;
 ```
 ###### Step 6
 ```sql
@@ -546,20 +546,20 @@ WHERE   value > 2;
 ###### Step 7
 ```sql
 SELECT  *
-FROM     (SELECT Step1Results.chr, Step1Results.chrstart, 
-                 Step1Results.chrend, Step1Results.strand
-          FROM   Step1Results,
+FROM     (SELECT s1.chr, s1.chrstart, 
+                 s1.chrend, s1.strand
+          FROM   Step1Results s1,
                 (SELECT chr, chrstart+1500 AS chrstart, 
                         chrstart+1500 AS chrend
                  FROM   Step6Results) nt1
-          WHERE  Step1Results.strand = ’+’ AND nt1 is prefix of Step1Results
+          WHERE  s1.strand = ’+’ AND nt1 is prefix of Step1Results
          UNION ALL
-         (SELECT Step1Results.chr, Step1Results.chrstart, 
-                 Step1Results.chrend, Step1Results.strand
-          FROM   Step1Results,
+         (SELECT s2.chr, s2.chrstart, 
+                 s2.chrend, s2.strand
+          FROM   Step1Results s2,
                 (SELECT chr, chrend-1500 AS chrstart, chrend-1500 AS chrend
                  FROM   Step6Results) nt2
-          WHERE  Step1Results.strand = ’-’ AND nt2 is suffix of Step1Results) nt3;
+          WHERE  s2.strand = ’-’ AND nt2 is suffix of Step1Results) nt3;
 ```
 
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
