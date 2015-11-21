@@ -637,3 +637,5 @@ CQ6 | 119 | 206.52 | 482.84 | NA |
 ## Source code for other tools
 The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/for-download/comparison).   
 For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow) 
+For the HCC related file mentioned in our paper, please download it from [here]  
+(https://github.com/stql/start/raw/master/for-download/STQL_HCC_Diff_Methyl_files.zip)
