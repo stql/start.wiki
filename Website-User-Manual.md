@@ -170,9 +170,9 @@ SELECT *
 FROM   (project T on generate bins with length 100 with vd_sum using EACH MODEL) Ntint
 WHERE  Ntint.value > 0;
 ```
-***T*** is the track we want to analyze, in this example, we use the following track.
+Example of real data:
 ```
-T ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneGm12878H3k04me1StdSigV2.bigWig`
+T: `wgEncodeBroadHistone`.`wgEncodeBroadHistoneGm12878H3k04me1StdSigV2.bigWig`
 ```
 
 #### 2. Compute average signal along each annotated gene
@@ -190,13 +190,14 @@ SELECT  *
 FROM    (project T1 on (
         SELECT  DISTINCT chr, chrstart, chrend
         FROM    T2
-        WHERE   feature = ’gene’) Ntint1
+        WHERE   feature = 'gene') Ntint1
         with vd_avg using EACH MODEL) Ntint2
 WHERE   Ntint2.value > 0;
 ```
+Example of real data:
 ```
-T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
-T2 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T1: `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
+T2: `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 
 #### 3. Find genomic locations commonly covered by regions in two signal tracks
@@ -210,9 +211,10 @@ For this query, we should use our built-in `intersectjoin` operator.
 SELECT  *
 FROM    T1 intersectjoin T2  ;
 ```
+Example of real data:
 ```
-T1 ~ `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k04me1UcdPk.narrowPeak`
-T2 ~ `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k27acUcdPk.narrowPeak`
+T1: `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k04me1UcdPk.narrowPeak`
+T2: `wgEncodeSydhHistone`.`wgEncodeSydhHistoneHct116H3k27acUcdPk.narrowPeak`
 ```
 
 #### 4. Exclude signals from selected genes
@@ -229,14 +231,15 @@ SELECT  *
 FROM    T1 exclusivejoin (
         SELECT  chr, chrstart, chrend
         FROM    T2
-        WHERE   feature = ’gene’ AND
-                attributes LIKE ’%gene type “protein coding”%’ AND
-                (attributes LIKE ’%level 1%’ OR attributes LIKE ’%level 2%’)
+        WHERE   feature = 'gene' AND
+                attributes LIKE '%gene type "protein coding"%' AND
+                (attributes LIKE '%level 1%' OR attributes LIKE '%level 2%')
         ) Ntint;
 ```
+Example of real data:
 ```
-T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
-T2 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T1: `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
+T2: `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 
 #### 5. Form contiguous regions with strong signal values
@@ -254,8 +257,9 @@ FROM    coalesce (
         WHERE   value > 2) Ntint
         with vd_avg using EACH MODEL;
 ```
+Example of real data:
 ```
-T ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
+T:  `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
 ```
 
 #### 6. Identify pairs of overlapping regions from two signal tracks
@@ -269,9 +273,10 @@ SELECT  *
 FROM    T1 Tint1, T2 Tint2
 WHERE   Tint1 overlaps with Tint2 ;
 ```
+Example of real data:
 ```
-T1 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CfosStdPk.narrowPeak`
-T2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CjunIggrabPk.narrowPeak`
+T1: `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CfosStdPk.narrowPeak`
+T2: `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CjunIggrabPk.narrowPeak`
 ```
 
 #### 7. Select annotated genes longer than a given length
@@ -283,10 +288,11 @@ Identify all annotated genes longer than a certain length
 ```sql
 SELECT  *
 FROM    T Tint
-WHERE   feature = ’gene’ AND length(Tint) > 1000;
+WHERE   feature = 'gene' AND length(Tint) > 1000;
 ```
+Example of real data:
 ```
-T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T1: `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 
 #### 8. Count the number of non-protein-coding genes
@@ -298,13 +304,12 @@ Counting the number of annotated non-protein-coding genes
 ```sql
 SELECT  COUNT(*)
 FROM    T
-WHERE   feature = ’gene’ AND attributes NOT LIKE ’%gene_type “protein_coding”%’;
+WHERE   feature = 'gene' AND attributes NOT LIKE '%gene_type "protein_coding"%';
 ```
+Example of real data:
 ```
-T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T1: `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
-
-
 ### Composite Queries
 #### 1. Count the number of signal tracks that cover each genomic location
 ##### Technical Description
@@ -502,7 +507,6 @@ FROM    (project T2 on Step2Results with vd_sum using EACH MODEL) NtintB,
         (project T3 on Step2Results with vd_sum using EACH MODEL) NtintC
 WHERE   NtintB coincides with NtintC;
 ```
-
 ###### Step 4
 ```sql
 CREATE TRACK Step4Results AS
@@ -511,7 +515,6 @@ FROM    (project T4 on Step2Results with vd_sum using EACH MODEL) NtintD,
         (project T5 on Step2Results with vd_sum using EACH MODEL) NtintE
 WHERE   NtintD coincides with NtintE;
 ```
-
 ###### Step 5
 ```sql
 CREATE TRACK Step5Results AS
@@ -539,14 +542,14 @@ FROM     (SELECT NtintH.chr, NtintH.chrstart,
                 (SELECT chr, chrstart+1500 AS chrstart,
                         chrstart+1500 AS chrend
                  FROM   Step6Results) NtintI
-          WHERE  NtintH.strand = ’+’ AND NtintI is prefix of NtintH
+          WHERE  NtintH.strand = '+' AND NtintI is prefix of NtintH
          UNION ALL
          (SELECT NtintJ.chr, NtintJ.chrstart,
                  NtintJ.chrend, NtintJ.strand
           FROM   Step1Results NtintJ,
                 (SELECT chr, chrend-1500 AS chrstart, chrend-1500 AS chrend
                  FROM   Step6Results) NtintK
-          WHERE  NtintJ.strand = ’-’ AND NtintK is suffix of NtintJ) NtintL;
+          WHERE  NtintJ.strand = '-' AND NtintK is suffix of NtintJ) NtintL;
 ```
 Example of real data:
 ```
@@ -591,7 +594,7 @@ T2 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.
 
 # Comparison with other tools
 ## Introduction
-In order to verify our system's correctness and compare the running time, we have also done these tasks by using other tools. Other tools include [bedtools](http://bedtools.readthedocs.org/en/latest/), python scripts written by us and [online Galaxy system](https://usegalaxy.org/).    
+In order to verify our system's correctness and compare the running time, we have also done these tasks by using other tools. Other tools include [bedtools](http://bedtools.readthedocs.org/en/latest/), python scripts written by us and [online Galaxy system](https://usegalaxy.org/).
 However, there are some special tasks that can't be finished by other tools easily, for this case, we use ***NA*** to indicate it in the following table.  
 
 ## Machine configuration
