@@ -493,11 +493,11 @@ CREATE TRACK Step2Results AS
 SELECT  DISTINCT NtintA.chr, NtintA.chrstart, NtintA.chrend
 FROM    (SELECT chr, chrstart-1500 AS chrstart, chrstart +500 AS chrend
         FROM    Step1Results
-        WHERE   strand = ’+’
+        WHERE   strand = '+'
         UNION ALL
         SELECT  chr, chrend-500 AS chrstart, chrend +1500 AS chrend
         FROM    Step1Results
-        WHERE   strand = ’-’) NtintA;
+        WHERE   strand = '-') NtintA;
 ```
 ###### Step 3
 ```sql
@@ -553,11 +553,11 @@ FROM     (SELECT NtintH.chr, NtintH.chrstart,
 ```
 Example of real data:
 ```
-T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
-T2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
-T3 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
-T4 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
-T5 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
+T1: `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T2: `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
+T3: `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
+T4: `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
+T5: `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
 ```
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
 ##### Technical Description
@@ -588,8 +588,8 @@ FROM    Step1Results intersectjoin Step2Results;
 ```
 Example of real data:
 ```
-T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bigWig`
-T2 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.bigWig`
+T1: `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bigWig`
+T2: `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.bigWig`
 ```
 
 # Comparison with other tools
