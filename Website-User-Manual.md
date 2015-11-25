@@ -11,7 +11,7 @@
  * [Rerun a query](#rerun-a-query)
  * [Share and Unshare a query](#share-and-unshare-a-query)
    * [Share](#share)
-    * [Unshare](#unshare) 
+    * [Unshare](#unshare)
 
 [Tracks](#query)
 * [For all users](#for-all-users)
@@ -51,7 +51,7 @@
 
 # User account
 ## Registration
-If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to 
+If you only want to use our pre-loaded data to do the analysis, you don't need to register, however, if you want to
 * manage your query histories
 * upload your own track files for analysis
 
@@ -60,7 +60,7 @@ you need to [register](http://stql.cs.hku.hk:9999/stql/users/sign_up) an account
 # Query
 ## For all users
 ### Input a Query  
-In the input box, type your STQL query, give it a name(***must***), then click **Submit**. 
+In the input box, type your STQL query, give it a name(***must***), then click **Submit**.
 
 ### View and Download query results
 After inputting the query, wait until it finished, on the result page, there are **Preview**, **Plain text** links.  
@@ -76,24 +76,24 @@ On `My Queries` page, find the past query you want to rerun, first click the gre
 
 ### Share and Unshare a query
 #### Share
-On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, click it, the value will turn to `True`, then click the token next to it, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.     
+On **My Queries** page, there is a column called **Shared**. The defalt value is `False`, click it, the value will turn to `True`, then click the token next to it, you will be redirected into a new page with the query already prepared. You can send the URL of the new page to other people, they can access it directly without login.
 #### Unshare
 If you want to cancel the sharing later, just click `True`, it will become `False`, you cancelled sharing this query, if other people still use the previous URL to access it, the web page will display `Invalid token`.  
 
 # Tracks
 ## For all users
-### Insert the name of a track 
+### Insert the name of a track
 We provide a convenient way to input the long track name.  
 Suppose we want to issue a query on the track `snp135Common` under `dbSNP`, we can first input the query
 ```sql
 select * from T limit 10;
 ```
-into the text box.    
+into the text box.
 Now we put the cursor next to the character **T**, delete it. We then click `dbSNP` from left side, many tracks are displayed below the text-box. We then type `135com` in the search box, there will be only one track listed, click it, it will be inserted in the query automatically. Now the query is:
 ```sql
 select * from  `snp`.`snp135Common`  limit 10;
 ```
-`snp` is the internal name of `dbSNP`, and in the following sample queries, we only give the internal category and track name. For convenience, we provide a mapping table to show the relation between displayed and internal name. 
+`snp` is the internal name of `dbSNP`, and in the following sample queries, we only give the internal category and track name. For convenience, we provide a mapping table to show the relation between displayed and internal name.
 
 Displayed Name | Internal Name
 :---: | :---:
@@ -141,7 +141,7 @@ There is a search box under the query box on the page, type some characters ther
 ## Only for logged in users
 ### Upload private tracks
 Bed, wig and bedGraph formats are accepted currently. So the file extenstion must be `.bed`, `.wig` or `.bedgraph`.  
-After logged in, click **Manage Tracks**, then click `Upload Track` button. 
+After logged in, click **Manage Tracks**, then click `Upload Track` button.
 Please read the instruction carefully on that page.
 
 ### Use private tracks
@@ -152,8 +152,8 @@ Still on **Manage Tracks** page, you can **Delete** or **Rename** the uploaded t
 
 # STQL
 ## Language specification
-STQL means Signal Track Query Language, it is SQL-like, please refer to this [Language Specification](https://github.com/stql/start/blob/master/for-download/stql.pdf) for detail.   
-## Sample Queries 
+STQL means Signal Track Query Language, it is SQL-like, please refer to this [Language Specification](https://github.com/stql/start/blob/master/for-download/stql.pdf) for detail.
+## Sample Queries
 Apart from copy the queries from this page, the sample queries are also provided in the `Other's Queries` from our site, by clicking the token of the query, you will be redirected to the submission page with the query already been input, just give this query a name, say `test`, then click `Submit`, the sample query starts running.
 
 ### Simple Queries
@@ -162,13 +162,13 @@ Apart from copy the queries from this page, the sample queries are also provided
 ##### Technical Description
 Demonstrate the projection of one track onto a virtual track
 ##### Biological Description
-Compute the average H3K04me1 signal for each 100bp bin across the whole genome, for identifying potential enhancer sites
+Compute the average H3K4me1 signal for each 100bp bin across the whole genome, for identifying potential enhancer sites
 ##### Detail
-We use `each` as the value model, and `vd_avg` as the value derivation method, according to our STQL language specification, we should write a query like this:
+We use `each` as the value model, and `vd_sum` as the value derivation method, according to our STQL language specification, we should write a query like this:
 ```sql
-SELECT * 
-FROM   (project T on generate bins with length 100 with vd_avg using EACH MODEL) t
-WHERE  t.value > 0;
+SELECT *
+FROM   (project T on generate bins with length 100 with vd_sum using EACH MODEL) Ntint
+WHERE  Ntint.value > 0;
 ```
 ***T*** is the track we want to analyze, in this example, we use the following track.
 ```
@@ -190,9 +190,9 @@ SELECT  *
 FROM    (project T1 on (
         SELECT  DISTINCT chr, chrstart, chrend
         FROM    T2
-        WHERE   feature = ’gene’) nt
-        with vd_avg using EACH MODEL) t 
-WHERE   t.value > 0;
+        WHERE   feature = ’gene’) Ntint1
+        with vd_avg using EACH MODEL) Ntint2
+WHERE   Ntint2.value > 0;
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
@@ -232,7 +232,7 @@ FROM    T1 exclusivejoin (
         WHERE   feature = ’gene’ AND
                 attributes LIKE ’%gene type “protein coding”%’ AND
                 (attributes LIKE ’%level 1%’ OR attributes LIKE ’%level 2%’)
-        ) nt;
+        ) Ntint;
 ```
 ```
 T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqGm12878CellTotalPlusRawSigRep1.bigWig`
@@ -251,7 +251,7 @@ SELECT  *
 FROM    coalesce (
         SELECT  chr, chrstart, chrend, value
         FROM    T
-        WHERE   value > 2) nt
+        WHERE   value > 2) Ntint
         with vd_avg using EACH MODEL;
 ```
 ```
@@ -266,8 +266,8 @@ Identify regions with binding peaks of different transcription factors, which ca
 ##### Detail
 ```sql
 SELECT  *
-FROM    T1 , T2
-WHERE   T1 overlaps with T2 ;
+FROM    T1 Tint1, T2 Tint2
+WHERE   Tint1 overlaps with Tint2 ;
 ```
 ```
 T1 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsHelas3CfosStdPk.narrowPeak`
@@ -282,8 +282,8 @@ Identify all annotated genes longer than a certain length
 ##### Detail
 ```sql
 SELECT  *
-FROM    T
-WHERE   feature = ’gene’ AND length(T) > 1000;
+FROM    T Tint
+WHERE   feature = ’gene’ AND length(Tint) > 1000;
 ```
 ```
 T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
@@ -321,14 +321,15 @@ SELECT chr, chrstart, chrend, value
 FROM   T
 COMBINED WITH UNION ALL AS Step1Results;
 ```
-```
-track-category ~ 'SYDH TFBS'
-<track-selection-conditions> ~ cell = 'GM12878' and fname like '%Pk%'
-```
 ###### Step 2
 ```sql
 SELECT *
 FROM   discretize Step1Results with vd_sum using EACH MODEL;
+```
+Example of real data:
+```
+track-category: 'SYDH TFBS'
+<track-selection-conditions>: cell = 'GM12878' and fname like '%Pk%'
 ```
 
 #### 2. Identify gene-distal regulatory regions
@@ -343,29 +344,28 @@ Identify binding-active regions that are not within promoter-proximal regulatory
 ###### Step 1
 ```sql
 CREATE TRACK Step1Results AS
-SELECT nt.chr, nt.chrstart, nt.chrend
-FROM (T1 exclusivejoin T2) nt;
-```
-```
-T1 ~ `HumanMetaTracks`.`BAR_Gm12878_merged.bed`
-T2 ~ `HumanMetaTracks`.`PRM_Gm12878_merged.bed`
+SELECT NtintA.chr, NtintA.chrstart, NtintA.chrend
+FROM (T1 exclusivejoin T2) NtintA;
 ```
 ###### Step 2
 ```sql
 CREATE TRACK Step2Results AS
-SELECT s.chr, s.chrstart, s.chrend
-FROM   Step1Results s, T3
-WHERE  T3.feature = 'gene' AND
-       (T3.attributes like '%level 1%' OR T3.attributes like '%level 2%') AND 
-       distance(s, T3) < 10000;
-```
-```
-T3 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+SELECT NtintB.chr, NtintB.chrstart, NtintB.chrend
+FROM   Step1Results NtintB, T3 Tint3
+WHERE  Tint3.feature = 'gene' AND
+       (Tint3.attributes LIKE '%level 1%' OR Tint3.attributes LIKE '%level 2%') AND
+       distance(NtintB, Tint3) < 10000;
 ```
 ###### Step 3
 ```sql
 SELECT *
 FROM Step1Results exclusivejoin Step2Results;
+```
+Example of real data:
+```
+T1: `HumanMetaTracks`.`BAR_Gm12878_merged.bed`
+T2: `HumanMetaTracks`.`PRM_Gm12878_merged.bed`
+T3: `wgEncodeGencode`.`gencode.v19.annotation.gtf`
 ```
 
 #### 3. Identify intergenic regions with active transcription factor binding
@@ -385,37 +385,35 @@ SELECT chr, chrstart, chrend, value
 FROM   T
 COMBINED WITH UNION ALL AS Step1Results;
 ```
-```
-track-category ~ 'SYDH TFBS'
-<track-selection-conditions> ~ cell = 'GM12878' and fname like '%Pk%'
-```
 ###### Step 2
 ```sql
 CREATE TRACK Step2Results AS
-SELECT nt.chr, nt.chrstart, nt.chrend
-FROM  (project Step1Results on 
-      generate bins with length 100 with vd_sum using EACH MODEL) nt
-WHERE nt.value > 0;
+SELECT NtintA.chr, NtintA.chrstart, NtintA.chrend
+FROM  (project Step1Results on
+      generate bins with length 100 with vd_sum using EACH MODEL) NtintA
+WHERE NtintA.value > 0;
 ```
 ###### Step 3
 ```sql
 CREATE TRACK Step3Results AS
-SELECT s.chr, s.chrstart, s.chrend
-FROM   Step2Results s, T
-WHERE  T.feature = 'gene' AND (T.attributes LIKE '%level 1%' OR T.attributes like '%level 2%') AND
-      distance(s, T) < 10000;
-```
-```
-T ~ 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
+SELECT NtintB.chr, NtintB.chrstart, NtintB.chrend
+FROM   T1 Tint1, Step2Results NtintB
+WHERE  Tint1.feature = 'gene' AND (Tint1.attributes LIKE '%level 1%' OR Tint1.attributes like '%level 2%') AND
+      distance(Tint1, NtintB) < 10000;
 ```
 ###### Step 4
 ```sql
 SELECT *
 FROM   coalesce (
-       SELECT     nt1.chr, nt1.chrstart, nt1.chrend
-       FROM       (Step2Results exclusivejoin Step3Results) nt1 ) nt2;
+       SELECT     NtintC.chr, NtintC.chrstart, NtintC.chrend
+       FROM       (Step2Results exclusivejoin Step3Results) NtintC ) NtintD;
 ```
-
+Example of real data:
+```
+track-category: 'SYDH TFBS'
+<track-selection-conditions>: cell = 'GM12878' and fname like '%Pk%'
+T1: 'wgEncodeGencode'.'gencode.v19.annotation.gtf'
+```
 
 #### 4. Identify extensive regions with strong H3K27ac signals as potential super enhancers
 ##### Technical Description
@@ -428,15 +426,11 @@ Identify regions, in the form of 2000bp bins, that overlap the binding peaks of 
 ###### Step 1
 ```sql
 FOR TRACK T IN (category = <track-category>, <track-selection-conditions>)
-SELECT  nt.chr, nt.chrstart, nt.chrend, nt.value
+SELECT  NtintA.chr, NtintA.chrstart, NtintA.chrend, NtintA.value
 FROM    (project T on
-        generate bins with length 2000 with vd sum using EACH MODEL) nt
-WHERE   nt.value > 0
+        generate bins with length 2000 with vd_sum using EACH MODEL) NtintA
+WHERE   NtintA.value > 0
 COMBINED WITH UNION ALL AS Step1Results;
-```
-```
-<track-category> ~ 'SYDH TFBS'
-<track-selection-conditions> ~ cell = 'K562' and fname like '%Pk%'
 ```
 ###### Step 2
 ```sql
@@ -455,11 +449,8 @@ WHERE   value > 2;
 ###### Step 4
 ```sql
 CREATE TRACK Step4Results AS
-SELECT  nt.chr, nt.chrstart, nt.chrend, nt.value
-FROM    (project T on Step3Results with vd sum using EACH MODEL) nt;
-```
-```
-T ~ `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
+SELECT  NtintB.chr, NtintB.chrstart, NtintB.chrend, NtintB.value
+FROM    (project T on Step3Results with vd_sum using EACH MODEL) NtintB;
 ```
 ###### Step 5
 ```sql
@@ -467,74 +458,70 @@ SELECT  *
 FROM    Step4Results
 WHERE   value > 3;
 ```
-
+Example of real data:
+```
+<track-category>: 'SYDH TFBS'
+<track-selection-conditions>: cell = 'K562' and fname like '%Pk%'
+T: `wgEncodeBroadHistone`.`wgEncodeBroadHistoneK562H3k27acStdSig.bigWig`
+```
 #### 5. Identify promoters with differential protein binding, after adjusting for background signals
 ##### Technical Description
 * Demonstrate the use of the strand information
 * Demonstrate the use of mathematical operators, taking the results as interval fields, chrstart, chrend, value
 * Demonstrate the use of union-all
 * Demonstrate the use of the coincide-with operator
-  
+
 ##### Biological Description
 Identify genes with significant differential binding signals at their promoters in two different cell lines. In each cell line, the binding signals are computed by subtracting the ChIP-seq signals by the corresponding background signals obtained from experiments with only input DNA.  
-##### Detail 
-###### Step 1 
+##### Detail
+###### Step 1
 ```sql
 CREATE TRACK Step1Results AS
 SELECT  chr, chrstart, chrend, strand
 FROM    T1
-WHERE   feature = ’gene’ AND
-        attributes LIKE ’%gene type “protein coding”%’;
-```
-```
-t1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+WHERE   feature = 'gene' AND
+        attributes LIKE '%gene type "protein coding"%';
 ```
 ###### Step 2
 ```sql
 CREATE TRACK Step2Results AS
-SELECT  DISTINCT nt.chr, nt.chrstart, nt.chrend
+SELECT  DISTINCT NtintA.chr, NtintA.chrstart, NtintA.chrend
 FROM    (SELECT chr, chrstart-1500 AS chrstart, chrstart +500 AS chrend
         FROM    Step1Results
         WHERE   strand = ’+’
         UNION ALL
         SELECT  chr, chrend-500 AS chrstart, chrend +1500 AS chrend
         FROM    Step1Results
-        WHERE   strand = ’-’) nt;
+        WHERE   strand = ’-’) NtintA;
 ```
 ###### Step 3
 ```sql
 CREATE TRACK Step3Results AS
-SELECT  nt1.chr, nt1.chrstart, nt1.chrend, nt1.value - nt2.value as value
-FROM    (project T2 on Step2Results with vd sum using EACH MODEL) nt1,
-        (project T3 on Step2Results with vd sum using EACH MODEL) nt2
-WHERE   nt1 coincides with nt2;
+SELECT  NtintB.chr, NtintB.chrstart, NtintB.chrend, NtintB.value - NtintC.value as value
+FROM    (project T2 on Step2Results with vd_sum using EACH MODEL) NtintB,
+        (project T3 on Step2Results with vd_sum using EACH MODEL) NtintC
+WHERE   NtintB coincides with NtintC;
 ```
-```
-T2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
-T3 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
-```
+
 ###### Step 4
 ```sql
 CREATE TRACK Step4Results AS
-SELECT  nt1.chr, nt1.chrstart, nt1.chrend, nt1.value - nt2.value as value
-FROM    (project T4 on Step2Results with vd sum using EACH MODEL) nt1,
-        (project T5 on Step2Results with vd sum using EACH MODEL) nt2
-WHERE   nt1 coincides with nt2;
+SELECT  NtintD.chr, NtintD.chrstart, NtintD.chrend, NtintD.value - NtintE.value as value
+FROM    (project T4 on Step2Results with vd_sum using EACH MODEL) NtintD,
+        (project T5 on Step2Results with vd_sum using EACH MODEL) NtintE
+WHERE   NtintD coincides with NtintE;
 ```
-```
-T4 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
-T5 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
-```
+
 ###### Step 5
 ```sql
 CREATE TRACK Step5Results AS
-SELECT  s.chr, s.chrstart, s.chrend,
-        s.value/nt.value as value
-FROM    Step3Results s,
+SELECT  NtintF.chr, NtintF.chrstart, NtintF.chrend,
+        NtintF.value/NtintG.value as value
+FROM    Step3Results NtintF,
         (SELECT chr, chrstart, chrend, value
          FROM   Step4Results
-         WHERE  value != 0) nt
-WHERE   s coincides with nt;
+         WHERE  value != 0) NtintG
+WHERE   NtintF coincides with NtintG;
 ```
 ###### Step 6
 ```sql
@@ -546,22 +533,29 @@ WHERE   value > 2;
 ###### Step 7
 ```sql
 SELECT  *
-FROM     (SELECT s1.chr, s1.chrstart, 
-                 s1.chrend, s1.strand
-          FROM   Step1Results s1,
-                (SELECT chr, chrstart+1500 AS chrstart, 
+FROM     (SELECT NtintH.chr, NtintH.chrstart,
+                 NtintH.chrend, NtintH.strand
+          FROM   Step1Results NtintH,
+                (SELECT chr, chrstart+1500 AS chrstart,
                         chrstart+1500 AS chrend
-                 FROM   Step6Results) nt1
-          WHERE  s1.strand = ’+’ AND nt1 is prefix of Step1Results
+                 FROM   Step6Results) NtintI
+          WHERE  NtintH.strand = ’+’ AND NtintI is prefix of NtintH
          UNION ALL
-         (SELECT s2.chr, s2.chrstart, 
-                 s2.chrend, s2.strand
-          FROM   Step1Results s2,
+         (SELECT NtintJ.chr, NtintJ.chrstart,
+                 NtintJ.chrend, NtintJ.strand
+          FROM   Step1Results NtintJ,
                 (SELECT chr, chrend-1500 AS chrstart, chrend-1500 AS chrend
-                 FROM   Step6Results) nt2
-          WHERE  s2.strand = ’-’ AND nt2 is suffix of Step1Results) nt3;
+                 FROM   Step6Results) NtintK
+          WHERE  NtintJ.strand = ’-’ AND NtintK is suffix of NtintJ) NtintL;
 ```
-
+Example of real data:
+```
+T1 ~ `wgEncodeGencode`.`gencode.v19.annotation.gtf`
+T2 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878JundIggrabSig.bigWig`
+T3 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsGm12878InputStdSig.bigWig`
+T4 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562JundIggrabSig.bigWig`
+T5 ~ `wgEncodeSydhTfbs`.`wgEncodeSydhTfbsK562InputStdSig.bigWig`
+```
 #### 6. Use bi-directional transcription signals to detect potential enhancer RNAs
 ##### Technical Description
 * Demonstrate the use of mathematical operators
@@ -577,9 +571,6 @@ SELECT  chr, chrstart - 200 AS chrstart, chrend - 200 AS chrend
 FROM    T1
 WHERE   value > 2;
 ```
-```
-T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bigWig`
-```
 ###### Step 2
 ```sql
 CREATE TRACK Step2Results AS
@@ -587,13 +578,15 @@ SELECT  chr, chrstart + 200 AS chrstart, chrend + 200 AS chrend
 FROM    T2
 WHERE   value > 2;
 ```
-```
-T2 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.bigWig`
-```
 ###### Step 3
 ```sql
 SELECT  *
 FROM    Step1Results intersectjoin Step2Results;
+```
+Example of real data:
+```
+T1 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapPlusRawSigRep1.bigWig`
+T2 ~ `wgEncodeCshlLongRnaSeq`.`wgEncodeCshlLongRnaSeqK562CellPapMinusRawSigRep1.bigWig`
 ```
 
 # Comparison with other tools
@@ -603,16 +596,16 @@ However, there are some special tasks that can't be finished by other tools easi
 
 ## Machine configuration
 For **START**, we deploy it in our Hadoop cluster and issue the queries from out website.  
-The cluster includes 17 machines, the hardware configuration for each machine is:     
-CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
-Memory: 16GB   
+The cluster includes 17 machines, the hardware configuration for each machine is:
+CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz
+Memory: 16GB
 Disk I/O Speed: 139.11 MB/sec  
 
-For bedtools and python scripts, we use a single machine to to these tasks.    
-The hardware configuration is:    
-CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz   
-Memory: 16GB   
-Disk I/O Speed: 156.89 MB/sec   
+For bedtools and python scripts, we use a single machine to to these tasks.
+The hardware configuration is:
+CPU: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz
+Memory: 16GB
+Disk I/O Speed: 156.89 MB/sec
 
 For Galaxy system, We use the [online website](https://usegalaxy.org/).
 
@@ -635,7 +628,7 @@ CQ5 | 360 | NA | 2887 | NA |
 CQ6 | 119 | 206.52 | 482.84 | NA |
 
 ## Source code for other tools
-The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/for-download/comparison).   
-For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow)    
+The source code for python scripts and bedtools commands can be downloaded [here](https://github.com/stql/start/tree/master/for-download/comparison).
+For the workflow of online galaxy system, we can import it from [here](https://usegalaxy.org/u/rushui/w/startworkflow)
 For the HCC related file mentioned in our paper, please download it from [here]  
 (https://github.com/stql/start/raw/master/for-download/STQL_HCC_Diff_Methyl_files.zip)
