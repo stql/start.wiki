@@ -16,13 +16,13 @@ You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**
 
 ## Requirements
 * Linux (Ubuntu is recommended)
-  * You can download image from the official [website](http://www.ubuntu.com/download)
-  * JDK 6 or higher
-  * Hadoop Installation
-    + Installation on single node
-      * http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html
-    + Installation on cluster
-      * http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html
+* You can download image from the official [website](http://www.ubuntu.com/download)
+* JDK 6 or higher
+* Hadoop Installation
++ Installation on single node
+* http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html
++ Installation on cluster
+* http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html
 
 ## Installation
 * Make sure your Hadoop is configured correctly and is running.
@@ -42,6 +42,7 @@ source ~/.bashrc
 
 
 # Using START locally
+We provided some examples in the installation package, you can try to play with the scripts in `examples/queries` of the installation package while reading the following guidance.
 
 ## Pre-process
 Before loading the data into START system, you need to pre-process it.
