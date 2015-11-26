@@ -79,16 +79,17 @@ We have already provided some example queries and files in `examples` directory 
 
 # Compile
 If you are interested in building the total package from source code, you can fetch it by using
-```shell
-git clone https://github.com/stql/start.git```
+```sh
+git clone https://github.com/stql/start.git
+```
 
 Then install `ant`(Suppose you are using Ubuntu system)
-```shell
+```sh
 sudo apt-get install ant ant-contrib
 sudo ln -s /usr/share/java/ant-contrib.jar /usr/share/ant/lib/
 ```
 then
-```shell
+```sh
 ant clean package
 ```
 The `build/dist` folder contains all the compiled files.
