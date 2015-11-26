@@ -26,7 +26,7 @@ You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**
 
 ## Installation
 * Make sure your Hadoop is configured correctly and is running.
-* Download our [tarball](https://github.com/stql/start/raw/master/for-download/start.tar.bz2) here, extract it, suppose the extracted folder name is `start`   
+* Download our [tarball](https://github.com/stql/start/releases/download/v1.0/start.tar.bz2) here, extract it, suppose the extracted folder name is `start`   
 * Suppose the Hadoop directory is installed in your `$HOME` folder, for example, the name is `hadoop-1.2.1`, and the extracted `start` directory is also in your `$HOME` folder, you should add these three lines into `$HOME/.bashrc`.
 ```shell
 HADOOP_HOME=$HOME/hadoop-1.2.1
