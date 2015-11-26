@@ -1,14 +1,14 @@
 You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**ool) locally.
 # Table of Contents
 [Installation](#Installation)
-* [Requirements](#requirements)
-* [Installation](#Installation)
+  * [Requirements](#requirements)
+  * [Installation](#Installation)
 
 [Using START locally](#using-start-locally)
-* [Pre-process](#pre-process)
-* [Create track](#create-track)
-* [Load data](#load-data)
-* [Query](#query)
+  * [Pre-process](#pre-process)
+  * [Create track](#create-track)
+  * [Load data](#load-data)
+  * [Query](#query)
 
 [Compile](#compile)
 
@@ -16,13 +16,13 @@ You can install **START**(**S**ignal **T**rack **A**nalytical **R**esearch **T**
 
 ## Requirements
 * Linux (Ubuntu is recommended)
-* You can download image from the official [website](http://www.ubuntu.com/download)
+  * You can download image from the official [website](http://www.ubuntu.com/download)
 * JDK 6 or higher
 * Hadoop Installation
-+ Installation on single node
-* http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html
-+ Installation on cluster
-* http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html
+  + Installation on single node
+    * http://hadoop.apache.org/docs/r1.2.1/single_node_setup.html
+  + Installation on cluster
+    * http://hadoop.apache.org/docs/r1.2.1/cluster_setup.html
 
 ## Installation
 * Make sure your Hadoop is configured correctly and is running.
